@@ -2,28 +2,42 @@
    1. Custom Properties (Design Tokens)
    ========================================================================== */
    :root {
-    /* Backgrounds */
-    --bg-base:        #050608;
-    --bg-secondary:   #0B0D12;
-    --bg-card:        #111318;
-    
-    /* Borders */
-    --border:         rgba(255, 255, 255, 0.08);
-    --border-hover:   rgba(255, 255, 255, 0.18);
-    
-    /* Text */
-    --text-primary:   #FFFFFF;
-    --text-secondary: #A1A1AA;
-    --text-muted:     #71717A;
-    
-    /* Accents */
-    --accent:         #4F6BFF;   /* Electric Blue */
-    --accent-alt:     #6C63FF;   /* Violet */
+    /* The reference board: a cool lavender-grey page, white cards, navy ink
+       and one electric blue. The dark blue "stage" is reserved for the hero,
+       the lead card and the closing band, so it reads as an event. */
 
-    /* Display heading ramp — white easing into a lightened --accent */
-    --title-grad-top: #FFFFFF;
-    --title-grad-mid: #EEF3FF;
-    --title-grad-end: #7BA4FF;
+    /* Backgrounds */
+    --bg-base:        #EEF1F8;
+    --bg-secondary:   #E4E8F4;
+    --bg-card:        #FFFFFF;
+
+    /* Borders */
+    --border:         rgba(11, 16, 51, 0.08);
+    --border-hover:   rgba(11, 16, 51, 0.16);
+
+    /* Text */
+    --text-primary:   #0B1033;
+    --text-secondary: #4A5178;
+    --text-muted:     #8A91B4;
+
+    /* Accents */
+    --accent:         #2F44F0;   /* Electric Blue */
+    --accent-alt:     #4F6BFF;
+    --accent-soft:    #E8ECFF;
+
+    /* Depth */
+    --shadow-card: 0 1px 2px rgba(11, 16, 51, 0.04), 0 12px 32px -14px rgba(11, 16, 51, 0.16);
+    --shadow-lift: 0 2px 4px rgba(11, 16, 51, 0.04), 0 28px 56px -20px rgba(11, 16, 51, 0.28);
+
+    /* The blue stage: fluted glass lit from below */
+    --stage: linear-gradient(180deg, #04072E 0%, #08108A 42%, #0F1CB8 72%, #3653FF 100%);
+    --stage-glow: radial-gradient(70% 55% at 50% 108%, rgba(120, 150, 255, 0.75), transparent 70%);
+    --stage-flutes: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0px, rgba(255, 255, 255, 0.08) 22px, rgba(255, 255, 255, 0.02) 40px, rgba(0, 0, 20, 0.14) 46px, rgba(255, 255, 255, 0) 56px);
+
+    /* Display headings are solid navy on the light page */
+    --title-grad-top: #0B1033;
+    --title-grad-mid: #0B1033;
+    --title-grad-end: #1A2496;
 
     /* Typography */
     --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -161,7 +175,7 @@ p {
     color: var(--text-primary);
 }
 
-/* Buttons */
+/* Buttons — pills: blue primary, white secondary. */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -182,26 +196,28 @@ p {
 }
 
 .btn-primary {
-    background: var(--text-primary);
-    color: var(--bg-base);
+    background: linear-gradient(135deg, #4f6bff, #2433e6);
+    color: #fff;
+    box-shadow: 0 12px 26px -12px rgba(36, 51, 230, 0.85);
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px -5px rgba(255, 255, 255, 0.2);
+    box-shadow: 0 18px 34px -14px rgba(36, 51, 230, 0.9);
 }
 
 .btn-secondary {
     background: var(--bg-card);
     border: 1px solid var(--border);
     color: var(--text-primary);
+    box-shadow: var(--shadow-card);
 }
 
 .btn-secondary:hover {
     transform: translateY(-2px);
     border-color: var(--border-hover);
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-    background: var(--bg-secondary);
+    box-shadow: var(--shadow-lift);
+    background: var(--bg-card);
 }
 
 /* Shine — a diagonal band of light crosses the button once on hover. The
@@ -216,13 +232,13 @@ p {
     pointer-events: none;
     background: linear-gradient(115deg,
         transparent 30%,
-        var(--btn-shine, rgba(255, 255, 255, 0.16)) 50%,
+        var(--btn-shine, rgba(79, 107, 255, 0.14)) 50%,
         transparent 70%);
     transform: translateX(-110%);
 }
 
 .btn-primary {
-    --btn-shine: rgba(123, 164, 255, 0.4);
+    --btn-shine: rgba(255, 255, 255, 0.35);
 }
 
 .btn-primary:hover::after,
@@ -242,17 +258,17 @@ p {
 
 /* Cards Base */
 .card-hover {
-    border-radius: 22px;
-    border: 1px solid var(--border);
+    border-radius: 28px;
+    border: 1px solid transparent;
     background: var(--bg-card);
+    box-shadow: var(--shadow-card);
     transition: var(--transition-normal);
 }
 
 .card-hover:hover {
     transform: translateY(-4px);
     border-color: var(--border-hover);
-    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 
-                0 0 40px -10px rgba(79, 107, 255, 0.05); /* very soft blue glow */
+    box-shadow: var(--shadow-lift);
 }
 
 /* Text that only assistive technology reads. Clipped rather than hidden with
@@ -300,8 +316,8 @@ p {
 .bg-glow {
     position: absolute;
     border-radius: 50%;
-    filter: blur(120px);
-    opacity: 0.15;
+    filter: blur(140px);
+    opacity: 0.07;
 }
 
 .blue-glow {
@@ -385,7 +401,7 @@ section:not(:last-of-type)::after {
     color: transparent;
     /* drop-shadow follows the painted glyphs, so the bloom survives the text
        clip; text-shadow would be erased along with the fill. */
-    filter: drop-shadow(0 1px 20px rgba(79, 107, 255, 0.16));
+    filter: none;
 }
 
 /* Without background-clip: text the transparent fill erases the heading
@@ -419,7 +435,7 @@ section:not(:last-of-type)::after {
 }
 
 .navbar.scrolled {
-    background: rgba(8, 10, 22, 0.82);
+    background: rgba(255, 255, 255, 0.82);
     -webkit-backdrop-filter: saturate(160%) blur(18px);
     backdrop-filter: saturate(160%) blur(18px);
     border-bottom-color: var(--border);
@@ -431,8 +447,20 @@ section:not(:last-of-type)::after {
     color: #fff;
     box-shadow: 0 10px 26px -10px rgba(79, 107, 255, 0.9);
 }
-.navbar:not(.scrolled) .nav-link { color: rgba(255, 255, 255, 0.78); }
-.navbar:not(.scrolled) .nav-link:hover { color: #fff; }
+/* Over the blue stage the bar is white-on-blue; scrolled onto the light page
+   it turns navy, and the white wordmark is inked to match. */
+body:has(.hero-stage) .navbar:not(.scrolled) .nav-link { color: rgba(255, 255, 255, 0.78); }
+body:has(.hero-stage) .navbar:not(.scrolled) .nav-link:hover,
+body:has(.hero-stage) .navbar:not(.scrolled) .nav-link.active { color: #fff; }
+body:has(.hero-stage) .navbar:not(.scrolled) .nav-link::after { background: #fff; }
+body:has(.hero-stage) .navbar:not(.scrolled) .brand-logo { color: #fff; }
+body:has(.hero-stage) .navbar:not(.scrolled) .lang-toggle { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); }
+body:has(.hero-stage) .navbar:not(.scrolled) .lang-btn { color: rgba(255, 255, 255, 0.6); }
+body:has(.hero-stage) .navbar:not(.scrolled) .lang-btn:hover,
+body:has(.hero-stage) .navbar:not(.scrolled) .lang-btn.active { color: #fff; }
+body:has(.hero-stage) .navbar:not(.scrolled) .lang-btn.active { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); }
+body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); }
+body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { background: #fff; }
 
 /* Hidden while scrolling down, back on the first scroll up (main.js). Uses
    the standalone `translate` property because the entrance animation fills
@@ -461,11 +489,19 @@ section:not(:last-of-type)::after {
 .brand-logo {
     display: flex;
     align-items: center;
+    color: var(--text-primary);
+    transition: color var(--transition-normal);
 }
 
-.brand-logo img {
+/* The wordmark as a mask, painted with currentColor: white over the stage,
+   navy on the light page, from one file. */
+.brand-logo__mark {
+    display: block;
     height: 24px;
-    width: auto;
+    aspect-ratio: 1485 / 420;
+    background-color: currentColor;
+    -webkit-mask: url('/bidiex-logo.webp') center / contain no-repeat;
+    mask: url('/bidiex-logo.webp') center / contain no-repeat;
 }
 
 .nav-links {
@@ -528,7 +564,7 @@ section:not(:last-of-type)::after {
     display: flex;
     align-items: center;
     gap: 2px;
-    background: rgba(255,255,255,0.03);
+    background: rgba(11, 16, 51, 0.04);
     padding: 3px;
     border-radius: 999px;
     border: 1px solid var(--border);
@@ -564,7 +600,7 @@ section:not(:last-of-type)::after {
 
 .lang-btn.active {
     color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--bg-card);
     border-color: var(--border-hover);
 }
 
@@ -1010,220 +1046,99 @@ section:not(:last-of-type)::after {
    9. Projects
    ========================================================================== */
 
-/* --- Projects showcase ---------------------------------------------------
-   Two halves: the left one pins while the right one scrolls, and the pinned
-   line names whichever row is in the reading band. The list is the navigation,
-   so the arrows, the drag-to-scroll and the fixed-width cards are gone — all
-   five projects are on the page instead of three of them being parked
-   off-screen.
-
-   Driven by src/scripts/showcase.js (GSAP + ScrollTrigger), which owns the
-   dimming and the rolling name because both have to agree on the same idea of
-   which row is being read. Everything here is the resting state, so the
-   section still reads correctly with no JavaScript at all.
-   ------------------------------------------------------------------------- */
-.showcase {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 28px;
+/* --- Section head (shared) -------------------------------------------------
+   Centred eyebrow pill, display title and a short lead, as on the reference
+   board: every section opens the same way. */
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto clamp(40px, 5vw, 64px);
 }
-
-@media (min-width: 900px) {
-  .showcase {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 48px;
-  }
+.section-head .section-eyebrow { margin-bottom: 18px; }
+.section-head__title {
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  text-wrap: balance;
 }
-
-/* --- The pinned half ---
-   Only pinned side by side, where the cell stretches to the height of the list
-   and the inner block sticks inside it. `align-items` is deliberately left
-   alone — the moment the cell stops stretching, the sticky child has nowhere
-   to travel.
-
-   Stacked (below 900px) there is no pinning at all. A sticky header there
-   needed a solid ground for the rows to pass under, and a flat black band
-   over the page's glow layers is exactly what it looked like — while the
-   rolling name was clipped mid-step above it. On a phone the rows already
-   carry the project name, so the aside is just the section heading. */
-.showcase__aside {
-  position: relative;
-}
-
-/* Scoped under .showcase so these win over the base rules further down. */
-@media (max-width: 899px) {
-  .showcase .showcase__wordmark {
-    display: none;
-  }
-
-  /* The micro-label is the only heading left, so it takes the role (and the
-     look) of every other section title. */
-  .showcase .showcase__label {
-    font-family: var(--font-display);
-    font-size: clamp(30px, 8vw, 40px);
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    text-transform: none;
-    text-align: center;
-    background-image: linear-gradient(180deg,
-        var(--title-grad-top) 0%,
-        var(--title-grad-mid) 48%,
-        var(--title-grad-end) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    margin-bottom: 8px;
-  }
-}
-
-@media (min-width: 900px) {
-  .showcase__aside {
-    height: 100%;
-  }
-
-  .showcase__sticky {
-    position: sticky;
-    top: calc(var(--nav-height) + 40px);
-  }
-}
-
-/* Micro-label in Inter: Ranade is the display face for real headings, and at
-   this size uppercase it loses the qualities it was chosen for. The display
-   weight of this block lives in the wordmark below. */
-.showcase__label {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.section-head__lead {
+  margin-top: 16px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.6;
   color: var(--text-secondary);
 }
 
-.showcase__wordmark {
-  margin-top: 14px;
+/* --- Projects: two card grids --------------------------------------------- */
+.pgroup__title {
   display: flex;
-  align-items: flex-start;
-  font-family: var(--font-display);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.pgroup__note {
+  font-size: 13px;
   font-weight: 500;
-  font-size: clamp(32px, 4.4vw, 58px);
-  /* 1.25 everywhere in this block: the roller clips to exactly one line, so the
-     window, the sizer and each name have to agree on what a line is — and it
-     has to leave room for the descender in AlbumCorp and CarCopilot. */
-  line-height: 1.25;
-  letter-spacing: -0.04em;
-  white-space: nowrap;
+  letter-spacing: 0;
+  text-transform: none;
 }
+.pgrid + .pgroup__title { margin-top: clamp(48px, 6vw, 72px); }
 
-.showcase__roll {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  /* The negative tracking above applies after the last letter too, so the box
-     measures a hair narrower than the ink it has to hold. `inset: 0` on the
-     track resolves against the padding box, so this hands that width back
-     without moving where the names start. */
-  padding-right: 0.08em;
-}
-
-/* Every name stacked into one grid cell, so the window is as wide as the widest
-   name AS THE FONT SETS IT and still one line tall. Sizing it by the longest
-   name in characters got this wrong: AlbumCorp composes wider than the
-   letter-count-longer CarCopilot, and its final p fell outside the window. */
-.showcase__roll-sizer {
+.pgrid {
   display: grid;
-  visibility: hidden;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
+.pcard-wrap--wide { grid-column: span 2; }
 
-.showcase__roll-sizer > span {
-  grid-area: 1 / 1;
-}
-
-/* `inset: 0` keeps the track exactly one line tall, which is what lets the
-   script step it by whole multiples of 100%. column-reverse then stacks the
-   remaining names ABOVE the window instead of below it, so the first name
-   needs no transform at all. */
-.showcase__roll-track {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  flex-direction: column-reverse;
-}
-
-.showcase__roll-name {
-  flex: none;
-  background-image: linear-gradient(180deg,
-      var(--title-grad-top) 0%,
-      var(--title-grad-mid) 48%,
-      var(--title-grad-end) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
-  .showcase__roll-name {
-    color: var(--text-primary);
-    -webkit-text-fill-color: var(--text-primary);
-  }
-}
-
-/* --- The list --- */
-.showcase__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.showcase__item {
-  padding-top: 16px;
-}
-
-.showcase__row {
+.pcard {
+  height: 100%;
   display: flex;
   flex-direction: column;
+  padding: 10px;
+  border-radius: 28px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
   cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.pcard:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
 
-/* 16:10 on phones too: the screenshots are 16:9 desktop captures, and a
-   portrait frame cropped their headlines off both sides. */
-.showcase__media {
+.pcard__media {
   position: relative;
   aspect-ratio: 16 / 10;
-  margin-bottom: 12px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg-card);
-  /* The row is the click target; nothing inside the frame may swallow it. */
+  border-radius: 20px;
+  background: var(--bg-secondary);
+  /* The card is the click target; nothing in the frame may swallow it. */
   pointer-events: none;
 }
-
-@media (min-width: 900px) {
-  .showcase__media {
-    aspect-ratio: 16 / 9;
-  }
-}
-
-.showcase__shot {
+.pcard-wrap--wide .pcard__media { aspect-ratio: 16 / 8.2; }
+.pcard__shot {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform var(--transition-slow);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-/* Same trick as the modal preview: the iframe is laid out --embed-zoom times
-   wider than its frame and scaled back down, so the embedded site renders its
-   desktop hero while the frame stays fluid. */
-.showcase__embed {
+.pcard:hover .pcard__shot { transform: scale(1.04); }
+/* The iframe is laid out --embed-zoom times wider than its frame and scaled
+   back down, so the embedded site renders its desktop hero while the frame
+   stays fluid. */
+.pcard__embed {
   --embed-zoom: 2.4;
   position: absolute;
   top: 0;
@@ -1234,186 +1149,186 @@ section:not(:last-of-type)::after {
   transform: scale(calc(1 / var(--embed-zoom)));
   transform-origin: top left;
 }
-
-.showcase__plate {
+/* Nothing to show yet: the name on the stage blue, so it reads as intent. */
+.pcard__plate {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-secondary);
+  display: grid;
+  place-items: center;
+  background: var(--stage-flutes), var(--stage-glow), var(--stage);
 }
-
-.showcase__plate span {
+.pcard__plate span {
   font-family: var(--font-display);
-  font-size: clamp(26px, 3.6vw, 44px);
+  font-size: clamp(28px, 3.4vw, 44px);
   font-weight: 700;
   letter-spacing: -0.03em;
+  color: #fff;
 }
 
-/* Android apps: the launcher icon on a lit plate, as it sits on a home screen. */
+.pcard__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px 12px;
+}
+.pcard__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pcard__sector { font-size: 13px; color: var(--text-muted); }
+.pcard__name {
+  margin-top: 14px;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+.pcard__tagline {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.pcard__cta {
+  margin-top: auto;
+  padding-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.pcard__arrow {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pcard__arrow .lucide { width: 18px; height: 18px; }
+.pcard:hover .pcard__arrow { background: var(--accent); color: #fff; transform: rotate(45deg); }
+.pcard__cta:focus-visible { outline: none; }
+.pcard:has(.pcard__cta:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Apps: compact cards, icon first, with the download right on the card. */
+.agrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.acard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border-radius: 28px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.acard:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+.acard__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.acard__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  box-shadow: 0 10px 22px -10px rgba(11, 16, 51, 0.45), 0 0 0 1px rgba(11, 16, 51, 0.06);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.acard:hover .acard__icon { transform: rotate(-4deg) scale(1.05); }
+.acard__name { margin-top: 18px; font-size: 21px; letter-spacing: -0.03em; color: var(--text-primary); }
+.acard__tagline { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+.acard__meta { margin-top: 10px; font-size: 12px; color: var(--text-muted); }
+.acard__actions { margin-top: auto; padding-top: 18px; display: flex; gap: 8px; }
+.acard__get {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #4f6bff, #2433e6);
+  box-shadow: 0 10px 22px -12px rgba(36, 51, 230, 0.9);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.acard__get .lucide { width: 16px; height: 16px; }
+.acard__get:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.acard__more {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--accent-soft);
+  transition: background-color 0.3s ease;
+}
+.acard__more:hover { background: #dbe1ff; }
+
+/* Status: a small tinted pill. */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1100px) {
+  .agrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .pgrid, .agrid { grid-template-columns: 1fr; gap: 16px; }
+  .pcard-wrap--wide { grid-column: auto; }
+  .pcard-wrap--wide .pcard__media { aspect-ratio: 16 / 10; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pcard, .acard, .pcard__shot, .acard__icon, .pcard__arrow { transition: none; }
+}
+
+/* --- App plate (modal preview of an Android app) ------------------------
+   The launcher icon on the blue stage, as it would sit on a home screen. */
 .app-plate {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background:
-    radial-gradient(60% 70% at 50% 40%, rgba(79, 107, 255, 0.22), transparent 70%),
-    var(--bg-secondary);
-}
-.showcase__media .app-plate { position: absolute; inset: 0; }
-.project-modal__preview .app-plate {
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--stage-flutes), var(--stage-glow), var(--stage);
 }
 .app-plate__icon {
-  width: clamp(72px, 22%, 128px);
+  width: clamp(80px, 18%, 128px);
   height: auto;
   aspect-ratio: 1;
   border-radius: 23%;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  transition: transform var(--transition-slow);
-}
-.showcase__row:hover .app-plate__icon { transform: translateY(-4px) scale(1.04); }
-.app-plate__name {
-  font-family: var(--font-display);
-  font-size: clamp(18px, 2.2vw, 26px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  box-shadow: 0 24px 50px -16px rgba(0, 0, 30, 0.7);
 }
 .app-plate__meta {
   font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.showcase__meta {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 12px;
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.showcase__who {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--text-secondary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.showcase__name {
-  color: var(--text-primary);
-}
-
-.showcase__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.showcase__year {
-  flex-shrink: 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.showcase__title {
-  margin: 0;
-  font-size: clamp(19px, 2.1vw, 26px);
-  font-weight: 600;
-  line-height: 1.28;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-
-.showcase__cta {
-  align-self: flex-start;
-  margin-top: 12px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: none;
-  border: 0;
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: color var(--transition-normal);
-}
-
-.showcase__cta:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 5px;
-}
-
-.showcase__cta .lucide {
-  width: 16px;
-  height: 16px;
-  transition: transform var(--transition-normal);
-}
-
-.showcase__row:hover .showcase__cta,
-.showcase__cta:focus-visible {
-  color: var(--accent);
-}
-
-.showcase__row:hover .showcase__cta .lucide,
-.showcase__cta:focus-visible .lucide {
-  transform: translateX(4px);
-}
-
-.showcase__row:hover .showcase__shot {
-  transform: scale(1.03);
-}
-
-/* The rule belongs to the row above it, so the last row closes the section
-   with the section seam instead of a second line next to it. */
-.showcase__rule {
-  height: 1px;
-  width: 100%;
-  margin-top: 22px;
-  background: var(--border);
-}
-
-@media (min-width: 900px) {
-  .showcase__rule {
-    margin-top: 44px;
-  }
-}
-
-.showcase__item:last-child .showcase__rule {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .showcase__shot,
-  .showcase__cta,
-  .showcase__cta .lucide {
-    transition: none;
-  }
-
-  .showcase__row:hover .showcase__shot {
-    transform: none;
-  }
+  color: rgba(226, 232, 255, 0.85);
 }
 
 /* --- Browser frame -------------------------------------------------------
@@ -1436,7 +1351,7 @@ section:not(:last-of-type)::after {
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--bg-secondary);
-  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  box-shadow: 0 10px 40px rgba(11, 16, 51, 0.12);
 }
 
 .browser-frame__bar {
@@ -1446,7 +1361,7 @@ section:not(:last-of-type)::after {
   align-items: center;
   gap: 10px;
   padding: 0 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: #F4F6FC;
   border-bottom: 1px solid var(--border);
 }
 
@@ -1460,7 +1375,7 @@ section:not(:last-of-type)::after {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(11, 16, 51, 0.14);
 }
 
 .browser-frame__url {
@@ -1503,17 +1418,17 @@ section:not(:last-of-type)::after {
 .tech-pill {
   font-size: 11px;
   padding: 4px 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--accent-soft);
+  border: 1px solid transparent;
   border-radius: 999px;
   color: var(--text-secondary);
   transition: all 0.3s ease;
 }
 
 .tech-pill:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: #dbe1ff;
   color: var(--text-primary);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: transparent;
 }
 
 /* Status Badges */
@@ -1524,23 +1439,27 @@ section:not(:last-of-type)::after {
   flex-shrink: 0;
 }
 
-.status-active { color: #4ade80; }
+/* Status colours tuned for the light page: deep ink on a pale tint. */
+.status-active { color: #15803D; }
+.status-pill.status-active { background: #DCFCE7; }
 .status-active .pulse-dot {
-  background: #4ade80;
-  box-shadow: 0 0 8px #4ade80;
+  background: #22C55E;
+  box-shadow: 0 0 8px #22C55E;
   animation: premiumPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-.status-apk { color: #d9f99d; }
+.status-apk { color: #2433E6; }
+.status-pill.status-apk { background: var(--accent-soft); }
 .status-apk .pulse-dot {
-  background: #bef264;
-  box-shadow: 0 0 8px #bef264;
+  background: #4F6BFF;
+  box-shadow: 0 0 8px #4F6BFF;
 }
 
-.status-dev { color: #818cf8; }
+.status-dev { color: #B45309; }
+.status-pill.status-dev { background: #FEF3C7; }
 .status-dev .pulse-dot {
-  background: #818cf8;
-  box-shadow: 0 0 8px #818cf8;
+  background: #F59E0B;
+  box-shadow: 0 0 8px #F59E0B;
 }
 
 @keyframes premiumPulse {
@@ -1567,7 +1486,7 @@ section:not(:last-of-type)::after {
 .project-modal__overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(4, 7, 46, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -1576,8 +1495,9 @@ section:not(:last-of-type)::after {
   position: relative;
   z-index: 1;
   background: var(--bg-card);
-  border: 1px solid var(--border-hover);
-  border-radius: 24px;
+  border: 0;
+  box-shadow: 0 40px 100px -30px rgba(4, 7, 46, 0.6);
+  border-radius: 32px;
   width: 100%;
   max-width: 880px;
   max-height: 90vh;
@@ -1585,7 +1505,7 @@ section:not(:last-of-type)::after {
   animation: modalIn 0.3s ease;
   /* Firefox / standards. The WebKit block below covers Chrome and Safari. */
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  scrollbar-color: rgba(11, 16, 51, 0.16) transparent;
 }
 
 .project-modal__panel::-webkit-scrollbar {
@@ -1599,13 +1519,13 @@ section:not(:last-of-type)::after {
 /* The border is the trick that makes the thumb look inset rather than glued
    to the panel edge — it paints the card colour around a rounded bar. */
 .project-modal__panel::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(11, 16, 51, 0.16);
   border: 3px solid var(--bg-card);
   border-radius: 999px;
 }
 
 .project-modal__panel::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(11, 16, 51, 0.3);
 }
 
 @keyframes modalIn {
@@ -1620,7 +1540,7 @@ section:not(:last-of-type)::after {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.06);
+  background: var(--accent-soft);
   border: 1px solid var(--border);
   color: var(--text-primary);
   font-size: 16px;
@@ -1633,7 +1553,7 @@ section:not(:last-of-type)::after {
 }
 
 .project-modal__close:hover {
-  background: rgba(255,255,255,0.12);
+  background: #dbe1ff;
 }
 
 /* Breathing room is the point here: the copy is a sales argument, and a
@@ -1901,9 +1821,10 @@ section:not(:last-of-type)::after {
 }
 
 .bento-card {
-    background: rgba(255,255,255,0.02);
-    border: 1px solid var(--border);
-    border-radius: 20px;
+    background: var(--bg-card);
+    border: 1px solid transparent;
+    border-radius: 28px;
+    box-shadow: var(--shadow-card);
     padding: 32px;
     display: flex;
     flex-direction: column;
@@ -1914,10 +1835,10 @@ section:not(:last-of-type)::after {
 }
 
 .bento-card:hover {
-    background: rgba(255,255,255,0.03);
-    border-color: rgba(123, 164, 255, 0.2);
-    transform: translateY(-4px);
-    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    background: var(--bg-card);
+    border-color: transparent;
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
 }
 
 /* Hover glow — a faint wash of the accent pair behind the illustration. It
@@ -1964,7 +1885,7 @@ section:not(:last-of-type)::after {
     justify-content: center;
     border-radius: 50%;
     border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--accent-soft);
     color: var(--text-secondary);
     transition: color var(--transition-normal),
                 border-color var(--transition-normal),
@@ -2053,11 +1974,15 @@ section:not(:last-of-type)::after {
 
 .bento-visual {
     position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 50%;
-    background: linear-gradient(to top, rgba(255,255,255,0.04), transparent);
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    height: calc(50% - 14px);
+    border-radius: 20px;
+    overflow: hidden;
+    /* A tinted tray, so the white mock-ups in the illustrations read on the
+       white card. */
+    background: linear-gradient(180deg, #F4F6FD, #ECEFFA);
     z-index: 1;
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     transform-origin: bottom center;
@@ -2070,13 +1995,14 @@ section:not(:last-of-type)::after {
 /* Section eyebrow: the small glass pill above a centred heading. */
 .section-eyebrow-wrap { display: flex; justify-content: center; margin-bottom: 18px; }
 .section-eyebrow {
+    display: inline-flex;
     padding: 7px 16px;
     border-radius: 999px;
     font-size: 13px;
-    font-weight: 500;
-    color: #c7d2ff;
-    background: rgba(79, 107, 255, 0.12);
-    border: 1px solid rgba(123, 164, 255, 0.28);
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--bg-card);
+    box-shadow: 0 0 0 1px rgba(47, 68, 240, 0.14), 0 6px 16px -10px rgba(47, 68, 240, 0.5);
 }
 
 /* The lead capability sits on the hero's blue stage, flutes and all. */
@@ -2095,7 +2021,12 @@ section:not(:last-of-type)::after {
         linear-gradient(180deg, #0a1290 0%, #1a2ad6 60%, #3653ff 100%);
 }
 .bento-card:first-child .bento-desc { color: rgba(226, 232, 255, 0.85); }
-.bento-card:first-child .bento-visual { background: none; }
+.bento-card:first-child .bento-visual { background: rgba(255, 255, 255, 0.08); }
+.bento-card:first-child .bento-title,
+.bento-card:first-child .bento-icon { color: #fff; }
+.bento-card:first-child .bento-link { color: #fff; background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.25); }
+.bento-card:first-child:hover .bento-link { color: #2433e6; background: #fff; border-color: #fff; }
+.bento-card:first-child::before { display: none; }
 
 /* Phones: a swipeable row instead of a tall stack. The row bleeds past the
    container's 24px gutter so cards slide out to the screen edge, and the
@@ -2910,11 +2841,11 @@ section:not(:last-of-type)::after {
     border-radius: 28px;
     background:
         radial-gradient(120% 60% at 50% 0%, rgba(79, 107, 255, 0.10), transparent 60%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%),
+        linear-gradient(180deg, rgba(232, 236, 255, 0.5), transparent 40%),
         var(--bg-card);
     box-shadow:
-        0 40px 80px -40px rgba(0, 0, 0, 0.9),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        0 40px 80px -40px rgba(11, 16, 51, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
     isolation: isolate;
 }
 
@@ -2928,8 +2859,8 @@ section:not(:last-of-type)::after {
     padding: 1px;
     background: linear-gradient(180deg,
         rgba(123, 164, 255, 0.35),
-        rgba(255, 255, 255, 0.08) 35%,
-        rgba(255, 255, 255, 0.04));
+        rgba(47, 68, 240, 0.25) 35%,
+        rgba(47, 68, 240, 0.08));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -2943,14 +2874,8 @@ section:not(:last-of-type)::after {
     margin: 0 auto clamp(40px, 5vw, 56px);
 }
 
-.contact-eyebrow {
-    display: inline-block;
+.contact-head .section-eyebrow {
     margin-bottom: 18px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--title-grad-end);
 }
 
 .contact-head h2 {
@@ -3035,7 +2960,7 @@ section:not(:last-of-type)::after {
     padding: 14px 44px 14px 16px;
     border: 1px solid var(--border);
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.02);
+    background: #F6F7FC;
     font-size: 14px;
     font-weight: 500;
     color: var(--text-secondary);
@@ -3059,7 +2984,7 @@ section:not(:last-of-type)::after {
     width: 32px;
     height: 32px;
     border-radius: 9px;
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--bg-card);
     border: 1px solid var(--border);
     color: var(--text-muted);
     transition: inherit;
@@ -3094,7 +3019,7 @@ section:not(:last-of-type)::after {
 
 .radio-chip:hover {
     border-color: var(--border-hover);
-    background: rgba(255, 255, 255, 0.035);
+    background: #EEF1FB;
     color: var(--text-primary);
 }
 
@@ -3192,7 +3117,7 @@ section:not(:last-of-type)::after {
     padding: 15px 16px;
     border: 1px solid var(--border);
     border-radius: 12px;
-    background: rgba(5, 6, 8, 0.6);
+    background: #F6F7FC;
     color: var(--text-primary);
     font-size: 15px;
     outline: none;
@@ -3286,7 +3211,7 @@ section:not(:last-of-type)::after {
     margin-top: 1px;
     border: 1px solid var(--border-hover);
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.03);
+    background: var(--bg-card);
     color: #fff;
     transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
@@ -3322,7 +3247,7 @@ section:not(:last-of-type)::after {
 .checkbox-label a {
     color: var(--text-primary);
     text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.3);
+    text-decoration-color: rgba(11, 16, 51, 0.3);
     text-underline-offset: 3px;
     transition: text-decoration-color var(--transition-fast);
 }
@@ -3490,10 +3415,47 @@ section:not(:last-of-type)::after {
    15. Footer
    ========================================================================== */
 .footer {
-    padding: 60px 0;
-    border-top: 1px solid var(--border);
-    background: var(--bg-base);
+    padding: 0 clamp(0px, 1vw, 14px);
+    margin-top: clamp(40px, 6vw, 80px);
 }
+
+.footer-stage {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(56px, 7vw, 96px) 0 36px;
+    border-radius: clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px) 0 0;
+    color: #fff;
+    background:
+        radial-gradient(60% 70% at 50% -10%, rgba(120, 150, 255, 0.55), transparent 70%),
+        var(--stage-flutes),
+        linear-gradient(0deg, #04072E 0%, #08108A 45%, #0F1CB8 80%, #3653FF 100%);
+}
+
+.footer-cta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding-bottom: clamp(40px, 5vw, 64px);
+    margin-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.footer-cta__kicker {
+    display: block;
+    font-size: 15px;
+    color: rgba(226, 232, 255, 0.75);
+}
+.footer-cta__title {
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5.6vw, 72px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: #fff;
+}
+.footer-cta__actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
 .footer-content {
     display: flex;
@@ -3506,39 +3468,42 @@ section:not(:last-of-type)::after {
 .footer-brand {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
 }
 
 .footer-logo {
     height: 22px;
-    width: auto;
-    align-self: flex-start;
+    color: #fff;
 }
 
-.footer-tag {
+.footer-tag,
+.footer-copyright,
+.footer-copyright p {
     font-size: 13px;
-    color: var(--text-muted);
+    color: rgba(226, 232, 255, 0.6);
 }
 
 .footer-links {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 24px;
+    flex-wrap: wrap;
     font-size: 14px;
-    color: var(--text-secondary);
 }
 
-.footer-links .dot {
-    color: var(--border);
+.footer-links a {
+    color: rgba(226, 232, 255, 0.8);
+    transition: color var(--transition-fast);
 }
 
 .footer-links a:hover {
-    color: var(--text-primary);
+    color: #fff;
 }
 
-.footer-copyright {
-    font-size: 13px;
-    color: var(--text-muted);
+@media (max-width: 720px) {
+    .footer-content { flex-direction: column; align-items: flex-start; }
+    .footer-links { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .footer-cta__actions { width: 100%; }
 }
 
 /* ==========================================================================
@@ -3709,10 +3674,10 @@ section:not(:last-of-type)::after {
     border-radius: 50%;
     transform: scale(0);
     animation: ripple 0.6s linear;
-    background-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(47, 68, 240, 0.18);
     pointer-events: none;
 }
-.btn-primary .ripple-effect { background-color: rgba(0, 0, 0, 0.2); }
+.btn-primary .ripple-effect { background-color: rgba(255, 255, 255, 0.3); }
 
 @keyframes ripple {
     to {
@@ -3766,6 +3731,10 @@ section:not(:last-of-type)::after {
         width: 100%;
     }
 
+    .nav-links .lang-toggle { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); }
+    .nav-links .lang-btn { color: rgba(255, 255, 255, 0.6); }
+    .nav-links .lang-btn.active { color: #fff; background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); }
+
     /* Mobile Glow Enhancements */
     .blue-glow {
         top: -5%;
@@ -3793,9 +3762,9 @@ section:not(:last-of-type)::after {
         gap: 5px;
         width: 40px;
         height: 40px;
-        background: rgba(255, 255, 255, 0.05);
+        background: var(--bg-card);
         border: 1px solid var(--border);
-        border-radius: 10px;
+        border-radius: 12px;
         cursor: pointer;
         z-index: 101;
         padding: 8px;
@@ -3817,7 +3786,8 @@ section:not(:last-of-type)::after {
         left: 0;
         width: 100%;
         height: 100vh;
-        background: rgba(5, 6, 8, 0.98);
+        /* The menu opens on the blue stage, whatever the bar looks like. */
+        background: var(--stage-flutes), var(--stage-glow), var(--stage);
         flex-direction: column;
         align-items: center;
         justify-content: center;
@@ -3832,8 +3802,29 @@ section:not(:last-of-type)::after {
         pointer-events: all;
     }
     
-    .nav-link {
+    .nav-link,
+    .navbar .nav-link {
         font-size: 24px;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+        color: #fff;
+    }
+
+    .navbar .nav-link::after {
+        background: #fff;
+    }
+
+    .mobile-menu-toggle[aria-expanded="true"] span,
+    .navbar .mobile-menu-toggle[aria-expanded="true"] span {
+        background: #fff;
+    }
+
+    .mobile-menu-toggle[aria-expanded="true"] {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.25);
     }
     
     .nav-right {
@@ -3864,10 +3855,6 @@ section:not(:last-of-type)::after {
         width: 100%;
     }
 
-    .footer-content {
-        flex-direction: column;
-        text-align: center;
-    }
 }
 
 /* ==========================================================================
@@ -3966,7 +3953,7 @@ section:not(:last-of-type)::after {
     border-radius: 24px;
     background:
         radial-gradient(120% 80% at 50% 100%, rgba(79, 107, 255, 0.10), transparent 70%),
-        rgba(255, 255, 255, 0.02);
+        rgba(255, 255, 255, 0.6);
     overflow: hidden;
 }
 
@@ -4231,7 +4218,7 @@ html[lang="es"] .legal__note {
     border-radius: 22px;
     background:
         radial-gradient(120% 90% at 100% 0%, rgba(79, 107, 255, 0.08), transparent 60%),
-        rgba(255, 255, 255, 0.02);
+        rgba(255, 255, 255, 0.6);
     transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 

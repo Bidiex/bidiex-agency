@@ -5,7 +5,6 @@
  */
 import { I18n, getLang, t } from './i18n.js';
 import { MotionLibrary } from './motion.js';
-import { Showcase } from './showcase.js';
 import { TextMotion } from './text-motion.js';
 import { projectsById, localizeProject } from '../data/projects.js';
 import { withBase } from '../utils/url.js';
@@ -398,7 +397,7 @@ const Contact = (function() {
     return { init };
 })();
 
-// 9. Projects Module — the detail dialog. The list itself is src/scripts/showcase.js.
+// 9. Projects Module — the detail dialog for the project cards.
 const Projects = (() => {
 
   // ── Project data — single source in src/data/projects.js ──
@@ -550,7 +549,9 @@ const Projects = (() => {
     // click that bubbles up to here. No keydown branch of its own — the row is
     // not focusable, so it would never have fired.
     document.querySelectorAll('[data-project]').forEach(row => {
-      row.addEventListener('click', () => {
+      row.addEventListener('click', (e) => {
+        // A link inside a card (the APK download) does its own thing.
+        if (e.target.closest('a')) return;
         openModal(row.dataset.project);
       });
     });
@@ -624,7 +625,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ScrollProgress.init();
     BackToTop.init();
     Projects.init();
-    Showcase.init();
     Contact.init();
     MotionLibrary.init();
     CardGlow.init();
