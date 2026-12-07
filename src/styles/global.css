@@ -1297,10 +1297,29 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
 @media (max-width: 900px) {
   .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 640px) {
-  .pgrid, .agrid { grid-template-columns: 1fr; gap: 16px; }
-  .pcard-wrap--wide { grid-column: auto; }
+/* Phones: each group is a swipeable row, like the services. The row bleeds
+   past the container's 24px gutter so cards slide out to the screen edge,
+   snaps card by card, and the next card peeks in to show there is more. */
+@media (max-width: 767px) {
+  .pgrid, .agrid {
+    display: flex;
+    gap: 12px;
+    margin: 0 -24px;
+    padding: 8px 24px 24px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 24px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pgrid::-webkit-scrollbar, .agrid::-webkit-scrollbar { display: none; }
+  .pgrid > li { flex: 0 0 85%; scroll-snap-align: start; }
+  .agrid > li { flex: 0 0 78%; scroll-snap-align: start; }
   .pcard-wrap--wide .pcard__media { aspect-ratio: 16 / 10; }
+  /* The lift on hover would be clipped by the scroller; touch has no hover anyway. */
+  .pcard:hover, .acard:hover { transform: none; }
+  .pgrid + .pgroup__title { margin-top: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pcard, .acard, .pcard__shot, .acard__icon, .pcard__arrow { transition: none; }
