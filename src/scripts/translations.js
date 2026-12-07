@@ -1,7 +1,7 @@
 /**
  * Bidiex Studio — i18n dictionary (ES / EN)
  * Keys are referenced from markup via data-i18n / data-i18n-placeholder /
- * data-i18n-aria / data-i18n-title.
+ * data-i18n-aria / data-i18n-title / data-i18n-alt.
  *
  * Project and capability copy is not typed here: it lives, in both languages,
  * in src/data/, and the keys for it are derived at the bottom of this file.
@@ -64,6 +64,16 @@ export const translations = {
         "projects.web": "Web y SaaS",
         "projects.apps": "Apps Android",
         "projects.appsNote": "Descarga directa · sin cuentas ni nube",
+        "projects.web.kicker": "Para tu negocio",
+        "projects.web.title": "Tu negocio, al día desde cualquier pantalla.",
+        "projects.web.text": "Pedidos, ventas y clientes en un panel que abres desde el navegador, sin instalar nada.",
+        "projects.web.chip": "Pedido confirmado",
+        "projects.web.alt": "Dueña de un restaurante revisando su panel en el portátil",
+        "projects.apps.kicker": "Para tu día a día",
+        "projects.apps.title": "Apps que ordenan lo cotidiano.",
+        "projects.apps.text": "Tus finanzas, tu carro y tu celular en orden, con apps que funcionan sin cuentas ni nube.",
+        "projects.apps.chip": "SOAT en 12 días",
+        "projects.apps.alt": "Joven sonriendo mientras usa una app en su celular",
         "project.details": "Detalles",
         "status.active": "En producción",
         "status.dev": "En desarrollo",
@@ -247,6 +257,16 @@ export const translations = {
         "projects.web": "Web and SaaS",
         "projects.apps": "Android apps",
         "projects.appsNote": "Direct download · no accounts, no cloud",
+        "projects.web.kicker": "For your business",
+        "projects.web.title": "Your business, up to date on any screen.",
+        "projects.web.text": "Orders, sales and customers in a dashboard you open in the browser, with nothing to install.",
+        "projects.web.chip": "Order confirmed",
+        "projects.web.alt": "Restaurant owner checking her dashboard on a laptop",
+        "projects.apps.kicker": "For your everyday",
+        "projects.apps.title": "Apps that sort out the everyday.",
+        "projects.apps.text": "Your money, your car and your phone in order, with apps that work without accounts or cloud.",
+        "projects.apps.chip": "Car insurance due in 12 days",
+        "projects.apps.alt": "Young man smiling while using an app on his phone",
         "project.details": "Details",
         "status.active": "Live",
         "status.dev": "In development",

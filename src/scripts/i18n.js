@@ -53,6 +53,14 @@ function apply(lang) {
         }
     });
 
+    // 5. Image descriptions
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (dict[key]) {
+            el.alt = dict[key];
+        }
+    });
+
     // Update UI buttons
     document.querySelectorAll('.lang-btn').forEach(btn => {
         if (btn.getAttribute('data-lang') === lang) {
