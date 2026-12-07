@@ -24,9 +24,8 @@ export const translations = {
         "nav.menu": "Abrir menú",
         
         // Hero
-        "hero.badge": "✦ Estudio Independiente de Software",
-        "hero.title": "Construimos Productos Digitales que Impulsan Negocios.",
-        "hero.subtitle": "Ingeniería de software, diseño de producto y automatización combinados para crear soluciones digitales escalables que resuelven problemas reales y generan valor a largo plazo.",
+        "hero.title": "Software que impulsa tu emprendimiento",
+        "hero.subtitle": "Diseñamos y construimos webs, plataformas SaaS y apps que hacen crecer tu negocio.",
         "hero.ctaPrimary": "Ver Proyectos",
         "hero.ctaSecondary": "Contáctanos",
         "hero.card.balance": "Disponible ahora",
@@ -208,9 +207,8 @@ export const translations = {
         "nav.menu": "Open menu",
         
         // Hero
-        "hero.badge": "✦ Independent Software Studio",
-        "hero.title": "We Build Digital Products that Drive Businesses.",
-        "hero.subtitle": "Software engineering, product design, and automation combined to create scalable digital solutions that solve real problems and generate long-term value.",
+        "hero.title": "Software that powers your business",
+        "hero.subtitle": "We design and build websites, SaaS platforms and apps that help your business grow.",
         "hero.ctaPrimary": "View Projects",
         "hero.ctaSecondary": "Contact Us",
         "hero.card.balance": "Available now",

@@ -667,20 +667,6 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
     .hero-text { animation: none; }
 }
 
-.hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 22px;
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.88);
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-}
-
 .hero-title {
     margin-bottom: 20px;
     max-width: 14em;
@@ -694,6 +680,7 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
 }
 
 .hero-text .subtitle {
+    text-wrap: balance;
     margin: 0 auto 34px;
     max-width: 600px;
     color: rgba(226, 232, 255, 0.78);
@@ -3735,10 +3722,12 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
     padding: clamp(56px, 7vw, 96px) 0 36px;
     border-radius: clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px) 0 0;
     color: #fff;
-    background:
-        radial-gradient(60% 70% at 50% -10%, rgba(120, 150, 255, 0.55), transparent 70%),
-        var(--stage-flutes),
-        linear-gradient(0deg, #04072E 0%, #08108A 45%, #0F1CB8 80%, #3653FF 100%);
+    /* Flat stage blue, no flutes or glow: a soft dark shade from the bottom
+       and a faint shadow above give it depth without an image. */
+    background: #0F1CB8;
+    box-shadow:
+        inset 0 -140px 160px -80px rgba(4, 7, 46, 0.55),
+        0 -18px 50px -20px rgba(4, 7, 46, 0.35);
 }
 
 .footer-cta {
