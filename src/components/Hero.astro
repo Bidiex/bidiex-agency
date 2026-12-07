@@ -1,13 +1,86 @@
-<section class="hero" id="hero">
-    <div class="container hero-content">
-        <div class="hero-text reveal">
-            <h1 class="gradient-text" data-i18n="hero.title">Construimos Productos Digitales que Impulsan Negocios.</h1>
-            <p class="subtitle" data-i18n="hero.subtitle">Ingeniería de software, diseño de producto y automatización combinados para crear soluciones digitales escalables que resuelven problemas reales y generan valor a largo plazo.</p>
+---
+import { withBase } from '../utils/url.js';
 
-            <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary ripple"><span data-i18n="hero.ctaPrimary">Ver Proyectos</span></a>
-                <a href="#contact" class="btn btn-secondary ripple"><span data-i18n="hero.ctaSecondary">Contáctanos</span></a>
+/**
+ * Hero: a blue stage lit by vertical glass flutes, the headline centred on it
+ * and a small constellation of product cards floating underneath — the work
+ * itself, shown rather than described. The centre card hangs over the
+ * stage's bottom edge into the page.
+ *
+ * The cards are illustrations of real Bidiex products (MoneyControl,
+ * CarCopilot, the Android apps, TraeGo), so they are aria-hidden: everything
+ * they say is said properly further down the page.
+ */
+const icons = ['carcopilot', 'moneycontrol', 'block', 'nowaste'];
+---
+<section class="hero" id="hero">
+    <div class="hero-stage">
+        <div class="hero-stage__flutes" aria-hidden="true"></div>
+        <div class="hero-stage__glow" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+            <div class="hero-text reveal">
+                <span class="hero-eyebrow" data-i18n="hero.badge">✦ Estudio Independiente de Software</span>
+                <h1 class="hero-title" data-i18n="hero.title">Construimos Productos Digitales que Impulsan Negocios.</h1>
+                <p class="subtitle" data-i18n="hero.subtitle">Ingeniería de software, diseño de producto y automatización combinados para crear soluciones digitales escalables que resuelven problemas reales y generan valor a largo plazo.</p>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="pill-btn pill-btn--light">
+                        <span data-i18n="hero.ctaPrimary">Ver Proyectos</span>
+                        <span class="pill-btn__arrow"><i data-lucide="arrow-right"></i></span>
+                    </a>
+                    <a href="#contact" class="pill-btn pill-btn--glass"><span data-i18n="hero.ctaSecondary">Contáctanos</span></a>
+                </div>
             </div>
+        </div>
+
+        <div class="hero-showcase" aria-hidden="true">
+            <!-- Left: MoneyControl balance -->
+            <div class="hcard hcard--glass hcard--left">
+                <div class="hcard__head">
+                    <img src={withBase('apps/moneycontrol.webp')} alt="" width="28" height="28">
+                    <span>MoneyControl</span>
+                </div>
+                <span class="hcard__label" data-i18n="hero.card.balance">Disponible ahora</span>
+                <span class="hcard__big">$1.250.000 <em data-i18n="hero.card.period">Quincena</em></span>
+                <div class="hcard__foot">
+                    <span class="hcard__dot">✦</span>
+                    <span><span data-i18n="hero.card.next">Próximo fijo</span><br><b data-i18n="hero.card.rent">Arriendo · día 30</b></span>
+                    <span class="hcard__go"><i data-lucide="arrow-right"></i></span>
+                </div>
+            </div>
+            <div class="hcard hcard--ghost hcard--bars1"><i></i><span><b></b><b></b></span></div>
+            <div class="hcard hcard--ghost hcard--bars2"><i></i><span><b></b><b></b></span></div>
+
+            <!-- Centre: the studio's work -->
+            <div class="hcard hcard--center">
+                <span class="hcard__chip">Bidiex Studio</span>
+                <p class="hcard__headline"><span data-i18n="hero.card.shipping">Lanzando</span> <strong>4 apps</strong><br><span data-i18n="hero.card.android">Android y SaaS a medida</span></p>
+                <div class="hcard__icons">
+                    {icons.map((name) => <img src={withBase(`apps/${name}.webp`)} alt="" width="44" height="44">)}
+                </div>
+                <div class="hcard__shot"><img src={withBase('traego.webp')} alt="" width="800" height="500"></div>
+                <div class="hcard__badge">
+                    <span class="hcard__stack">
+                        {icons.slice(0, 3).map((name) => <img src={withBase(`apps/${name}.webp`)} alt="" width="22" height="22">)}
+                    </span>
+                    <span><b data-i18n="hero.card.direct">Descarga directa</b><br><span data-i18n="hero.card.noStore">Sin cuentas ni nube</span></span>
+                </div>
+            </div>
+
+            <!-- Right: CarCopilot reminder -->
+            <div class="hcard hcard--blue hcard--right">
+                <span class="hcard__chip hcard__chip--dark"><img src={withBase('apps/carcopilot.webp')} alt="" width="18" height="18"> CarCopilot</span>
+                <span class="hcard__label" data-i18n="hero.card.reminder">Recordatorio</span>
+                <span class="hcard__big hcard__big--white"><span data-i18n="hero.card.soat">SOAT vence</span><br><span data-i18n="hero.card.days">en 12 días</span></span>
+                <span class="hcard__note" data-i18n="hero.card.notice">Te avisamos a las 9:00 a. m.</span>
+                <svg class="hcard__trail" viewBox="0 0 120 60"><path d="M4 52 C 40 50, 52 8, 112 6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/></svg>
+                <span class="hcard__go hcard__go--white"><i data-lucide="arrow-right"></i></span>
+            </div>
+
+            <span class="hero-sticker hero-sticker--a">APPS</span>
+            <span class="hero-sticker hero-sticker--b">SAAS</span>
+            <span class="hero-sticker hero-sticker--c">UI/UX</span>
         </div>
     </div>
 </section>
