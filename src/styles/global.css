@@ -1128,20 +1128,22 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   transform: scale(calc(1 / var(--embed-zoom)));
   transform-origin: top left;
 }
-/* Nothing to show yet: the name on the stage blue, so it reads as intent. */
+/* Nothing to show yet: the name on a soft tint, so it reads as intent. */
 .pcard__plate {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  background: var(--stage-flutes), var(--stage-glow), var(--stage);
+  background:
+    radial-gradient(60% 80% at 80% 100%, rgba(79, 107, 255, 0.18), transparent 70%),
+    linear-gradient(135deg, #EEF1FC, #E3E8FA);
 }
 .pcard__plate span {
   font-family: var(--font-display);
   font-size: clamp(28px, 3.4vw, 44px);
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: #fff;
+  color: var(--text-primary);
 }
 
 .pcard__body {
@@ -1280,12 +1282,16 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
    past the container's 24px gutter so cards slide out to the screen edge,
    snaps card by card, and the next card peeks in to show there is more. */
 @media (max-width: 767px) {
+  /* Sideways only: overflow-y stays hidden so the row never scrolls inside
+     itself, and the padding (taken back by the margins) is the room the
+     cards' shadows need so they are not cut. */
   .pgrid, .agrid {
     display: flex;
     gap: 12px;
-    margin: 0 -24px;
-    padding: 8px 24px 24px;
+    margin: -12px -24px -20px;
+    padding: 12px 24px 40px;
     overflow-x: auto;
+    overflow-y: hidden;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scroll-padding: 0 24px;
@@ -1315,7 +1321,7 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   aspect-ratio: 16 / 9;
   border-radius: 20px;
   overflow: hidden;
-  background: var(--stage-flutes), var(--stage-glow), var(--stage);
+  background: linear-gradient(180deg, #F4F6FD, #E9EDFB);
 }
 .app-plate__icon {
   width: clamp(80px, 18%, 128px);
@@ -1326,7 +1332,7 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
 }
 .app-plate__meta {
   font-size: 13px;
-  color: rgba(226, 232, 255, 0.85);
+  color: var(--text-secondary);
 }
 
 /* --- Browser frame -------------------------------------------------------
@@ -1501,30 +1507,19 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   max-height: 90vh;
   overflow-y: auto;
   animation: modalIn 0.3s ease;
-  /* Firefox / standards. The WebKit block below covers Chrome and Safari. */
-  scrollbar-width: thin;
-  scrollbar-color: rgba(11, 16, 51, 0.16) transparent;
+  /* No visible scrollbar: on desktop it cut into the rounded right edge.
+     The panel still scrolls by wheel, trackpad, touch and keyboard. The clip
+     makes every child, the app showcase included, follow the same corners. */
+  scrollbar-width: none;
+  clip-path: inset(0 round 32px);
 }
 
 .project-modal__panel::-webkit-scrollbar {
-  width: 10px;
+  display: none;
 }
 
-.project-modal__panel::-webkit-scrollbar-track {
-  background: transparent;
-}
 
-/* The border is the trick that makes the thumb look inset rather than glued
-   to the panel edge — it paints the card colour around a rounded bar. */
-.project-modal__panel::-webkit-scrollbar-thumb {
-  background: rgba(11, 16, 51, 0.16);
-  border: 3px solid var(--bg-card);
-  border-radius: 999px;
-}
 
-.project-modal__panel::-webkit-scrollbar-thumb:hover {
-  background: rgba(11, 16, 51, 0.3);
-}
 
 @keyframes modalIn {
   from { opacity: 0; transform: translateY(20px) scale(0.97); }
@@ -1783,6 +1778,7 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   .project-modal__panel {
     max-height: calc(100dvh - 24px);
     border-radius: 20px;
+    clip-path: inset(0 round 20px);
   }
   .project-modal__preview {
     padding: 60px 14px 0;
@@ -1822,13 +1818,11 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   padding: 26px 28px;
   border: 0;
   border-radius: 24px;
-  color: #fff;
-  background: var(--stage-flutes), var(--stage-glow), var(--stage);
+  background: var(--accent-soft);
 }
-.project-modal__block--impact .project-modal__block-title { color: rgba(226, 232, 255, 0.7); }
+.project-modal__block--impact .project-modal__block-title { color: var(--accent); }
 .project-modal__block--impact .project-modal__outcome { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
-.project-modal__block--impact .project-modal__outcome li { color: #fff; }
-.project-modal__block--impact .project-modal__outcome li::before { border-color: #9fb4ff; }
+.project-modal__block--impact .project-modal__outcome li { color: var(--text-primary); }
 .project-modal__features {
   flex-direction: row;
   flex-wrap: wrap;
@@ -1871,27 +1865,19 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.project-modal--app .project-modal__close {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.25);
-  color: #fff;
-}
-.project-modal--app .project-modal__close:hover { background: rgba(255, 255, 255, 0.24); }
-
 .app-show {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
   gap: 28px;
   align-items: center;
-  padding: 48px 0 40px 44px;
-  color: #fff;
+  padding: 48px 0 32px 44px;
+  color: var(--text-primary);
+  /* A soft lavender wash, not the fluted stage: the blue pattern is kept for
+     the hero and the footer. Square corners — the panel clips them. */
   background:
-    radial-gradient(60% 60% at 75% 110%, rgba(140, 165, 255, 0.7), transparent 70%),
-    var(--stage-flutes),
-    var(--stage);
-  border-radius: 32px 32px 0 0;
-  overflow: hidden;
+    radial-gradient(55% 70% at 85% 100%, rgba(79, 107, 255, 0.16), transparent 70%),
+    linear-gradient(180deg, #F4F6FD 0%, #E9EDFB 100%);
 }
 .app-show__info {
   display: flex;
@@ -1904,10 +1890,9 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   width: 88px;
   height: 88px;
   border-radius: 22px;
-  box-shadow: 0 20px 40px -16px rgba(0, 0, 30, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  box-shadow: 0 16px 32px -14px rgba(11, 16, 51, 0.45), 0 0 0 1px rgba(11, 16, 51, 0.06);
 }
-.app-show .status-pill { background: rgba(255, 255, 255, 0.14); color: #fff; }
-.app-show .status-pill .pulse-dot { background: #a5ffcf; box-shadow: 0 0 8px #a5ffcf; }
+.app-show .status-pill { background: var(--bg-card); }
 .app-show__name {
   margin: 0;
   font-family: var(--font-display);
@@ -1915,13 +1900,13 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.035em;
-  color: #fff;
+  color: var(--text-primary);
 }
 .app-show__tagline {
   margin: 0;
   font-size: 16px;
   line-height: 1.5;
-  color: rgba(226, 232, 255, 0.82);
+  color: var(--text-secondary);
 }
 .app-show__facts {
   display: flex;
@@ -1936,28 +1921,40 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   min-width: 78px;
   padding: 10px 14px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
 }
-.app-show__facts b { font-size: 16px; font-weight: 700; color: #fff; }
-.app-show__facts span { font-size: 11px; color: rgba(226, 232, 255, 0.65); }
-.app-show__get { margin-top: 6px; }
+.app-show__facts b { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.app-show__facts span { font-size: 11px; color: var(--text-muted); }
+.app-show__get {
+  margin-top: 6px;
+  color: #fff;
+  background: linear-gradient(135deg, #4f6bff, #2433e6);
+  box-shadow: 0 14px 30px -14px rgba(36, 51, 230, 0.9);
+}
+.app-show__get .pill-btn__arrow { background: rgba(255, 255, 255, 0.18); }
 .app-show__get svg { width: 18px; height: 18px; }
-.app-show__note { margin: 0; font-size: 12px; color: rgba(226, 232, 255, 0.6); }
+.app-show__note { margin: 0; font-size: 12px; color: var(--text-muted); }
 
 .app-show__gallery { min-width: 0; }
+/* The rail scrolls sideways only. Its padding is the room the phones' hover
+   lift and shadows need, so nothing is cut; the edges fade instead of
+   slicing a phone in half where the rail meets the copy. */
 .app-show__rail {
   display: flex;
   gap: 18px;
-  padding: 10px 44px 14px 8px;
+  padding: 16px 44px 40px 24px;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
-  scroll-padding-left: 8px;
+  scroll-padding-left: 24px;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 44px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 44px), transparent 100%);
 }
 .app-show__rail::-webkit-scrollbar { display: none; }
-.app-show__rail:focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: 20px; }
+.app-show__rail:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 20px; }
 
 /* A phone: dark bezel, rounded glass, the screen inside. They rise in turn. */
 .phone {
@@ -1968,8 +1965,8 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   animation-delay: calc(var(--i) * 70ms + 120ms);
 }
 @keyframes phoneIn {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: none; }
+  from { transform: translateY(24px); }
+  to { transform: none; }
 }
 .phone__screen {
   display: block;
@@ -1977,7 +1974,7 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   padding: 6px;
   border-radius: 34px;
   background: #0b0d1c;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 30px 50px -24px rgba(0, 0, 30, 0.9);
+  box-shadow: 0 22px 36px -22px rgba(11, 16, 51, 0.7);
   cursor: zoom-in;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1991,20 +1988,20 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   background: #1a1d33;
 }
 .phone__screen:hover { transform: translateY(-6px); }
-.phone__screen:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.phone__screen:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .phone figcaption {
   margin-top: 10px;
   text-align: center;
   font-size: 12px;
   font-weight: 600;
-  color: rgba(226, 232, 255, 0.8);
+  color: var(--text-secondary);
 }
 
 .app-show__nav {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 6px 44px 0 8px;
+  padding: 0 44px 0 24px;
 }
 .app-show__btn {
   width: 40px;
@@ -2012,12 +2009,12 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  transition: background-color 0.25s ease;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
-.app-show__btn:hover { background: rgba(255, 255, 255, 0.24); }
+.app-show__btn:hover { background: var(--accent); color: #fff; }
 .app-show__btn svg { width: 18px; height: 18px; }
 .app-show__btn--prev svg { transform: rotate(180deg); }
 .app-show__dots { display: flex; gap: 6px; margin-right: auto; order: -1; flex: 1; }
@@ -2025,10 +2022,10 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(11, 16, 51, 0.18);
   transition: width 0.3s ease, background-color 0.3s ease;
 }
-.app-show__dots i.is-on { width: 22px; background: #fff; }
+.app-show__dots i.is-on { width: 22px; background: var(--accent); }
 
 /* A screen at full size, over the whole dialog. */
 .app-zoom {
@@ -2071,9 +2068,9 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
 @media (max-width: 860px) {
   .app-show {
     grid-template-columns: 1fr;
-    padding: 56px 0 28px 24px;
+    padding: 56px 0 20px;
   }
-  .app-show__info { padding-right: 24px; gap: 12px; }
+  .app-show__info { padding: 0 24px; gap: 12px; }
   .app-show__icon { width: 64px; height: 64px; border-radius: 16px; }
   .app-show__name { font-size: 32px; }
   .app-show__tagline { font-size: 15px; }
@@ -2284,28 +2281,6 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
     box-shadow: 0 0 0 1px rgba(47, 68, 240, 0.14), 0 6px 16px -10px rgba(47, 68, 240, 0.5);
 }
 
-/* The lead capability sits on the hero's blue stage, flutes and all. */
-.bento-card:first-child {
-    border-color: rgba(150, 175, 255, 0.45);
-    background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0.07) 22px, rgba(255,255,255,0) 44px),
-        radial-gradient(80% 60% at 50% 110%, rgba(120,150,255,0.7), transparent 70%),
-        linear-gradient(180deg, #0a1290 0%, #1a2ad6 60%, #3653ff 100%);
-    box-shadow: 0 30px 70px -30px rgba(54, 83, 255, 0.8);
-}
-.bento-card:first-child:hover {
-    background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0.09) 22px, rgba(255,255,255,0) 44px),
-        radial-gradient(80% 60% at 50% 110%, rgba(140,165,255,0.8), transparent 70%),
-        linear-gradient(180deg, #0a1290 0%, #1a2ad6 60%, #3653ff 100%);
-}
-.bento-card:first-child .bento-desc { color: rgba(226, 232, 255, 0.85); }
-.bento-card:first-child .bento-visual { background: rgba(255, 255, 255, 0.08); }
-.bento-card:first-child .bento-title,
-.bento-card:first-child .bento-icon { color: #fff; }
-.bento-card:first-child .bento-link { color: #fff; background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.25); }
-.bento-card:first-child:hover .bento-link { color: #2433e6; background: #fff; border-color: #fff; }
-.bento-card:first-child::before { display: none; }
 
 /* Phones: a swipeable row instead of a tall stack. The row bleeds past the
    container's 24px gutter so cards slide out to the screen edge, and the
@@ -2315,9 +2290,10 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
         display: flex;
         gap: 12px;
         width: auto;
-        margin: 0 -24px;
-        padding: 8px 24px 16px;
+        margin: -12px -24px -20px;
+        padding: 12px 24px 40px;
         overflow-x: auto;
+        overflow-y: hidden;
         overscroll-behavior-x: contain;
         scroll-snap-type: x mandatory;
         scroll-padding: 0 24px;
@@ -2327,6 +2303,13 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
 
     .bento-grid::-webkit-scrollbar {
         display: none;
+    }
+
+    /* No lift inside the scroller (it would be clipped). Still a transform:
+       it keeps the card the containing block of its stretched link. */
+    .bento-card,
+    .bento-card:hover {
+        transform: translateZ(0);
     }
 
     .bento-card {
@@ -3932,9 +3915,6 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
         width: 100%;
     }
 
-    .nav-links .lang-toggle { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); }
-    .nav-links .lang-btn { color: rgba(255, 255, 255, 0.6); }
-    .nav-links .lang-btn.active { color: #fff; background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.3); }
 
     .mobile-menu-toggle {
         display: flex;
@@ -3968,8 +3948,8 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
         left: 0;
         width: 100%;
         height: 100vh;
-        /* The menu opens on the blue stage, whatever the bar looks like. */
-        background: var(--stage-flutes), var(--stage-glow), var(--stage);
+        /* A plain light sheet: the blue pattern stays in the hero and footer. */
+        background: var(--bg-base);
         flex-direction: column;
         align-items: center;
         justify-content: center;
@@ -3984,29 +3964,50 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
         pointer-events: all;
     }
     
+    /* The menu sheet is light whatever the bar looks like, so its links stay
+       navy even over the blue hero (where the bar itself is white-on-blue). */
     .nav-link,
-    .navbar .nav-link {
+    .navbar .nav-links .nav-link,
+    body:has(.hero-stage) .navbar:not(.scrolled) .nav-links .nav-link {
         font-size: 24px;
-        color: rgba(255, 255, 255, 0.8);
+        color: var(--text-secondary);
     }
 
-    .navbar .nav-link:hover,
-    .navbar .nav-link.active {
-        color: #fff;
+    .navbar .nav-links .nav-link:hover,
+    .navbar .nav-links .nav-link.active,
+    body:has(.hero-stage) .navbar:not(.scrolled) .nav-links .nav-link:hover {
+        color: var(--text-primary);
     }
 
-    .navbar .nav-link::after {
-        background: #fff;
+    .navbar .nav-links .nav-link::after,
+    body:has(.hero-stage) .navbar:not(.scrolled) .nav-links .nav-link::after {
+        background: var(--text-primary);
     }
 
-    .mobile-menu-toggle[aria-expanded="true"] span,
-    .navbar .mobile-menu-toggle[aria-expanded="true"] span {
-        background: #fff;
+    .navbar .mobile-menu-toggle[aria-expanded="true"],
+    body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle[aria-expanded="true"] {
+        background: var(--bg-card);
+        border-color: var(--border);
     }
 
-    .mobile-menu-toggle[aria-expanded="true"] {
-        background: rgba(255, 255, 255, 0.12);
-        border-color: rgba(255, 255, 255, 0.25);
+    body:has(.hero-stage) .navbar:not(.scrolled) .nav-links .lang-toggle {
+        background: rgba(11, 16, 51, 0.04);
+        border-color: var(--border);
+    }
+
+    body:has(.hero-stage) .navbar:not(.scrolled) .nav-links .lang-btn {
+        color: var(--text-muted);
+    }
+
+    body:has(.hero-stage) .navbar:not(.scrolled) .nav-links .lang-btn.active {
+        color: var(--text-primary);
+        background: var(--bg-card);
+        border-color: var(--border-hover);
+    }
+
+    .navbar .mobile-menu-toggle[aria-expanded="true"] span,
+    body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle[aria-expanded="true"] span {
+        background: var(--text-primary);
     }
     
     .nav-right {

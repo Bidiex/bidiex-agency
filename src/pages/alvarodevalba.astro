@@ -644,23 +644,16 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
             padding: 22px 20px;
             border-radius: var(--radius);
             overflow: hidden;
-            color: #fff;
-            background: radial-gradient(80% 90% at 50% 120%, rgba(140, 165, 255, 0.75), transparent 70%), var(--flutes), var(--stage);
-            box-shadow: 0 24px 50px -20px rgba(47, 68, 240, 0.7);
+            /* A white card: the blue pattern stays in the header only. */
+            color: var(--text);
+            background: var(--card-solid);
+            box-shadow: var(--shadow);
             isolation: isolate;
             transition: transform 0.4s var(--ease);
         }
-        .cta::before {
-            content: "";
-            position: absolute;
-            inset: -40%;
-            z-index: -1;
-            background: radial-gradient(35% 45% at 85% 80%, rgba(160, 185, 255, 0.45), transparent 70%);
-            animation: drift 12s var(--ease) infinite alternate;
-        }
         .cta:active { transform: scale(0.98); }
         .cta__text { display: flex; flex-direction: column; }
-        .cta__kicker { font-size: 13px; color: rgba(255, 255, 255, 0.65); }
+        .cta__kicker { font-size: 13px; color: var(--muted); }
         .cta__title { font-size: 21px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
         .cta__btn {
             flex: none;
@@ -670,8 +663,9 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
             height: 40px;
             padding: 0 16px;
             border-radius: 999px;
-            background: #fff;
-            color: #0b1690;
+            background: linear-gradient(135deg, #4f6bff, #2433e6);
+            color: #fff;
+            box-shadow: 0 10px 22px -12px rgba(36, 51, 230, 0.9);
             font-size: 15px;
             font-weight: 600;
         }
