@@ -388,7 +388,6 @@ const Projects = (() => {
       <div class="app-show">
         <div class="app-show__info">
           <img class="app-show__icon" src="${withBase(p.preview.icon)}" alt="" width="88" height="88">
-          <span class="status-pill status-${p.status}"><span class="pulse-dot"></span>${t(`status.${p.status}`, p.statusLabel)}</span>
           <p class="app-show__name" aria-hidden="true">${p.name}</p>
           <p class="app-show__tagline">${p.tagline}</p>
           ${p.apk ? `

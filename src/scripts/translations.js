@@ -73,7 +73,7 @@ export const translations = {
         "projects.apps.chip": "SOAT en 12 días",
         "projects.apps.alt": "Joven sonriendo mientras usa una app en su celular",
         "project.details": "Detalles",
-        "status.active": "En producción",
+        "status.active": "En vivo",
         "status.dev": "En desarrollo",
         "status.apk": "APK disponible",
         "project.download": "Descargar APK",

@@ -25,7 +25,7 @@ const apps = projects.filter((p) => p.apk);
     </header>
 
     <div class="pband reveal">
-      <img class="pband__bg" src={withBase('/people/web-saas.webp')} alt="Dueña de un restaurante revisando su panel en el portátil" data-i18n-alt="projects.web.alt" width="1600" height="900" loading="lazy" decoding="async" />
+      <div class="pband__photo"><img src={withBase('/people/web-saas.webp')} alt="Dueña de un restaurante revisando su panel en el portátil" data-i18n-alt="projects.web.alt" width="1600" height="900" loading="lazy" decoding="async" /></div>
       <div class="pband__copy">
         <h3 class="pband__group" data-i18n="projects.web">Web y SaaS</h3>
         <p class="pband__title" data-i18n="projects.web.title">Tu negocio, al día desde cualquier pantalla.</p>
@@ -51,11 +51,11 @@ const apps = projects.filter((p) => p.apk);
             </div>
             <div class="pcard__body">
               <div class="pcard__meta">
-                <span class={`status-pill status-${project.status}`}>
-                  <span class="pulse-dot"></span>
+                <span class="pcard__sector" data-i18n={`project.${project.id}.sector`}>{project.tags[project.tags.length - 1]}</span>
+                <span class={`status-mark status-${project.status}`}>
+                  <span class="status-mark__dot" aria-hidden="true"></span>
                   <span data-i18n={`status.${project.status}`}>{project.statusLabel}</span>
                 </span>
-                <span class="pcard__sector" data-i18n={`project.${project.id}.sector`}>{project.tags[project.tags.length - 1]}</span>
               </div>
               <h4 class="pcard__name">{project.name}</h4>
               <p class="pcard__tagline" data-i18n={`project.${project.id}.tagline`}>{project.tagline}</p>
@@ -71,7 +71,7 @@ const apps = projects.filter((p) => p.apk);
     </ul>
 
     <div class="pband pband--apps reveal">
-      <img class="pband__bg" src={withBase('/people/apps.webp')} alt="Joven sonriendo mientras usa una app en su celular" data-i18n-alt="projects.apps.alt" width="880" height="1100" loading="lazy" decoding="async" />
+      <div class="pband__photo"><img src={withBase('/people/apps.webp')} alt="Joven sonriendo mientras usa una app en su celular" data-i18n-alt="projects.apps.alt" width="880" height="1100" loading="lazy" decoding="async" /></div>
       <div class="pband__copy">
         <h3 class="pband__group" data-i18n="projects.apps">Apps Android</h3>
         <p class="pband__title" data-i18n="projects.apps.title">Apps que ordenan lo cotidiano.</p>
@@ -86,10 +86,6 @@ const apps = projects.filter((p) => p.apk);
           <article class="acard reveal" data-project={project.id}>
             <div class="acard__top">
               <img class="acard__icon" src={withBase(project.preview.icon)} alt="" width="64" height="64" loading="lazy" />
-              <span class={`status-pill status-${project.status}`}>
-                <span class="pulse-dot"></span>
-                <span data-i18n={`status.${project.status}`}>{project.statusLabel}</span>
-              </span>
             </div>
             <h4 class="acard__name">{project.name}</h4>
             <p class="acard__tagline" data-i18n={`project.${project.id}.tagline`}>{project.tagline}</p>

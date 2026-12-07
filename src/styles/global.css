@@ -1055,12 +1055,27 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   padding: clamp(36px, 5vw, 64px) clamp(28px, 5vw, 64px) 170px;
   border-radius: 32px;
   color: #fff;
-  background: linear-gradient(160deg, #04072E 0%, #0B1494 55%, #0F1CB8 100%);
+  background: #070D63;
 }
-.pband__bg {
+/* The photo layer carries its own shade, starting at the band's exact blue,
+   so the picture melts into it with no seam, and a faint blue grade keeps a
+   white wall from glowing next to the brand colour. */
+.pband__photo {
   position: absolute;
   inset: 0;
-  z-index: -2;
+  z-index: -1;
+  overflow: hidden;
+}
+.pband__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #070D63 0%, rgba(7, 13, 99, 0.86) 24%, rgba(7, 13, 99, 0.35) 48%, rgba(7, 13, 99, 0) 66%),
+    linear-gradient(0deg, rgba(4, 7, 46, 0.45) 0%, rgba(4, 7, 46, 0) 36%),
+    rgba(15, 28, 184, 0.12);
+}
+.pband__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1070,23 +1085,15 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
 }
 /* A portrait photo: it takes the right of the band and melts into the blue,
    instead of being blown up to the full width and cutting the face. */
-.pband--apps .pband__bg {
-  left: auto;
-  width: 62%;
-  object-position: 50% 38%;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 38%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 38%);
-}
-.pband:hover .pband__bg { transform: scale(1.05); }
-.pband::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+.pband--apps .pband__photo { left: 36%; }
+.pband--apps .pband__photo img { object-position: 50% 36%; }
+.pband--apps .pband__photo::after {
   background:
-    linear-gradient(90deg, rgba(4, 7, 46, 0.86) 0%, rgba(8, 16, 138, 0.62) 34%, rgba(15, 28, 184, 0.12) 62%, rgba(15, 28, 184, 0) 78%),
-    linear-gradient(0deg, rgba(4, 7, 46, 0.45) 0%, rgba(4, 7, 46, 0) 38%);
+    linear-gradient(90deg, #070D63 0%, rgba(7, 13, 99, 0.7) 18%, rgba(7, 13, 99, 0) 46%),
+    linear-gradient(0deg, rgba(4, 7, 46, 0.45) 0%, rgba(4, 7, 46, 0) 36%),
+    rgba(15, 28, 184, 0.12);
 }
+.pband:hover .pband__photo img { transform: scale(1.05); }
 .pband__copy {
   display: flex;
   flex-direction: column;
@@ -1158,7 +1165,7 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   padding: 0 clamp(16px, 2.4vw, 32px);
 }
 @media (prefers-reduced-motion: reduce) {
-  .pband__bg { transition: none; }
+  .pband__photo img { transition: none; }
 }
 
 .pgrid {
@@ -1342,18 +1349,39 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
 }
 .acard__more:hover { background: #dbe1ff; }
 
-/* Status: a small tinted pill. */
-.status-pill {
+/* Status: a dot and a word, set like the sector beside it rather than as
+   a badge. Live pulses softly; in development is a hollow ring. */
+.status-mark {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   flex-shrink: 0;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.status-mark__dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.status-active .status-mark__dot { background: #22C55E; }
+.status-active .status-mark__dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(34, 197, 94, 0.45);
+  animation: statusRing 2.4s ease-out infinite;
+}
+.status-dev .status-mark__dot { border: 1.5px solid #D97706; }
+@keyframes statusRing {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-active .status-mark__dot::after { animation: none; opacity: 0.6; }
 }
 
 @media (max-width: 1100px) {
@@ -1389,17 +1417,15 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   /* Phones: the line sits on the blue at the top and the photo fills the
      lower part, fading in from above, so no face ends up under the text. */
   .pband { min-height: 620px; padding: 28px 22px 130px; border-radius: 26px; }
-  .pband::before { background: linear-gradient(0deg, rgba(4, 7, 46, 0.4) 0%, rgba(4, 7, 46, 0) 30%); }
-  .pband__bg, .pband--apps .pband__bg {
-    top: auto;
-    left: 0;
-    width: 100%;
-    height: 62%;
-    object-position: 76% 30%;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 28%);
-    mask-image: linear-gradient(180deg, transparent 0, #000 28%);
+  .pband__photo, .pband--apps .pband__photo { top: auto; left: 0; height: 64%; }
+  .pband__photo::after, .pband--apps .pband__photo::after {
+    background:
+      linear-gradient(180deg, #070D63 0%, rgba(7, 13, 99, 0.82) 14%, rgba(7, 13, 99, 0.3) 36%, rgba(7, 13, 99, 0) 56%),
+      linear-gradient(0deg, rgba(4, 7, 46, 0.4) 0%, rgba(4, 7, 46, 0) 30%),
+      rgba(15, 28, 184, 0.12);
   }
-  .pband--apps .pband__bg { object-position: 50% 22%; }
+  .pband__photo img { object-position: 76% 30%; }
+  .pband--apps .pband__photo img { object-position: 50% 24%; }
   .pband__title { font-size: 28px; }
   .pband__text { font-size: 15px; }
   .pband__chip, .pband--apps .pband__chip { left: auto; right: 18px; bottom: 140px; font-size: 12px; }
@@ -1534,36 +1560,9 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   border-color: transparent;
 }
 
-/* Status Badges */
-.pulse-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-/* Status colours tuned for the light page: deep ink on a pale tint. */
+/* Status colours tuned for the light page. */
 .status-active { color: #15803D; }
-.status-pill.status-active { background: #DCFCE7; }
-.status-active .pulse-dot {
-  background: #22C55E;
-  box-shadow: 0 0 8px #22C55E;
-  animation: premiumPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-.status-apk { color: #2433E6; }
-.status-pill.status-apk { background: var(--accent-soft); }
-.status-apk .pulse-dot {
-  background: #4F6BFF;
-  box-shadow: 0 0 8px #4F6BFF;
-}
-
 .status-dev { color: #B45309; }
-.status-pill.status-dev { background: #FEF3C7; }
-.status-dev .pulse-dot {
-  background: #F59E0B;
-  box-shadow: 0 0 8px #F59E0B;
-}
 
 @keyframes premiumPulse {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -1678,11 +1677,9 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .project-modal__status::before {
@@ -1691,8 +1688,8 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   height: 6px;
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 8px currentColor;
 }
+.project-modal__status.status-dev::before { background: transparent; border: 1.5px solid currentColor; }
 
 .project-modal__tags {
   display: flex;
@@ -1991,7 +1988,6 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   border-radius: 22px;
   box-shadow: 0 16px 32px -14px rgba(11, 16, 51, 0.45), 0 0 0 1px rgba(11, 16, 51, 0.06);
 }
-.app-show .status-pill { background: var(--bg-card); }
 .app-show__name {
   margin: 0;
   font-family: var(--font-display);

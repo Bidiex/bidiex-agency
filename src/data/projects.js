@@ -42,7 +42,7 @@ export const projects = [
         id: 'traego',
         name: 'TraeGo',
         status: 'active',
-        statusLabel: 'En producción',
+        statusLabel: 'En vivo',
         tagline: 'Plataforma SaaS B2B2C de gestión integral de gastronegocios',
         preview: { type: 'image', src: '/traego.webp' },
         screens: [
@@ -101,7 +101,7 @@ export const projects = [
         id: 'invio',
         name: 'Invio',
         status: 'active',
-        statusLabel: 'En producción',
+        statusLabel: 'En vivo',
         tagline: 'Servicio B2C de invitaciones digitales para todo tipo de eventos',
         preview: { type: 'image', src: '/invio.webp' },
         screens: [
