@@ -90,7 +90,7 @@ const apps = projects.filter((p) => p.apk);
             <p class="acard__tagline" data-i18n={`project.${project.id}.tagline`}>{project.tagline}</p>
             <p class="acard__meta"><span class="acard__android" set:html={platformIcons.android}></span>v{project.apk.version} · {project.apk.size} · Android {project.apk.android}+</p>
             <div class="acard__actions">
-              <a class="acard__get" href={withBase(project.apk.file)} download>
+              <a class="acard__get" href={`#descargar-${project.id}`} data-apk={project.id}>
                 <Icon name="download" />
                 <span data-i18n="project.get">Descargar</span>
               </a>

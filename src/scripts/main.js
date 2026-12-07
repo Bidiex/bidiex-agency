@@ -431,7 +431,7 @@ const Projects = (() => {
             <li><b>${p.apk.size}</b><span>${en ? 'Size' : 'Peso'}</span></li>
             <li><b>${p.apk.android}+</b><span>Android</span></li>
           </ul>
-          <a class="pill-btn pill-btn--light app-show__get" href="${withBase(p.apk.file)}" download>
+          <a class="pill-btn pill-btn--light app-show__get" href="#descargar-${p.id}" data-apk="${p.id}">
             <span>${t('project.download', 'Descargar APK')}</span>
             <span class="pill-btn__arrow">${ICON_DOWNLOAD}</span>
           </a>
@@ -668,10 +668,12 @@ const Projects = (() => {
       ctaTextEl.textContent = t(ctaKey);
     }
     ctaEl.removeAttribute('download');
+    ctaEl.removeAttribute('data-apk');
     ctaEl.target = '_blank';
     if (p.apk) {
-      ctaEl.href = withBase(p.apk.file);
-      ctaEl.setAttribute('download', '');
+      // Opens the download form (DownloadForm.astro): the APK goes by email.
+      ctaEl.href = `#descargar-${p.id}`;
+      ctaEl.dataset.apk = p.id;
       ctaEl.removeAttribute('target');
       ctaEl.classList.remove('disabled');
     } else if (p.hasUrl) {

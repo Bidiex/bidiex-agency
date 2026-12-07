@@ -25,9 +25,11 @@
  * `X-Frame-Options` or a `frame-ancestors` CSP renders as a blank box, so it
  * has to fall back to an image — TraeGo currently sends SAMEORIGIN.
  *
- * `apk` marks an Android app published as a direct download: the file sits in
- * public/apps/ (one per version; delete the old one when a new one lands)
- * and both the modal and the link-in-bio page offer it.
+ * `apk` marks an Android app offered for download. The file lives in the
+ * private Supabase bucket `apks` (project bidiex), never in public/: the
+ * "Descargar" buttons open DownloadForm, and the `download-request` function
+ * emails a link that expires. `file` is only the name; a new version has to be
+ * uploaded there and named in that function's APPS as well.
  *
  * `en` carries the English copy of every prose field (see localizeProject);
  * the i18n dictionary derives the row keys from it, so there is no second copy.

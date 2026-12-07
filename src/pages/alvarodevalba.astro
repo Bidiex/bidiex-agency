@@ -9,14 +9,14 @@
  * on the same fluted blue stage as the landing hero, so both read as Bidiex.
  *
  * The apps come from src/data/projects.js (every entry with `apk`), so a new
- * version only has to be written there. Their "Descargar" buttons point at the
- * file in public/apps/ with `download`, so the phone saves it instead of
- * trying to render it.
+ * version only has to be written there. Their "Descargar" buttons open the
+ * DownloadForm dialog: the link to the APK arrives by email.
  *
  * External links carry utm_* so traffic from the bio is tellable apart.
  */
 import { withBase } from '../utils/url.js';
 import { projects } from '../data/projects.js';
+import DownloadForm from '../components/DownloadForm.astro';
 
 const utm = 'utm_source=instagram&utm_medium=bio&utm_campaign=alvarodevalba';
 const home = `${withBase('/')}?${utm}`;
@@ -138,8 +138,8 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
                             <span class="app__desc">{appBlurb[app.id] ?? app.tagline}</span>
                             <span class="app__meta">{app.apk.size} · Android {app.apk.android}+</span>
                         </div>
-                        <a class="get" href={withBase(app.apk.file)} download
-                           aria-label={`Descargar ${app.name} (APK, ${app.apk.size})`} data-get>
+                        <a class="get" href={`#descargar-${app.id}`} data-apk={app.id}
+                           aria-label={`Descargar ${app.name} (APK, ${app.apk.size})`}>
                             <span class="get__label">Descargar</span>
                             <svg class="get__done" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
                         </a>
@@ -157,7 +157,7 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
                     <span class="help__chev" aria-hidden="true"></span>
                 </summary>
                 <ol>
-                    <li><strong>Descarga</strong> el archivo. Si Chrome pregunta, toca «Descargar de todos modos».</li>
+                    <li><strong>Pide el enlace</strong> con «Descargar»: te llega al correo. Ábrelo en el teléfono y, si Chrome pregunta, toca «Descargar de todos modos».</li>
                     <li><strong>Ábrelo</strong> desde la notificación o desde Archivos › Descargas.</li>
                     <li>Si Android lo pide, <strong>permite instalar apps de esta fuente</strong> y toca «Instalar».</li>
                 </ol>
@@ -205,6 +205,8 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
         </footer>
     </main>
 
+    <DownloadForm source="instagram" />
+
     <script is:inline>
         // iPhone and iPad cannot install an APK: say so instead of letting
         // the button download a file that will never open.
@@ -216,13 +218,6 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
                 if (note) note.hidden = false;
                 document.documentElement.classList.add('is-ios');
             }
-            // A tick after tapping, so the visitor knows the download started.
-            document.querySelectorAll('[data-get]').forEach(function (a) {
-                a.addEventListener('click', function () {
-                    a.classList.add('is-done');
-                    setTimeout(function () { a.classList.remove('is-done'); }, 2600);
-                });
-            });
         })();
     </script>
 
@@ -537,9 +532,10 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
         .get:active { transform: scale(0.94); }
         .get__label, .get__done { grid-area: 1 / 1; transition: opacity 0.25s ease, transform 0.35s var(--ease); }
         .get__done { width: 18px; height: 18px; opacity: 0; transform: scale(0.4); }
-        .get.is-done { background: #30d158; color: #fff; }
-        .get.is-done .get__label { opacity: 0; transform: scale(0.6); }
-        .get.is-done .get__done { opacity: 1; transform: none; }
+        /* Once the link is on its way by email. */
+        .get.is-sent { background: #30d158; color: #fff; }
+        .get.is-sent .get__label { opacity: 0; transform: scale(0.6); }
+        .get.is-sent .get__done { opacity: 1; transform: none; }
         .is-ios .get { opacity: 0.45; }
 
         .ios-note {
