@@ -1686,8 +1686,10 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   color: var(--text-muted);
 }
 /* The page-level section rules (vertical padding, the seam underneath) are
-   for page sections, not for the blocks of a dialog. */
-:where(.project-modal) section { padding: 0; z-index: auto; }
+   for page sections, not for the blocks of a dialog. A class in the selector
+   so it also beats the phone rule further down, which padded every block by
+   40px top and bottom inside the dialog. */
+.project-modal section { padding: 0; z-index: auto; }
 .project-modal section::after { content: none; }
 
 /* Before and after: two labelled rows joined by a thin line, read top to
