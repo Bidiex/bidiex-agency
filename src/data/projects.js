@@ -488,7 +488,7 @@ export const projects = [
                 'Bin with restore and delete forever'
             ]
         },
-        apk: { file: '/apps/nowaste-2.1.apk', version: '2.1', size: '23 MB', android: '11' },
+        apk: { file: '/apps/nowaste-2.2.apk', version: '2.2', size: '2 MB', android: '11' },
         url: null,
         hasUrl: false
     }
