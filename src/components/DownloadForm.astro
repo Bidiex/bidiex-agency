@@ -24,6 +24,9 @@ const apps = Object.fromEntries(
     }]),
 );
 const { source = 'web' } = Astro.props;
+// Must match OCCUPATIONS in supabase/functions/download-request: one tap gives
+// a usable answer, and only "otro" asks for words.
+const occupations = ['negocio', 'empleado', 'independiente', 'estudiante', 'tecnologia', 'otro'];
 ---
 <dialog class="dlf" data-dlf data-apps={JSON.stringify(apps)} data-source={source}
         data-policy={withBase('/politica-de-datos')} aria-labelledby="dlf-title">
@@ -51,10 +54,18 @@ const { source = 'web' } = Astro.props;
                 <span data-k="email"></span>
                 <input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254">
             </label>
-            <label class="dlf__field">
-                <span data-k="occupation"></span>
-                <input name="occupation" type="text" autocomplete="organization-title" required minlength="2" maxlength="160" data-k-ph="occupationPh">
-            </label>
+            <fieldset class="dlf__field dlf__choices">
+                <legend data-k="occupation"></legend>
+                <div class="dlf__chips">
+                    {occupations.map((o) => (
+                        <label class="dlf__chip">
+                            <input type="radio" name="occupation" value={o} required>
+                            <span data-k={`occ_${o}`}></span>
+                        </label>
+                    ))}
+                </div>
+                <input class="dlf__other" name="occupation_detail" type="text" maxlength="80" hidden data-k-ph="otherPh" aria-label="¿A qué te dedicas?">
+            </fieldset>
             <!-- People never see this one; bots fill it. -->
             <label class="dlf__trap" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
 
@@ -95,7 +106,17 @@ const { source = 'web' } = Astro.props;
             name: 'Nombre',
             email: 'Correo',
             occupation: '¿A qué te dedicas?',
-            occupationPh: 'Ej.: contador, estudiante, tengo un restaurante',
+            occ_negocio: 'Tengo un negocio',
+            occ_empleado: 'Soy empleado',
+            occ_independiente: 'Independiente',
+            occ_estudiante: 'Estudiante',
+            occ_tecnologia: 'Trabajo en tecnología',
+            occ_otro: 'Otro',
+            otherPh: 'Cuéntanos a qué te dedicas',
+            errName: 'Escribe tu nombre real.',
+            errEmail: 'Ese correo no parece poder recibir mensajes. Revísalo: ahí te llega el enlace.',
+            errOccupation: 'Elige a qué te dedicas.',
+            errOther: 'Cuéntanos en pocas palabras a qué te dedicas.',
             consent: (url) => `Acepto la <a href="${url}" target="_blank" rel="noopener">política de datos</a> y que Bidiex me escriba sobre esta descarga y sus servicios.`,
             ios: 'Estás en iPhone: estas apps son solo para Android. Pide el enlace y ábrelo desde un teléfono Android.',
             submit: 'Enviarme el enlace',
@@ -115,7 +136,17 @@ const { source = 'web' } = Astro.props;
             name: 'Name',
             email: 'Email',
             occupation: 'What do you do?',
-            occupationPh: 'E.g. accountant, student, I run a restaurant',
+            occ_negocio: 'I run a business',
+            occ_empleado: 'Employee',
+            occ_independiente: 'Freelancer',
+            occ_estudiante: 'Student',
+            occ_tecnologia: 'I work in tech',
+            occ_otro: 'Other',
+            otherPh: 'Tell us what you do',
+            errName: 'Enter your real name.',
+            errEmail: 'That address does not seem able to receive email. Check it: the link goes there.',
+            errOccupation: 'Choose what you do.',
+            errOther: 'Tell us in a few words what you do.',
             consent: (url) => `I accept the <a href="${url}" target="_blank" rel="noopener">data policy</a> and agree that Bidiex may email me about this download and its services.`,
             ios: 'You are on an iPhone: these apps are Android only. Request the link and open it on an Android phone.',
             submit: 'Email me the link',
@@ -142,6 +173,22 @@ const { source = 'web' } = Astro.props;
         const submit = dialog.querySelector<HTMLButtonElement>('[data-dlf-submit]')!;
         const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1);
         let current = '';
+
+        const FIELDS = ['name', 'email', 'occupation', 'occupation_detail'] as const;
+        const field = (k: typeof FIELDS[number]) => form.elements.namedItem(k) as HTMLInputElement | RadioNodeList;
+        const other = form.querySelector<HTMLInputElement>('[name=occupation_detail]')!;
+        // "Otro" is the only choice that needs words: show the box only then.
+        const syncOther = () => {
+            const on = field('occupation').value === 'otro';
+            other.hidden = !on;
+            other.required = on;
+            other.minLength = on ? 3 : 0;
+        };
+        form.addEventListener('change', (e) => {
+            if ((e.target as HTMLInputElement).name !== 'occupation') return;
+            syncOther();
+            if (!other.hidden) other.focus();
+        });
 
         const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'es');
         const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -173,20 +220,19 @@ const { source = 'web' } = Astro.props;
             errorEl.hidden = true;
             submit.disabled = false;
             dialog.classList.remove('is-busy');
-            // Fill in what this visitor typed last time, so a second app is one tap.
+            // Fill in what this visitor gave last time, so a second app is one tap.
             try {
                 const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
-                if (saved) for (const k of ['name', 'email', 'occupation']) {
-                    const input = form.elements.namedItem(k) as HTMLInputElement;
+                if (saved) for (const k of FIELDS) {
+                    const input = field(k);
                     if (!input.value && saved[k]) input.value = saved[k];
                 }
             } catch { /* storage blocked */ }
+            syncOther();
             paint();
             dialog.showModal();
             document.documentElement.classList.add('dlf-open');
-            const first = ['name', 'email', 'occupation']
-                .map((k) => form.elements.namedItem(k) as HTMLInputElement)
-                .find((i) => !i.value);
+            const first = (['name', 'email'] as const).map((k) => field(k) as HTMLInputElement).find((i) => !i.value);
             (first || submit).focus();
         };
 
@@ -205,7 +251,9 @@ const { source = 'web' } = Astro.props;
             open(trigger.dataset.apk!);
         }, true);
 
-        const showError = (key: 'errInvalid' | 'errRate' | 'errServer' | 'errNetwork') => {
+        type ErrKey = 'errInvalid' | 'errRate' | 'errServer' | 'errNetwork' | 'errName' | 'errEmail' | 'errOccupation' | 'errOther';
+        const FIELD_ERR: Record<string, ErrKey> = { name: 'errName', email: 'errEmail', occupation: 'errOccupation', occupation_detail: 'errOther' };
+        const showError = (key: ErrKey) => {
             errorEl.textContent = T[lang()][key];
             errorEl.hidden = false;
         };
@@ -214,6 +262,7 @@ const { source = 'web' } = Astro.props;
             e.preventDefault();
             errorEl.hidden = true;
             if (!form.checkValidity()) {
+                if (!field('occupation').value) showError('errOccupation');
                 form.reportValidity();
                 return;
             }
@@ -221,7 +270,8 @@ const { source = 'web' } = Astro.props;
             const body = {
                 name: String(f.get('name') || '').trim(),
                 email: String(f.get('email') || '').trim(),
-                occupation: String(f.get('occupation') || '').trim(),
+                occupation: String(f.get('occupation') || ''),
+                occupation_detail: other.hidden ? '' : String(f.get('occupation_detail') || '').trim(),
                 website: String(f.get('website') || ''),
                 consent: f.get('consent') === 'on',
                 app: current,
@@ -237,11 +287,15 @@ const { source = 'web' } = Astro.props;
                     body: JSON.stringify(body),
                 });
                 if (!res.ok) {
-                    showError(res.status === 400 ? 'errInvalid' : res.status === 429 ? 'errRate' : 'errServer');
+                    let fieldName = '';
+                    try { fieldName = (await res.json()).field || ''; } catch { /* no body */ }
+                    showError(res.status === 400 ? (FIELD_ERR[fieldName] || 'errInvalid') : res.status === 429 ? 'errRate' : 'errServer');
+                    if (fieldName && fieldName !== 'occupation') (field(fieldName as typeof FIELDS[number]) as HTMLInputElement).focus?.();
                     return;
                 }
                 try {
-                    localStorage.setItem(STORE, JSON.stringify({ name: body.name, email: body.email, occupation: body.occupation }));
+                    const { name, email, occupation, occupation_detail } = body;
+                    localStorage.setItem(STORE, JSON.stringify({ name, email, occupation, occupation_detail }));
                 } catch { /* storage blocked */ }
                 dialog.querySelector('[data-dlf-doneText]')!.innerHTML = T[lang()].doneText(esc(body.email));
                 form.hidden = true;
@@ -327,6 +381,29 @@ const { source = 'web' } = Astro.props;
     }
     .dlf__field input::placeholder { color: #9aa0bd; }
     .dlf__field input:focus { outline: none; border-color: var(--dlf-accent); background: #fff; box-shadow: 0 0 0 4px rgba(47, 68, 240, 0.15); }
+    .dlf__choices { margin: 0; padding: 0; border: 0; min-width: 0; }
+    .dlf__choices legend { padding: 0; margin-bottom: 7px; }
+    .dlf__chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .dlf__chip { position: relative; cursor: pointer; }
+    .dlf__chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+    .dlf__chip span {
+        display: inline-flex; align-items: center;
+        height: 38px; padding: 0 14px;
+        border: 1px solid var(--dlf-line); border-radius: 999px;
+        background: #f7f8fc; color: var(--dlf-text);
+        font-size: 14px; font-weight: 500;
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .dlf__chip:hover span { border-color: rgba(47, 68, 240, 0.45); }
+    .dlf__chip input:checked + span { background: var(--dlf-accent); border-color: var(--dlf-accent); color: #fff; }
+    .dlf__chip input:focus-visible + span { outline: 3px solid rgba(47, 68, 240, 0.35); outline-offset: 2px; }
+    .dlf__other {
+        width: 100%; height: 48px; margin-top: 9px; padding: 0 14px;
+        border: 1px solid var(--dlf-line); border-radius: 14px;
+        background: #f7f8fc; color: var(--dlf-text);
+        font: inherit; font-size: 16px; font-weight: 400; letter-spacing: 0;
+    }
+    .dlf__other:focus { outline: none; border-color: var(--dlf-accent); background: #fff; box-shadow: 0 0 0 4px rgba(47, 68, 240, 0.15); }
     .dlf__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .dlf__check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--dlf-muted); cursor: pointer; }
     .dlf__check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--dlf-accent); }

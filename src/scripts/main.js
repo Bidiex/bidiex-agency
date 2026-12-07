@@ -435,7 +435,7 @@ const Projects = (() => {
             <span>${t('project.download', 'Descargar APK')}</span>
             <span class="pill-btn__arrow">${ICON_DOWNLOAD}</span>
           </a>
-          <p class="app-show__note">${en ? 'Direct download · no accounts, no cloud' : 'Descarga directa · sin cuentas ni nube'}</p>` : ''}
+          <p class="app-show__note">${en ? 'Free · no accounts, no cloud' : 'Gratis · sin cuentas ni nube'}</p>` : ''}
         </div>
         ${shots.length ? `
         <div class="app-show__gallery">
@@ -660,7 +660,7 @@ const Projects = (() => {
 
     const ctaEl = document.getElementById('modalCta');
     const ctaTextEl = document.getElementById('modalCtaText');
-    // An app ships as a direct APK download; a site is visited; anything
+    // An app opens the download form; a site is visited; anything
     // else is still on its way.
     const ctaKey = p.apk ? 'project.download' : p.hasUrl ? 'project.visit' : 'project.soon';
     if (ctaTextEl) {

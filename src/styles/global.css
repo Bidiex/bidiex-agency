@@ -1128,13 +1128,17 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   margin: 0;
   max-width: 36ch;
   font-size: 16px;
-  line-height: 1.55;
-  color: rgba(236, 240, 255, 0.86);
+  line-height: 1.5;
+  font-weight: 500;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(4, 7, 46, 0.3);
 }
 .pband__note {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   font-size: 13px;
-  color: rgba(226, 232, 255, 0.7);
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(4, 7, 46, 0.3);
 }
 /* The cards rise over the band's lower edge, inset from its sides. */
 .pgrid--over, .agrid--over {
@@ -1395,7 +1399,8 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   /* Phones: the line sits on top over a shade from above, the person below. */
   /* Phones: the line sits on the blue at the top and the photo fills the
      lower part, fading in from above, so no face ends up under the text. */
-  .pband { min-height: 620px; padding: 28px 22px 130px; border-radius: 26px; }
+  .pband { min-height: 560px; padding: 26px 22px 120px; border-radius: 26px; }
+  .pband__copy { gap: 8px; }
   .pband__photo, .pband--apps .pband__photo { top: auto; left: 0; height: 64%; }
   .pband__photo::after, .pband--apps .pband__photo::after {
     background:
