@@ -17,6 +17,10 @@
  *                             public/apps/shots/, label in Spanish and `en`).
  *   null                    — nothing to show yet: the row sets the project's
  *                             name in the frame instead of leaving a hole.
+ * `screens` (web projects) are desktop captures of the site and its panel, in
+ * public/projects/ at 1440×900, label in Spanish and `en`. When present, the
+ * modal shows them as a carousel of browser windows instead of `preview`.
+ *
  * Use 'embed' only for sites that allow framing. A site that answers with
  * `X-Frame-Options` or a `frame-ancestors` CSP renders as a blank box, so it
  * has to fall back to an image — TraeGo currently sends SAMEORIGIN.
@@ -41,6 +45,13 @@ export const projects = [
         statusLabel: 'En producción',
         tagline: 'Plataforma SaaS B2B2C de gestión integral de gastronegocios',
         preview: { type: 'image', src: '/traego.webp' },
+        screens: [
+            { src: '/projects/traego-1.webp', label: 'Página de TraeGo', en: 'TraeGo website' },
+            { src: '/projects/traego-2.webp', label: 'Todo el negocio, conectado', en: 'The whole business, connected' },
+            { src: '/projects/traego-3.webp', label: 'Catálogo del restaurante', en: 'Restaurant catalogue' },
+            { src: '/projects/traego-4.webp', label: 'Panel: gestión de pedidos', en: 'Dashboard: orders' },
+            { src: '/projects/traego-5.webp', label: 'Panel: estadísticas del negocio', en: 'Dashboard: business stats' }
+        ],
         tech: ['React', 'Node.js', 'Supabase'],
         meta: ['2026', 'SaaS', 'B2B2C'],
         tags: ['Web App', 'Gestión de gastronegocios'],
@@ -93,6 +104,11 @@ export const projects = [
         statusLabel: 'En producción',
         tagline: 'Servicio B2C de invitaciones digitales para todo tipo de eventos',
         preview: { type: 'image', src: '/invio.webp' },
+        screens: [
+            { src: '/projects/invio-1.webp', label: 'Página de Invio', en: 'Invio website' },
+            { src: '/projects/invio-2.webp', label: 'Panel del anfitrión', en: 'Host dashboard' },
+            { src: '/projects/invio-3.webp', label: 'Invitación de ejemplo', en: 'Sample invitation' }
+        ],
         tech: ['Next.js', 'Tailwind', 'Stripe'],
         meta: ['2026', 'B2C', 'Web'],
         tags: ['Web', 'Eventos'],
@@ -139,108 +155,62 @@ export const projects = [
         hasUrl: true
     },
     {
-        id: 'albumcorp',
-        name: 'AlbumCorp',
-        status: 'active',
-        statusLabel: 'En producción',
-        tagline: 'Plataforma SaaS B2B de álbumes de colección estilo Panini para empresas',
-        preview: { type: 'image', src: '/albumcorp.webp' },
-        tech: ['React', 'TypeScript', 'PostgreSQL'],
-        meta: ['2025', 'SaaS B2B', 'Platform'],
-        tags: ['Web App', 'Entretenimiento', 'Cultura organizacional'],
-        problem: 'En equipos grandes, híbridos o repartidos en varias sedes la gente no llega a conocerse, y las iniciativas de cultura terminan siendo correos que nadie abre.',
-        solution: 'Un álbum de láminas digital hecho con el equipo real de la empresa: sobres periódicos, intercambio entre compañeros, medallas por área y ranking de coleccionistas.',
-        outcome: [
-            'Participación voluntaria: el juego logra lo que no logra un comunicado interno',
-            'Los colaboradores se descubren entre áreas y sedes',
-            'Puesta en marcha en tres pasos: registro, carga del equipo y enlace de acceso',
-            'Láminas legendarias y retos que sostienen el interés en el tiempo'
-        ],
-        features: [
-            'Creación personalizada de álbum',
-            'Intercambio de laminitas',
-            'Obtención de medallas y logros',
-            'Ranking de coleccionistas',
-            'Parametrización de entrega de sobres',
-            '3 tipos de láminas',
-            'Autenticación por usuario'
-        ],
-        en: {
-            statusLabel: 'Live',
-            tagline: 'B2B SaaS platform for Panini-style corporate sticker albums',
-            tags: ['Web App', 'Entertainment', 'Company culture'],
-            problem: 'In large, hybrid or multi-site teams people never get to know each other, and culture initiatives end up as emails nobody opens.',
-            solution: 'A digital sticker album made with the company’s real team: periodic packs, trading between colleagues, team badges and a collectors’ leaderboard.',
-            outcome: [
-                'Voluntary engagement: the game achieves what an internal memo cannot',
-                'Employees discover each other across teams and offices',
-                'Up and running in three steps: sign-up, team upload and access link',
-                'Legendary stickers and challenges that keep interest alive over time'
-            ],
-            features: [
-                'Custom album creation',
-                'Sticker trading',
-                'Badges and achievements',
-                'Collectors’ leaderboard',
-                'Configurable pack delivery',
-                '3 sticker types',
-                'Per-user authentication'
-            ]
-        },
-        url: 'https://albumcorp.vercel.app',
-        hasUrl: true
-    },
-    {
-        id: 'citum',
-        name: 'Citum',
+        id: 'boleet',
+        name: 'Boleet',
         status: 'dev',
         statusLabel: 'En desarrollo',
-        tagline: 'Plataforma SaaS B2B2C de agendamiento y POS para negocios de servicios',
-        preview: null,
-        tech: ['Vite', 'Supabase', 'OpenAI'],
+        tagline: 'Plataforma SaaS B2B2C de boletería con QR para eventos pequeños y medianos',
+        preview: { type: 'image', src: '/projects/boleet-2.webp' },
+        screens: [
+            { src: '/projects/boleet-1.webp', label: 'Página de Boleet', en: 'Boleet website' },
+            { src: '/projects/boleet-2.webp', label: 'Panel del organizador', en: 'Organiser dashboard' },
+            { src: '/projects/boleet-3.webp', label: 'Ventas por confirmar', en: 'Sales to confirm' },
+            { src: '/projects/boleet-4.webp', label: 'Página de compra', en: 'Checkout page' }
+        ],
+        tech: ['Vite', 'TypeScript', 'Supabase'],
         meta: ['2026', 'SaaS', 'B2B2C'],
-        tags: ['Web App', 'Agendamiento'],
-        problem: 'Consultorios, salones y centros de bienestar siguen agendando en cuaderno o por chat: citas que se cruzan, clientes que no llegan y una caja que no cuadra con la agenda.',
-        solution: 'Un panel donde el negocio organiza la agenda de todos sus profesionales, servicios, clientes e inventario, y un portal público propio donde el cliente reserva solo, a cualquier hora.',
+        tags: ['Web App', 'Eventos y boletería'],
+        problem: 'Verbenas, conciertos y fiestas de hasta 5.000 personas venden la boleta por WhatsApp, cobran por transferencia, llevan la lista en Excel y controlan la puerta con una manilla que cualquiera puede duplicar. Las ticketeras grandes, mientras tanto, se quedan con el 10 % y pagan días después del evento.',
+        solution: 'Una boletería propia para el organizador: vende desde su enlace, cobra directo por Nequi o Bre-B y cada asistente recibe una entrada con QR firmado que los porteros validan desde el celular, incluso sin señal.',
         outcome: [
-            'Reservas 24/7 desde un enlace propio, sin atender el teléfono',
-            'Cero citas cruzadas: la disponibilidad se calcula por profesional en tiempo real',
-            'Cobro y ticket PDF en el mismo lugar donde se agendó la cita',
-            'Varios negocios o sucursales bajo una sola cuenta'
+            'El dinero llega al organizador al instante: Boleet no toca los pagos',
+            'Entradas que no se pueden duplicar: la firma del QR delata las falsas',
+            'La puerta sigue funcionando sin internet, con varios porteros a la vez',
+            'Ventas, aforo y ritmo de entrada en vivo desde un solo panel'
         ],
         features: [
-            'Agenda multi-profesional',
-            'Portal público de reservas',
-            'POS y facturación con tickets PDF',
-            'Gestión de clientes e inventario',
-            'Agente de WhatsApp',
-            'Asistente de IA',
-            'Multi-negocio'
+            'Página de compra propia o insertada en la web del organizador',
+            'Pagos por Nequi y Bre-B',
+            'QR firmado con validación sin señal',
+            'App de portería para varios porteros',
+            'Vendedores con enlace propio',
+            'Códigos de descuento',
+            'Informe y estadísticas del evento'
         ],
         en: {
             statusLabel: 'In development',
-            tagline: 'B2B2C SaaS platform for booking and POS for service businesses',
-            tags: ['Web App', 'Booking'],
-            problem: 'Clinics, salons and wellness centres still book in a notebook or over chat: double-booked slots, no-shows and a till that never matches the calendar.',
-            solution: 'A dashboard where the business runs every professional’s calendar, services, clients and stock, plus a public booking page of its own where customers book themselves, any time.',
+            tagline: 'B2B2C SaaS ticketing platform with QR codes for small and mid-sized events',
+            tags: ['Web App', 'Events and ticketing'],
+            problem: 'Street parties, concerts and events of up to 5,000 people sell tickets over WhatsApp, take payment by transfer, keep the guest list in Excel and guard the door with a wristband anyone can copy. Big ticketing platforms, meanwhile, keep 10% and pay out days after the event.',
+            solution: 'The organiser’s own box office: sales from their own link, payment straight to them, and every guest gets a signed QR ticket that door staff validate from their phones, even with no signal.',
             outcome: [
-                '24/7 bookings from the business’s own link, without picking up the phone',
-                'Zero double bookings: availability is computed per professional in real time',
-                'Checkout and PDF receipt in the same place the appointment was booked',
-                'Several businesses or branches under a single account'
+                'Money reaches the organiser instantly: Boleet never touches payments',
+                'Tickets that cannot be copied: the QR signature exposes fakes',
+                'The door keeps working offline, with several staff at once',
+                'Sales, capacity and entry rate live from a single dashboard'
             ],
             features: [
-                'Multi-professional calendar',
-                'Public booking portal',
-                'POS and invoicing with PDF receipts',
-                'Client and inventory management',
-                'WhatsApp agent',
-                'AI assistant',
-                'Multi-business'
+                'Own checkout page, or embedded in the organiser’s website',
+                'Local instant payments (Nequi, Bre-B)',
+                'Signed QR with offline validation',
+                'Door app for multiple staff',
+                'Sellers with their own link',
+                'Discount codes',
+                'Event report and statistics'
             ]
         },
-        url: null,
-        hasUrl: false
+        url: 'https://boleet.vercel.app',
+        hasUrl: true
     },
     {
         id: 'sellogo',
@@ -248,7 +218,12 @@ export const projects = [
         status: 'dev',
         statusLabel: 'En desarrollo',
         tagline: 'Plataforma SaaS B2B2C de tarjetas de fidelización digitales',
-        preview: null,
+        preview: { type: 'image', src: '/projects/sellogo-1.webp' },
+        screens: [
+            { src: '/projects/sellogo-1.webp', label: 'Página de SelloGo', en: 'SelloGo website' },
+            { src: '/projects/sellogo-2.webp', label: 'Sellos, registro y actividad', en: 'Stamps, sign-up and activity' },
+            { src: '/projects/sellogo-3.webp', label: 'Configura tu tarjeta', en: 'Set up your card' }
+        ],
         tech: ['React Native', 'Firebase'],
         meta: ['2026', 'App', 'B2B2C'],
         tags: ['Web App', 'Fidelización de clientes'],

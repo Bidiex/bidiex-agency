@@ -2065,6 +2065,54 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   background: rgba(255, 255, 255, 0.14);
 }
 
+/* --- Web showcase: the site and its panel, one browser window per slide.
+   The rail scrolls sideways a whole window at a time; the captures are
+   1440×900, so the window is 16:10 and nothing is cropped. */
+.web-show { display: flex; flex-direction: column; gap: 14px; }
+.web-show__rail {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  border-radius: 14px;
+}
+.web-show__rail::-webkit-scrollbar { display: none; }
+.web-show__rail:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.web-show__slide {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.web-show__slide figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.project-modal__preview .web-show__screen {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  aspect-ratio: 16 / 10;
+  cursor: zoom-in;
+}
+.web-show__screen:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.web-show__screen:hover .browser-frame__shot { transform: scale(1.015); }
+.web-show__nav { padding: 0; }
+.app-zoom--web { z-index: 4; }
+.app-zoom--web img {
+  max-width: min(100%, 1440px);
+  max-height: calc(100vh - 120px);
+  object-fit: contain;
+  border-width: 0;
+  border-radius: 12px;
+}
+
 @media (max-width: 860px) {
   .app-show {
     grid-template-columns: 1fr;
@@ -2083,7 +2131,7 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
 }
 @media (prefers-reduced-motion: reduce) {
   .phone, .app-zoom { animation: none; }
-  .phone__screen { transition: none; }
+  .phone__screen, .web-show__screen .browser-frame__shot { transition: none; }
 }
 
 /* ==========================================================================

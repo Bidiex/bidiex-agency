@@ -457,6 +457,86 @@ const Projects = (() => {
   };
 
   /**
+   * A web project with `screens` opens on a carousel of browser windows: the
+   * site and its panel, one capture per slide, with arrows, dots and a click
+   * to see it full size. Shares the dots, arrows and zoom of the app showcase.
+   */
+  const renderWebShow = (el, p) => {
+    const en = getLang() === 'en';
+    const screens = p.screens;
+    const label = (s) => (en && s.en) || s.label;
+    let host = '';
+    try { host = p.url ? new URL(p.url).host : ''; } catch { host = ''; }
+    el.innerHTML = `
+      <div class="web-show">
+        <div class="web-show__rail" tabindex="0" aria-label="${en ? 'Screens' : 'Pantallas'}">
+          ${screens.map((s, i) => `
+            <figure class="web-show__slide">
+              <div class="browser-frame">
+                <div class="browser-frame__bar">
+                  <span class="browser-frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  ${host ? `<span class="browser-frame__url">${host}</span>` : ''}
+                </div>
+                <button type="button" class="browser-frame__viewport web-show__screen" data-zoom="${i}" aria-label="${en ? 'Enlarge' : 'Ampliar'}: ${label(s)}">
+                  <img class="browser-frame__shot" src="${withBase(s.src)}" alt="${p.name}: ${label(s)}" width="1440" height="900"${i ? ' loading="lazy"' : ''}>
+                </button>
+              </div>
+              <figcaption>${label(s)}</figcaption>
+            </figure>`).join('')}
+        </div>
+        ${screens.length > 1 ? `
+        <div class="app-show__nav web-show__nav">
+          <button type="button" class="app-show__btn app-show__btn--prev" aria-label="${en ? 'Previous' : 'Anterior'}">${ICON_ARROW}</button>
+          <div class="app-show__dots" aria-hidden="true">${screens.map((_, i) => `<i${i === 0 ? ' class="is-on"' : ''}></i>`).join('')}</div>
+          <button type="button" class="app-show__btn" aria-label="${en ? 'Next' : 'Siguiente'}">${ICON_ARROW}</button>
+        </div>` : ''}
+        <div class="app-zoom app-zoom--web" hidden>
+          <button type="button" class="app-zoom__close" aria-label="${en ? 'Close' : 'Cerrar'}">✕</button>
+          <img alt="">
+          <p class="app-zoom__label"></p>
+        </div>
+      </div>`;
+
+    const rail = el.querySelector('.web-show__rail');
+    const slides = Array.from(rail.children);
+    const dots = Array.from(el.querySelectorAll('.app-show__dots i'));
+    const current = () => Math.round(rail.scrollLeft / rail.clientWidth);
+    // Wraps around: the last slide's arrow goes back to the first.
+    const go = (i) => {
+      const n = (i + slides.length) % slides.length;
+      rail.scrollTo({ left: slides[n].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' });
+    };
+    rail.addEventListener('scroll', () => requestAnimationFrame(() => {
+      const i = Math.min(dots.length - 1, current());
+      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+    }), { passive: true });
+    rail.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+    });
+    el.querySelector('.app-show__btn--prev')?.addEventListener('click', () => go(current() - 1));
+    el.querySelector('.app-show__btn:not(.app-show__btn--prev)')?.addEventListener('click', () => go(current() + 1));
+
+    // The panel clips what it holds, and a desktop capture is wider than a
+    // phone: the enlarged view lives on the dialog's root so it can use the
+    // whole window. renderPreview and closeModal remove it.
+    const zoom = el.querySelector('.app-zoom');
+    modal.append(zoom);
+    const zoomImg = zoom.querySelector('img');
+    const zoomLabel = zoom.querySelector('.app-zoom__label');
+    rail.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-zoom]');
+      if (!btn) return;
+      const s = screens[+btn.dataset.zoom];
+      zoomImg.src = withBase(s.src);
+      zoomImg.alt = `${p.name}: ${label(s)}`;
+      zoomLabel.textContent = label(s);
+      zoom.hidden = false;
+    });
+    zoom.addEventListener('click', () => { zoom.hidden = true; });
+  };
+
+  /**
    * Rebuilds the preview on every open, and is cleared on close, so a live
    * embed only runs while its project is on screen instead of leaving several
    * third-party apps executing behind the page.
@@ -464,6 +544,7 @@ const Projects = (() => {
   const renderPreview = (p) => {
     const el = document.getElementById('modalPreview');
     if (!el) return;
+    modal.querySelector(':scope > .app-zoom--web')?.remove();
 
     if (!p.preview) {
       el.innerHTML = '';
@@ -474,6 +555,11 @@ const Projects = (() => {
 
     if (p.preview.type === 'app') {
       renderAppShow(el, p);
+      return;
+    }
+
+    if (p.screens?.length) {
+      renderWebShow(el, p);
       return;
     }
 
@@ -584,6 +670,7 @@ const Projects = (() => {
     // Drop the embed so the third-party app stops running in the background.
     const preview = document.getElementById('modalPreview');
     if (preview) preview.innerHTML = '';
+    modal.querySelector(':scope > .app-zoom--web')?.remove();
     document.body.style.overflow = '';
   };
 
@@ -621,8 +708,8 @@ const Projects = (() => {
       if (openKey === null) return;
       const p = localizeProject(data[openKey], e.detail.lang);
       fillText(p);
-      // The app showcase carries its own copy; the web previews have none.
-      if (p.preview?.type === 'app') renderPreview(p);
+      // The showcases carry their own copy (labels); a single preview has none.
+      if (p.preview?.type === 'app' || p.screens?.length) renderPreview(p);
     });
   };
 

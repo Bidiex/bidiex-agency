@@ -7,7 +7,8 @@ import ProjectModal from './ProjectModal.astro';
 /**
  * Projects as two card grids under one centred heading: the web products and
  * SaaS first (TraeGo, the flagship, takes two columns), then the Android apps
- * with their direct download. Every card opens the detail dialog — main.js
+ * with their direct download. With four web cards the last one is wide too,
+ * so the grid closes in a 2+1 / 1+2 zigzag instead of leaving a hole. Every card opens the detail dialog — main.js
  * binds the click to [data-project] — except the download link inside an app
  * card, which only downloads.
  */
@@ -25,7 +26,7 @@ const apps = projects.filter((p) => p.apk);
     <h3 class="pgroup__title"><span data-i18n="projects.web">Web y SaaS</span></h3>
     <ul class="pgrid">
       {web.map((project, i) => (
-        <li class={`pcard-wrap${i === 0 ? ' pcard-wrap--wide' : ''}`}>
+        <li class={`pcard-wrap${i === 0 || (web.length % 3 === 1 && i === web.length - 1) ? ' pcard-wrap--wide' : ''}`}>
           <article class="pcard reveal" data-project={project.id}>
             <div class="pcard__media">
               {project.preview?.type === 'embed' ? (
