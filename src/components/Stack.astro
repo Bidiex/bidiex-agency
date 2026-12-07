@@ -28,7 +28,7 @@ const copies = [false, true];
           {stack.map((tech) => (
             <li class="tech-band__item" style={`--brand-color: ${tech.brand};`}>
               <img src={iconUrl(tech)}
-                   width="28" height="28" alt="" decoding="async">
+                   width="28" height="28" alt="" loading="lazy" decoding="async">
               <span>{tech.name}</span>
             </li>
           ))}

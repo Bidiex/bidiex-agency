@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 /**
  * One page per capability, generated from src/data/services.js.
  *
@@ -48,12 +49,12 @@ const pad = (i) => String(i + 1).padStart(2, '0');
         <div class="container srv-hero__grid">
             <div class="srv-hero__copy">
                 <a class="srv-back" href={withBase('/#services')}>
-                    <i data-lucide="arrow-left"></i>
+                    <Icon name="arrow-left" />
                     <span data-i18n="srvpage.back">Todas las capacidades</span>
                 </a>
 
                 <p class="srv-eyebrow">
-                    <i data-lucide={service.icon}></i>
+                    <Icon name={service.icon} />
                     <span data-i18n={`srv.${service.id}.title`}>{service.title}</span>
                 </p>
 
@@ -63,7 +64,7 @@ const pad = (i) => String(i + 1).padStart(2, '0');
                 <div class="hero-actions srv-hero__actions reveal">
                     <a href="#contact" class="btn btn-primary ripple">
                         <span data-i18n="hero.ctaSecondary">Contáctanos</span>
-                        <i data-lucide="arrow-right"></i>
+                        <Icon name="arrow-right" />
                     </a>
                 </div>
             </div>
@@ -144,7 +145,7 @@ const pad = (i) => String(i + 1).padStart(2, '0');
                                 <button type="button" class="srv-case__cta" data-project={project.id}>
                                     <span data-i18n="srvpage.caseCta">Ver el caso</span>
                                     <span class="sr-only">{project.name}</span>
-                                    <i data-lucide="arrow-up-right"></i>
+                                    <Icon name="arrow-up-right" />
                                 </button>
                             </footer>
                         </article>
@@ -192,7 +193,7 @@ const pad = (i) => String(i + 1).padStart(2, '0');
                     <details class="srv-faq__item reveal">
                         <summary>
                             <span data-i18n={`${k}.faq${i}.q`}>{item.q}</span>
-                            <i data-lucide="plus"></i>
+                            <Icon name="plus" />
                         </summary>
                         <p data-i18n={`${k}.faq${i}.a`}>{item.a}</p>
                     </details>
@@ -208,7 +209,7 @@ const pad = (i) => String(i + 1).padStart(2, '0');
             </p>
             <a href="#contact" class="btn btn-primary ripple">
                 <span data-i18n="hero.ctaSecondary">Contáctanos</span>
-                <i data-lucide="arrow-right"></i>
+                <Icon name="arrow-right" />
             </a>
         </div>
     </section>
@@ -220,9 +221,9 @@ const pad = (i) => String(i + 1).padStart(2, '0');
                 {others.map((other) => (
                     <li>
                         <a href={withBase(`/servicios/${other.slug}/`)}>
-                            <i data-lucide={other.icon}></i>
+                            <Icon name={other.icon} />
                             <span data-i18n={`srv.${other.id}.title`}>{other.title}</span>
-                            <i data-lucide="arrow-up-right" class="srv-others__arrow"></i>
+                            <Icon name="arrow-up-right" class="srv-others__arrow" />
                         </a>
                     </li>
                 ))}

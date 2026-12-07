@@ -1,0 +1,25 @@
+---
+/**
+ * A Lucide icon written into the HTML at build time. The site used to load the
+ * whole Lucide library from a CDN on every visit (≈520 KB, render-blocking) to
+ * swap ~25 placeholders; now only the icons in use ship, as inline SVG.
+ * `lucide` is a dev dependency: it never reaches the browser.
+ *
+ * <Icon name="arrow-right" />  — the Lucide name, kebab-case as on lucide.dev.
+ */
+import { icons } from 'lucide';
+
+interface Props { name: string; class?: string }
+const { name, class: extra = '' } = Astro.props;
+
+const key = name.split('-').map((s) => s[0].toUpperCase() + s.slice(1)).join('');
+const icon = icons[key as keyof typeof icons] as unknown as [string, Record<string, string | number>, [string, Record<string, string | number>][]];
+if (!icon) throw new Error(`Icon: no Lucide icon called "${name}"`);
+
+const attrs = (o: Record<string, string | number>) =>
+    Object.entries(o).map(([k, v]) => `${k}="${String(v).replace(/"/g, '&quot;')}"`).join(' ');
+const body = icon[2].map(([tag, a]) => `<${tag} ${attrs(a)}/>`).join('');
+---
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class={`lucide lucide-${name}${extra ? ` ${extra}` : ''}`} aria-hidden="true" set:html={body}></svg>

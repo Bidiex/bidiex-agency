@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { services } from '../data/services.js';
 import { withBase } from '../utils/url.js';
 import { visuals } from './motion/index.js';
@@ -17,7 +18,7 @@ import { visuals } from './motion/index.js';
                 return (
                     <div class={`bento-card bento-span-${service.span} reveal card-hover`} id={`card-${service.id}`}>
                         <div class="bento-header">
-                            <div class="bento-icon"><i data-lucide={service.icon}></i></div>
+                            <div class="bento-icon"><Icon name={service.icon} /></div>
                             <h3 class="bento-title" data-i18n={`srv.${service.id}.title`}>{service.title}</h3>
                         </div>
                         <p class="bento-desc" data-i18n={`srv.${service.id}.desc`}>{service.desc}</p>
@@ -25,7 +26,7 @@ import { visuals } from './motion/index.js';
                             the name is "Conocer más" plus the capability. */}
                         <a class="bento-link" href={withBase(`/servicios/${service.slug}/`)}>
                             <span class="sr-only"><span data-i18n="services.more">Conocer más</span>: <span data-i18n={`srv.${service.id}.title`}>{service.title}</span></span>
-                            <i data-lucide="arrow-up-right"></i>
+                            <Icon name="arrow-up-right" />
                         </a>
                         <div class="bento-visual motion-lib-container" id={`motion-${service.id}`}>
                             <Visual />

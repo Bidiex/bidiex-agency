@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 /**
  * Personal Data Processing Policy — the page the contact form's consent
  * checkbox points to. Copy lives in src/data/privacy.js, in both languages;
@@ -22,7 +23,7 @@ const doc = policy.es;
     <div class="container legal">
         <header class="legal__hero">
             <a class="srv-back" href={withBase('/')}>
-                <i data-lucide="arrow-left"></i>
+                <Icon name="arrow-left" />
                 <span data-i18n="legal.back">{doc.back}</span>
             </a>
             <h1 class="legal__title gradient-text" data-i18n="legal.title">{doc.title}</h1>

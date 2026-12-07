@@ -33,7 +33,7 @@ const apps = projects.filter((p) => p.apk);
 
 const sites = [
     { name: 'TraeGo', url: 'https://www.traego.app/', img: 'traego.webp', kind: 'SaaS · Restaurantes', desc: 'Pedidos directos para restaurantes, sin comisiones de apps.' },
-    { name: 'Invio', url: 'https://invio-invitaciones-digitales.vercel.app/', img: 'invio.jpg', kind: 'Web · Eventos', desc: 'Invitaciones digitales con confirmación de asistencia.' },
+    { name: 'Invio', url: 'https://invio-invitaciones-digitales.vercel.app/', img: 'invio.webp', kind: 'Web · Eventos', desc: 'Invitaciones digitales con confirmación de asistencia.' },
 ];
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -70,7 +70,7 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
             <span class="sticker sticker--b" aria-hidden="true">WEB</span>
             <span class="sticker sticker--c" aria-hidden="true">SAAS</span>
             <div class="hero__avatar">
-                <img src={withBase('Photo founder.webp')} alt="Álvaro de Alba" width="112" height="112">
+                <img src={withBase('founder-240.webp')} alt="Álvaro de Alba" width="112" height="112" fetchpriority="high">
                 <span class="hero__online" title="Disponible para proyectos"></span>
             </div>
             <h1 class="hero__name">
@@ -269,7 +269,8 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
             border-radius: 50%;
             filter: blur(70px);
             opacity: 0.55;
-            animation: drift 22s var(--ease) infinite alternate;
+            /* Static: three 70vmax blurred blobs moving forever cost every
+               frame on a phone, for a drift nobody notices. */
         }
         .aura i:nth-child(1) { background: #c7d2ff; top: 30vmax; left: -30vmax; }
         .aura i:nth-child(2) { background: #dfe4ff; top: 50vmax; right: -35vmax; animation-delay: -7s; opacity: 0.45; }

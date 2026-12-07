@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { projects } from '../data/projects.js';
 import { withBase } from '../utils/url.js';
 import ProjectModal from './ProjectModal.astro';
@@ -51,7 +52,7 @@ const apps = projects.filter((p) => p.apk);
               <button type="button" class="pcard__cta">
                 <span data-i18n="project.view">Ver proyecto</span>
                 <span class="sr-only">{project.name}</span>
-                <span class="pcard__arrow"><i data-lucide="arrow-up-right"></i></span>
+                <span class="pcard__arrow"><Icon name="arrow-up-right" /></span>
               </button>
             </div>
           </article>
@@ -79,7 +80,7 @@ const apps = projects.filter((p) => p.apk);
             <p class="acard__meta">v{project.apk.version} · {project.apk.size} · Android {project.apk.android}+</p>
             <div class="acard__actions">
               <a class="acard__get" href={withBase(project.apk.file)} download>
-                <i data-lucide="download"></i>
+                <Icon name="download" />
                 <span data-i18n="project.get">Descargar</span>
               </a>
               <button type="button" class="acard__more">

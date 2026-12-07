@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 /**
  * The page closes on the same blue stage it opens on: a last call to action
  * over the flutes, then the studio's line, links and copyright.
@@ -18,7 +19,7 @@ const whatsapp = `https://wa.me/573156290330?text=${encodeURIComponent('Hola, ve
                 <div class="footer-cta__actions">
                     <a class="pill-btn pill-btn--light" href={whatsapp} target="_blank" rel="noopener">
                         <span data-i18n="footer.whatsapp">Escríbenos por WhatsApp</span>
-                        <span class="pill-btn__arrow"><i data-lucide="arrow-up-right"></i></span>
+                        <span class="pill-btn__arrow"><Icon name="arrow-up-right" /></span>
                     </a>
                     <a class="pill-btn pill-btn--glass" href="#contact" data-i18n="footer.brief">Enviar un brief</a>
                 </div>

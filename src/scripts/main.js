@@ -5,24 +5,8 @@
  */
 import { I18n, getLang, t } from './i18n.js';
 import { MotionLibrary } from './motion.js';
-import { TextMotion } from './text-motion.js';
 import { projectsById, localizeProject } from '../data/projects.js';
 import { withBase } from '../utils/url.js';
-
-// 1. Loading — entrance animation
-const Loading = (function() {
-    const loader = document.getElementById('loader');
-    
-    const init = () => {
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                if (loader) loader.classList.add('hidden');
-            }, 500); 
-        });
-    };
-    
-    return { init };
-})();
 
 // 2. Navbar — scroll behavior, active section, mobile menu
 const Navbar = (function() {
@@ -147,29 +131,6 @@ const ScrollReveal = (function() {
         });
 
         reveals.forEach(reveal => observer.observe(reveal));
-    };
-
-    return { init };
-})();
-
-// 4. Parallax (Disabled per user request for hero visual removal, but kept for background)
-const Parallax = (function() {
-    const bgLayers = document.getElementById('parallaxBg');
-    const glowBlue = document.querySelector('.blue-glow');
-    const glowPurple = document.querySelector('.purple-glow');
-
-    const init = () => {
-        if (window.innerWidth > 768 && bgLayers && glowBlue && glowPurple) {
-            document.addEventListener('mousemove', (e) => {
-                const x = e.clientX / window.innerWidth;
-                const y = e.clientY / window.innerHeight;
-                
-                requestAnimationFrame(() => {
-                    glowBlue.style.transform = `translate(${x * 30}px, ${y * 30}px)`;
-                    glowPurple.style.transform = `translate(${x * -40}px, ${y * -40}px)`;
-                });
-            }, { passive: true });
-        }
     };
 
     return { init };
@@ -704,20 +665,25 @@ const FooterYear = (function() {
     return { init };
 })();
 
-// 11. Init — run all modules
+// 11. Init — what the first screen needs runs at once; the scroll effects wait
+// until the page has painted. GSAP (only text-motion uses it) is its own chunk,
+// fetched then: on a mid-range phone it used to delay the first paint by ~1 s.
 document.addEventListener('DOMContentLoaded', () => {
     I18n.init();
-    Loading.init();
     Navbar.init();
-    ScrollReveal.init();
-    Parallax.init();
     Ripple.init();
     ScrollProgress.init();
     BackToTop.init();
     Projects.init();
     Contact.init();
-    MotionLibrary.init();
-    CardGlow.init();
-    TextMotion.init();
     FooterYear.init();
+
+    const later = () => {
+        ScrollReveal.init();
+        MotionLibrary.init();
+        CardGlow.init();
+        import('./text-motion.js').then(({ TextMotion }) => TextMotion.init());
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(later, { timeout: 1200 });
+    else setTimeout(later, 300);
 });

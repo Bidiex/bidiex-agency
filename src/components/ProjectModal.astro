@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 /**
  * Detail dialog for the project cards. Everything inside is populated at
  * runtime by the Projects module in src/scripts/main.js from src/data/projects.js.
@@ -55,7 +56,7 @@
 
       <div class="project-modal__actions">
         <a class="btn btn-primary project-modal__cta" id="modalCta"
-          target="_blank" rel="noopener"><span id="modalCtaText" data-i18n="project.visit">Visitar sitio</span> <i data-lucide="arrow-right"></i></a>
+          target="_blank" rel="noopener"><span id="modalCtaText" data-i18n="project.visit">Visitar sitio</span> <Icon name="arrow-right" /></a>
         <a class="btn btn-secondary project-modal__cta-alt" id="modalContactCta" href="#contact"
           data-i18n="modal.similar">Quiero algo así</a>
       </div>

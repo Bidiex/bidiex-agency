@@ -21,7 +21,6 @@ export const translations = {
         "lang.es": "Español, pesos colombianos (COP)",
         "lang.en": "English, US dollars (USD)",
         "nav.home": "Bidiex, ir al inicio",
-        "loader.label": "Cargando",
         "nav.menu": "Abrir menú",
         
         // Hero
@@ -206,7 +205,6 @@ export const translations = {
         "lang.es": "Español, pesos colombianos (COP)",
         "lang.en": "English, US dollars (USD)",
         "nav.home": "Bidiex, go to home",
-        "loader.label": "Loading",
         "nav.menu": "Open menu",
         
         // Hero

@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { withBase } from '../utils/url.js';
 import { services as capabilities } from '../data/services.js';
 
@@ -73,15 +74,15 @@ const sources = [
                              and the grid always shows. -->
                         <div class="choice-drop" data-choice-drop>
                             <button type="button" class="choice-drop__trigger radio-chip" aria-expanded="false" aria-controls="briefServiceGrid">
-                                <span class="radio-chip__icon" aria-hidden="true" data-choice-drop-icon><i data-lucide="layout-grid"></i></span>
+                                <span class="radio-chip__icon" aria-hidden="true" data-choice-drop-icon><Icon name="layout-grid" /></span>
                                 <span class="choice-drop__value" data-choice-drop-value data-i18n="contact.service.pick">Elige un servicio</span>
-                                <span class="choice-drop__chev" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+                                <span class="choice-drop__chev" aria-hidden="true"><Icon name="chevron-down" /></span>
                             </button>
                             <div class="choice-grid choice-grid--3 choice-drop__panel" id="briefServiceGrid" role="radiogroup" aria-labelledby="briefService">
                                 {services.map((s, i) => (
                                     <label class="radio-chip">
                                         <input type="radio" name="service" value={s.value} required={i === 0}>
-                                        <span class="radio-chip__icon" aria-hidden="true"><i data-lucide={s.icon}></i></span>
+                                        <span class="radio-chip__icon" aria-hidden="true"><Icon name={s.icon} /></span>
                                         <span data-i18n={s.key}>{s.label}</span>
                                         <span class="radio-chip__dot" aria-hidden="true"></span>
                                     </label>
@@ -165,7 +166,7 @@ const sources = [
                                         <span class="radio-chip__icon" aria-hidden="true">
                                             {s.brand
                                                 ? <svg viewBox="0 0 24 24" fill="currentColor"><path d={s.brand} /></svg>
-                                                : <i data-lucide={s.icon}></i>}
+                                                : <Icon name={s.icon} />}
                                         </span>
                                         <span data-i18n={s.key}>{s.label}</span>
                                         <span class="radio-chip__dot" aria-hidden="true"></span>
@@ -179,14 +180,14 @@ const sources = [
                 <div class="brief-footer">
                     <label class="checkbox-label">
                         <input type="checkbox" name="terms" required>
-                        <span class="checkbox-label__box" aria-hidden="true"><i data-lucide="check"></i></span>
+                        <span class="checkbox-label__box" aria-hidden="true"><Icon name="check" /></span>
                         <span><span data-i18n="contact.terms">He leído y acepto la</span> <a href={withBase('/politica-de-datos/')} target="_blank" rel="noopener" data-i18n="contact.terms.link">Política de Tratamiento de Datos Personales</a>.</span>
                     </label>
 
                     <div class="brief-submit">
                         <button type="submit" class="btn btn-primary ripple form-submit">
                             <span data-i18n="contact.submit">Enviar mensaje</span>
-                            <i data-lucide="arrow-up-right"></i>
+                            <Icon name="arrow-up-right" />
                         </button>
                         <p class="brief-submit__note" data-i18n="contact.submit.note">Te responderemos al correo que nos indiques.</p>
                         <p class="brief-submit__status" role="status" aria-live="polite" hidden></p>

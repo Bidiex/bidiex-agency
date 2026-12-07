@@ -92,7 +92,7 @@ export const projects = [
         status: 'active',
         statusLabel: 'En producción',
         tagline: 'Servicio B2C de invitaciones digitales para todo tipo de eventos',
-        preview: { type: 'image', src: '/invio.jpg' },
+        preview: { type: 'image', src: '/invio.webp' },
         tech: ['Next.js', 'Tailwind', 'Stripe'],
         meta: ['2026', 'B2C', 'Web'],
         tags: ['Web', 'Eventos'],
