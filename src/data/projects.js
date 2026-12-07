@@ -12,7 +12,9 @@
  * `preview` drives both the row and the modal visual:
  *   { type: 'embed', src }  — live iframe of the real product's hero.
  *   { type: 'image', src }  — static screenshot resolved against /public.
- *   { type: 'app', icon }   — an Android app: its launcher icon on a plate.
+ *   { type: 'app', icon }   — an Android app: its launcher icon, and the modal
+ *                             shows its `shots` (phone screenshots in
+ *                             public/apps/shots/, label in Spanish and `en`).
  *   null                    — nothing to show yet: the row sets the project's
  *                             name in the frame instead of leaving a hole.
  * Use 'embed' only for sites that allow framing. A site that answers with
@@ -291,6 +293,13 @@ export const projects = [
         statusLabel: 'APK disponible',
         tagline: 'App Android para llevar los gastos de tus vehículos, sin cuentas ni nube',
         preview: { type: 'app', icon: '/apps/carcopilot.webp' },
+        shots: [
+            { src: '/apps/shots/carcopilot-1.webp', label: 'Inicio', en: 'Home' },
+            { src: '/apps/shots/carcopilot-2.webp', label: 'Reportes', en: 'Reports' },
+            { src: '/apps/shots/carcopilot-3.webp', label: 'Historial', en: 'History' },
+            { src: '/apps/shots/carcopilot-4.webp', label: 'Logros', en: 'Achievements' },
+            { src: '/apps/shots/carcopilot-5.webp', label: 'Bienvenida', en: 'Welcome' },
+        ],
         tech: ['Kotlin', 'Jetpack Compose', 'Room'],
         meta: ['2026', 'App', 'Android'],
         tags: ['App Android', 'Gastos vehiculares'],
@@ -344,6 +353,12 @@ export const projects = [
         statusLabel: 'APK disponible',
         tagline: 'App Android de finanzas personales por quincena: ingresos, gastos, deudas y ahorros',
         preview: { type: 'app', icon: '/apps/moneycontrol.webp' },
+        shots: [
+            { src: '/apps/shots/moneycontrol-1.webp', label: 'Inicio', en: 'Home' },
+            { src: '/apps/shots/moneycontrol-2.webp', label: 'Widgets', en: 'Widgets' },
+            { src: '/apps/shots/moneycontrol-3.webp', label: 'Tarjetas y deudas', en: 'Cards and debts' },
+            { src: '/apps/shots/moneycontrol-4.webp', label: 'Deudas en claro', en: 'Debts, light theme' },
+        ],
         tech: ['Kotlin', 'Jetpack Compose', 'Room'],
         meta: ['2026', 'App', 'Android'],
         tags: ['App Android', 'Finanzas personales'],
@@ -397,6 +412,13 @@ export const projects = [
         statusLabel: 'APK disponible',
         tagline: 'App Android que bloquea las llamadas de números que no tienes en tus contactos',
         preview: { type: 'app', icon: '/apps/block.webp' },
+        shots: [
+            { src: '/apps/shots/block-1.webp', label: 'Inicio', en: 'Home' },
+            { src: '/apps/shots/block-2.webp', label: 'Historial', en: 'History' },
+            { src: '/apps/shots/block-3.webp', label: 'Análisis', en: 'Insights' },
+            { src: '/apps/shots/block-4.webp', label: 'Reglas', en: 'Rules' },
+            { src: '/apps/shots/block-5.webp', label: 'Modo oscuro', en: 'Dark mode' },
+        ],
         tech: ['Kotlin', 'Jetpack Compose', 'Room'],
         meta: ['2026', 'App', 'Android'],
         tags: ['App Android', 'Bloqueo de llamadas'],
@@ -448,6 +470,12 @@ export const projects = [
         statusLabel: 'APK disponible',
         tagline: 'App Android que encuentra fotos y videos basura y te ayuda a liberar espacio',
         preview: { type: 'app', icon: '/apps/nowaste.webp' },
+        shots: [
+            { src: '/apps/shots/nowaste-1.webp', label: 'Inicio', en: 'Home' },
+            { src: '/apps/shots/nowaste-2.webp', label: 'Revisión', en: 'Review' },
+            { src: '/apps/shots/nowaste-3.webp', label: 'Vista previa', en: 'Preview' },
+            { src: '/apps/shots/nowaste-4.webp', label: 'Modo oscuro', en: 'Dark mode' },
+        ],
         tech: ['Kotlin', 'Jetpack Compose', 'ML Kit'],
         meta: ['2026', 'App', 'Android'],
         tags: ['App Android', 'Limpieza de galería'],

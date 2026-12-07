@@ -1829,6 +1829,287 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   }
 }
 
+/* --- Project dialog, second pass --------------------------------------------
+   The argument reads as cards: challenge and solution side by side on a soft
+   tint, the impact on the blue stage, the feature list as ticked chips. */
+.project-modal__story .project-modal__block {
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: #F5F7FD;
+}
+.project-modal__block--impact {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 28px;
+  border: 0;
+  border-radius: 24px;
+  color: #fff;
+  background: var(--stage-flutes), var(--stage-glow), var(--stage);
+}
+.project-modal__block--impact .project-modal__block-title { color: rgba(226, 232, 255, 0.7); }
+.project-modal__block--impact .project-modal__outcome { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+.project-modal__block--impact .project-modal__outcome li { color: #fff; }
+.project-modal__block--impact .project-modal__outcome li::before { border-color: #9fb4ff; }
+.project-modal__features {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.project-modal__features li {
+  padding: 8px 14px 8px 32px;
+  border-radius: 999px;
+  background: #F5F7FD;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+.project-modal__features li::before {
+  content: '';
+  left: 14px;
+  top: 50%;
+  width: 9px;
+  height: 5px;
+  margin-top: -4px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+@media (max-width: 719px) {
+  .project-modal__block--impact .project-modal__outcome { grid-template-columns: 1fr; }
+}
+
+/* --- App showcase ------------------------------------------------------------
+   An app opens on the stage: who it is and how to get it on the left, its real
+   screens in phones on the right. The name lives in the hidden head for the
+   dialog's label; the stage shows its own copy. */
+.project-modal--app .project-modal__panel { max-width: 1060px; }
+.project-modal--app .project-modal__preview { padding: 0; }
+.project-modal--app .project-modal__head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.project-modal--app .project-modal__close {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+.project-modal--app .project-modal__close:hover { background: rgba(255, 255, 255, 0.24); }
+
+.app-show {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: 28px;
+  align-items: center;
+  padding: 48px 0 40px 44px;
+  color: #fff;
+  background:
+    radial-gradient(60% 60% at 75% 110%, rgba(140, 165, 255, 0.7), transparent 70%),
+    var(--stage-flutes),
+    var(--stage);
+  border-radius: 32px 32px 0 0;
+  overflow: hidden;
+}
+.app-show__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+.app-show__icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 30, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+.app-show .status-pill { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.app-show .status-pill .pulse-dot { background: #a5ffcf; box-shadow: 0 0 8px #a5ffcf; }
+.app-show__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+.app-show__tagline {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(226, 232, 255, 0.82);
+}
+.app-show__facts {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.app-show__facts li {
+  display: flex;
+  flex-direction: column;
+  min-width: 78px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.app-show__facts b { font-size: 16px; font-weight: 700; color: #fff; }
+.app-show__facts span { font-size: 11px; color: rgba(226, 232, 255, 0.65); }
+.app-show__get { margin-top: 6px; }
+.app-show__get svg { width: 18px; height: 18px; }
+.app-show__note { margin: 0; font-size: 12px; color: rgba(226, 232, 255, 0.6); }
+
+.app-show__gallery { min-width: 0; }
+.app-show__rail {
+  display: flex;
+  gap: 18px;
+  padding: 10px 44px 14px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 8px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.app-show__rail::-webkit-scrollbar { display: none; }
+.app-show__rail:focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: 20px; }
+
+/* A phone: dark bezel, rounded glass, the screen inside. They rise in turn. */
+.phone {
+  flex: 0 0 200px;
+  margin: 0;
+  scroll-snap-align: start;
+  animation: phoneIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 70ms + 120ms);
+}
+@keyframes phoneIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+.phone__screen {
+  display: block;
+  width: 100%;
+  padding: 6px;
+  border-radius: 34px;
+  background: #0b0d1c;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 30px 50px -24px rgba(0, 0, 30, 0.9);
+  cursor: zoom-in;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.phone__screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 540 / 1200;
+  object-fit: cover;
+  border-radius: 28px;
+  background: #1a1d33;
+}
+.phone__screen:hover { transform: translateY(-6px); }
+.phone__screen:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.phone figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(226, 232, 255, 0.8);
+}
+
+.app-show__nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 44px 0 8px;
+}
+.app-show__btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: background-color 0.25s ease;
+}
+.app-show__btn:hover { background: rgba(255, 255, 255, 0.24); }
+.app-show__btn svg { width: 18px; height: 18px; }
+.app-show__btn--prev svg { transform: rotate(180deg); }
+.app-show__dots { display: flex; gap: 6px; margin-right: auto; order: -1; flex: 1; }
+.app-show__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+.app-show__dots i.is-on { width: 22px; background: #fff; }
+
+/* A screen at full size, over the whole dialog. */
+.app-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px;
+  background: rgba(4, 7, 46, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: zoom-out;
+  animation: modalIn 0.25s ease;
+}
+.app-zoom[hidden] { display: none; }
+.app-zoom img {
+  max-height: calc(100vh - 120px);
+  max-width: 100%;
+  width: auto;
+  border-radius: 30px;
+  border: 6px solid #0b0d1c;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+}
+.app-zoom__label { margin: 0; font-size: 14px; font-weight: 600; color: #fff; }
+.app-zoom__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 860px) {
+  .app-show {
+    grid-template-columns: 1fr;
+    padding: 56px 0 28px 24px;
+  }
+  .app-show__info { padding-right: 24px; gap: 12px; }
+  .app-show__icon { width: 64px; height: 64px; border-radius: 16px; }
+  .app-show__name { font-size: 32px; }
+  .app-show__tagline { font-size: 15px; }
+  .app-show__facts li { min-width: 0; padding: 8px 12px; }
+  .app-show__facts b { font-size: 14px; }
+  .app-show__get { width: 100%; justify-content: space-between; }
+  .app-show__rail { padding-right: 24px; }
+  .app-show__nav { padding-right: 24px; }
+  .phone { flex-basis: 168px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone, .app-zoom { animation: none; }
+  .phone__screen { transition: none; }
+}
+
 /* ==========================================================================
    10. Services
    ========================================================================== */

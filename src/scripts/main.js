@@ -411,6 +411,91 @@ const Projects = (() => {
   // ── Modal ──────────────────────────────────────
 
   /**
+   * An Android app gets a showcase instead of a browser frame: on the blue
+   * stage, the icon, the facts and the download on one side and a rail of
+   * phones with its real screens on the other. A screen opens full size on
+   * click. Rebuilt in the active language whenever the dialog is refilled.
+   */
+  const ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+  const ICON_DOWNLOAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
+
+  const renderAppShow = (el, p) => {
+    const en = getLang() === 'en';
+    const shots = p.shots || [];
+    const label = (s) => (en && s.en) || s.label;
+    el.innerHTML = `
+      <div class="app-show">
+        <div class="app-show__info">
+          <img class="app-show__icon" src="${withBase(p.preview.icon)}" alt="" width="88" height="88">
+          <span class="status-pill status-${p.status}"><span class="pulse-dot"></span>${t(`status.${p.status}`, p.statusLabel)}</span>
+          <p class="app-show__name" aria-hidden="true">${p.name}</p>
+          <p class="app-show__tagline">${p.tagline}</p>
+          ${p.apk ? `
+          <ul class="app-show__facts">
+            <li><b>v${p.apk.version}</b><span>${en ? 'Version' : 'Versión'}</span></li>
+            <li><b>${p.apk.size}</b><span>${en ? 'Size' : 'Peso'}</span></li>
+            <li><b>${p.apk.android}+</b><span>Android</span></li>
+          </ul>
+          <a class="pill-btn pill-btn--light app-show__get" href="${withBase(p.apk.file)}" download>
+            <span>${t('project.download', 'Descargar APK')}</span>
+            <span class="pill-btn__arrow">${ICON_DOWNLOAD}</span>
+          </a>
+          <p class="app-show__note">${en ? 'Direct download · no accounts, no cloud' : 'Descarga directa · sin cuentas ni nube'}</p>` : ''}
+        </div>
+        ${shots.length ? `
+        <div class="app-show__gallery">
+          <div class="app-show__rail" tabindex="0" aria-label="${en ? 'Screens' : 'Pantallas'}">
+            ${shots.map((s, i) => `
+              <figure class="phone" style="--i:${i}">
+                <button type="button" class="phone__screen" data-zoom="${i}" aria-label="${en ? 'Enlarge' : 'Ampliar'}: ${label(s)}">
+                  <img src="${withBase(s.src)}" alt="${p.name}: ${label(s)}" width="540" height="1200" loading="lazy">
+                </button>
+                <figcaption>${label(s)}</figcaption>
+              </figure>`).join('')}
+          </div>
+          <div class="app-show__nav">
+            <button type="button" class="app-show__btn app-show__btn--prev" aria-label="${en ? 'Previous' : 'Anterior'}">${ICON_ARROW}</button>
+            <div class="app-show__dots" aria-hidden="true">${shots.map((_, i) => `<i${i === 0 ? ' class="is-on"' : ''}></i>`).join('')}</div>
+            <button type="button" class="app-show__btn" aria-label="${en ? 'Next' : 'Siguiente'}">${ICON_ARROW}</button>
+          </div>
+        </div>
+        <div class="app-zoom" hidden>
+          <button type="button" class="app-zoom__close" aria-label="${en ? 'Close' : 'Cerrar'}">✕</button>
+          <img alt="">
+          <p class="app-zoom__label"></p>
+        </div>` : ''}
+      </div>`;
+
+    const rail = el.querySelector('.app-show__rail');
+    if (!rail) return;
+    const phones = Array.from(rail.querySelectorAll('.phone'));
+    const dots = Array.from(el.querySelectorAll('.app-show__dots i'));
+    const step = () => (phones[1] ? phones[1].offsetLeft - phones[0].offsetLeft : rail.clientWidth);
+    const current = () => Math.round(rail.scrollLeft / step());
+    const sync = () => {
+      const i = Math.min(dots.length - 1, current());
+      dots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+    };
+    rail.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    el.querySelector('.app-show__btn--prev').addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+    el.querySelector('.app-show__btn:not(.app-show__btn--prev)').addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+
+    const zoom = el.querySelector('.app-zoom');
+    const zoomImg = zoom.querySelector('img');
+    const zoomLabel = zoom.querySelector('.app-zoom__label');
+    rail.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-zoom]');
+      if (!btn) return;
+      const s = shots[+btn.dataset.zoom];
+      zoomImg.src = withBase(s.src);
+      zoomImg.alt = `${p.name}: ${label(s)}`;
+      zoomLabel.textContent = label(s);
+      zoom.hidden = false;
+    });
+    zoom.addEventListener('click', () => { zoom.hidden = true; });
+  };
+
+  /**
    * Rebuilds the preview on every open, and is cleared on close, so a live
    * embed only runs while its project is on screen instead of leaving several
    * third-party apps executing behind the page.
@@ -427,11 +512,7 @@ const Projects = (() => {
     el.hidden = false;
 
     if (p.preview.type === 'app') {
-      el.innerHTML = `
-        <div class="app-plate">
-          <img class="app-plate__icon" src="${withBase(p.preview.icon)}" alt="" width="128" height="128">
-          ${p.apk ? `<span class="app-plate__meta">Android ${p.apk.android}+ · v${p.apk.version} · ${p.apk.size}</span>` : ''}
-        </div>`;
+      renderAppShow(el, p);
       return;
     }
 
@@ -523,6 +604,8 @@ const Projects = (() => {
     if (!p || !modal) return;
     openKey = key;
 
+    // Apps get the showcase layout: the stage carries the name and facts.
+    modal.classList.toggle('project-modal--app', p.preview?.type === 'app');
     renderPreview(p);
     fillText(p);
 
@@ -564,14 +647,21 @@ const Projects = (() => {
     closeBtn?.addEventListener('click', closeModal);
     overlay?.addEventListener('click', closeModal);
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key !== 'Escape') return;
+      // An enlarged screen closes first, then the dialog.
+      const zoom = modal?.querySelector('.app-zoom:not([hidden])');
+      if (zoom) zoom.hidden = true;
+      else closeModal();
     });
 
     // The dialog is filled from data, not from [data-i18n] nodes, so a switch
     // while it is open has to refill it — the preview is left running.
     document.addEventListener('bidiex:langchange', (e) => {
       if (openKey === null) return;
-      fillText(localizeProject(data[openKey], e.detail.lang));
+      const p = localizeProject(data[openKey], e.detail.lang);
+      fillText(p);
+      // The app showcase carries its own copy; the web previews have none.
+      if (p.preview?.type === 'app') renderPreview(p);
     });
   };
 
