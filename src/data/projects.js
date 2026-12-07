@@ -266,7 +266,7 @@ export const projects = [
         name: 'CarCopilot',
         status: 'apk',
         statusLabel: 'APK disponible',
-        tagline: 'App Android para llevar los gastos de tus vehículos, sin cuentas ni nube',
+        tagline: 'Controla los gastos de tus vehículos, registra su mantenimiento y lleva un seguimiento de su rendimiento.',
         preview: { type: 'app', icon: '/apps/carcopilot.webp' },
         shots: [
             { src: '/apps/shots/carcopilot-1.webp', label: 'Inicio', en: 'Home' },
@@ -297,7 +297,7 @@ export const projects = [
         ],
         en: {
             statusLabel: 'APK available',
-            tagline: 'Android app to track your vehicles’ expenses, with no accounts and no cloud',
+            tagline: 'Track your vehicles’ expenses, log their maintenance and keep an eye on their performance.',
             tags: ['Android app', 'Vehicle expenses'],
             problem: 'The real cost of a vehicle is scattered across receipts, memory and WhatsApp groups: almost nobody knows what their car truly costs them, and insurance or inspections get remembered on the day of the fine.',
             solution: 'An app that logs every fill-up, charge, service and document in seconds, works out real consumption and warns you before every deadline. Everything lives on the phone: no accounts, no cloud, no servers.',
@@ -326,7 +326,7 @@ export const projects = [
         name: 'MoneyControl',
         status: 'apk',
         statusLabel: 'APK disponible',
-        tagline: 'App Android de finanzas personales por quincena: ingresos, gastos, deudas y ahorros',
+        tagline: 'Organiza tus ingresos, gastos, deudas y ahorros por quincenas, y toma el control de tu dinero.',
         preview: { type: 'app', icon: '/apps/moneycontrol.webp' },
         shots: [
             { src: '/apps/shots/moneycontrol-1.webp', label: 'Inicio', en: 'Home' },
@@ -356,7 +356,7 @@ export const projects = [
         ],
         en: {
             statusLabel: 'APK available',
-            tagline: 'Android personal finance app by pay period: income, expenses, debts and savings',
+            tagline: 'Organise your income, expenses, debts and savings by pay period, and take control of your money.',
             tags: ['Android app', 'Personal finance'],
             problem: 'Keeping the books in a spreadsheet works until you need to log an expense on the street: it gets written down later, or forgotten, and the pay-period balance stops matching reality.',
             solution: 'The logic of a finance spreadsheet used for years, brought to the phone: each pay period with its fixed items, debt instalments and savings pockets, ready to log on the spot. No internet, no accounts.',
@@ -385,7 +385,7 @@ export const projects = [
         name: 'Block',
         status: 'apk',
         statusLabel: 'APK disponible',
-        tagline: 'App Android que bloquea las llamadas de números que no tienes en tus contactos',
+        tagline: 'Protege tu tranquilidad bloqueando llamadas de números que no están guardados en tus contactos.',
         preview: { type: 'app', icon: '/apps/block.webp' },
         shots: [
             { src: '/apps/shots/block-1.webp', label: 'Inicio', en: 'Home' },
@@ -415,7 +415,7 @@ export const projects = [
         ],
         en: {
             statusLabel: 'APK available',
-            tagline: 'Android app that blocks calls from numbers that are not in your contacts',
+            tagline: 'Protect your peace of mind by blocking calls from numbers that are not saved in your contacts.',
             tags: ['Android app', 'Call blocking'],
             problem: 'Debt collectors, sales and scams call at any hour from numbers that change every day. Blocking them one by one is useless: the next one already comes from another number.',
             solution: 'A filter Android checks before the phone rings: if the number is not in your contacts or allow list, the call is silently rejected. No internet, and your contacts are never sent anywhere.',
@@ -443,7 +443,7 @@ export const projects = [
         name: 'NoWaste',
         status: 'apk',
         statusLabel: 'APK disponible',
-        tagline: 'App Android que encuentra fotos y videos basura y te ayuda a liberar espacio',
+        tagline: 'Encuentra fotos y videos innecesarios para recuperar espacio en tu dispositivo.',
         preview: { type: 'app', icon: '/apps/nowaste.webp' },
         shots: [
             { src: '/apps/shots/nowaste-1.webp', label: 'Inicio', en: 'Home' },
@@ -472,7 +472,7 @@ export const projects = [
         ],
         en: {
             statusLabel: 'APK available',
-            tagline: 'Android app that finds junk photos and videos and helps you free up space',
+            tagline: 'Find unnecessary photos and videos to free up space on your device.',
             tags: ['Android app', 'Gallery cleanup'],
             problem: 'Memes, WhatsApp chains, old screenshots, duplicate or blurry photos: the gallery fills itself, and cleaning it by hand is so dull that nobody does it until the phone runs out of space.',
             solution: 'A periodic review that analyses each night’s new files on the phone itself and suggests what to delete, folder by folder. Nothing is deleted without two confirmations, and everything goes to the bin first.',
