@@ -64,12 +64,10 @@ export const translations = {
         "projects.web": "Web y SaaS",
         "projects.apps": "Apps Android",
         "projects.appsNote": "Descarga directa · sin cuentas ni nube",
-        "projects.web.kicker": "Para tu negocio",
         "projects.web.title": "Tu negocio, al día desde cualquier pantalla.",
         "projects.web.text": "Pedidos, ventas y clientes en un panel que abres desde el navegador, sin instalar nada.",
         "projects.web.chip": "Pedido confirmado",
         "projects.web.alt": "Dueña de un restaurante revisando su panel en el portátil",
-        "projects.apps.kicker": "Para tu día a día",
         "projects.apps.title": "Apps que ordenan lo cotidiano.",
         "projects.apps.text": "Tus finanzas, tu carro y tu celular en orden, con apps que funcionan sin cuentas ni nube.",
         "projects.apps.chip": "SOAT en 12 días",
@@ -95,21 +93,6 @@ export const translations = {
         // Services
         "services.label": "[ Estudio ]",
         "services.title": "Nuestras Capacidades",
-        "services.more": "Conocer más",
-
-        // Capability pages
-        "srvpage.back": "Todas las capacidades",
-        "srvpage.pains": "¿Te suena?",
-        "srvpage.approach": "Cómo lo resolvemos",
-        "srvpage.what": "Qué te entregamos",
-        "srvpage.cases": "Lo hemos hecho antes",
-        "srvpage.caseCta": "Ver el caso",
-        "srvpage.how": "Paso a paso",
-        "srvpage.output": "Entregable",
-        "srvpage.notfit": "Mejor no, si…",
-        "srvpage.faq": "Preguntas frecuentes",
-        "srvpage.closing": "Cuéntanos en qué punto estás y qué quieres lograr. Con eso basta para empezar.",
-        "srvpage.others": "Otras capacidades",
         
         // Stack
         "stack.label":   "[ Stack ]",
@@ -257,12 +240,10 @@ export const translations = {
         "projects.web": "Web and SaaS",
         "projects.apps": "Android apps",
         "projects.appsNote": "Direct download · no accounts, no cloud",
-        "projects.web.kicker": "For your business",
         "projects.web.title": "Your business, up to date on any screen.",
         "projects.web.text": "Orders, sales and customers in a dashboard you open in the browser, with nothing to install.",
         "projects.web.chip": "Order confirmed",
         "projects.web.alt": "Restaurant owner checking her dashboard on a laptop",
-        "projects.apps.kicker": "For your everyday",
         "projects.apps.title": "Apps that sort out the everyday.",
         "projects.apps.text": "Your money, your car and your phone in order, with apps that work without accounts or cloud.",
         "projects.apps.chip": "Car insurance due in 12 days",
@@ -288,21 +269,6 @@ export const translations = {
         // Services
         "services.label": "[ Studio ]",
         "services.title": "Our Capabilities",
-        "services.more": "Learn more",
-
-        // Capability pages
-        "srvpage.back": "All capabilities",
-        "srvpage.pains": "Sound familiar?",
-        "srvpage.approach": "How we solve it",
-        "srvpage.what": "What you get",
-        "srvpage.cases": "Where we have done it",
-        "srvpage.caseCta": "See the case",
-        "srvpage.how": "Step by step",
-        "srvpage.output": "Deliverable",
-        "srvpage.notfit": "Probably not a fit if…",
-        "srvpage.faq": "Questions we get",
-        "srvpage.closing": "Tell us where you are and what you want to achieve. That is enough to get started.",
-        "srvpage.others": "Other capabilities",
         
         // Stack
         "stack.label":   "[ Stack ]",

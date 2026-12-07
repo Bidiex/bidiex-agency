@@ -1,7 +1,6 @@
 ---
 import Icon from './Icon.astro';
 import { services } from '../data/services.js';
-import { withBase } from '../utils/url.js';
 import { visuals } from './motion/index.js';
 ---
 <section class="services" id="services">
@@ -22,12 +21,6 @@ import { visuals } from './motion/index.js';
                             <h3 class="bento-title" data-i18n={`srv.${service.id}.title`}>{service.title}</h3>
                         </div>
                         <p class="bento-desc" data-i18n={`srv.${service.id}.desc`}>{service.desc}</p>
-                        {/* Icon-only on screen, so the card stays about its illustration;
-                            the name is "Conocer más" plus the capability. */}
-                        <a class="bento-link" href={withBase(`/servicios/${service.slug}/`)}>
-                            <span class="sr-only"><span data-i18n="services.more">Conocer más</span>: <span data-i18n={`srv.${service.id}.title`}>{service.title}</span></span>
-                            <Icon name="arrow-up-right" />
-                        </a>
                         <div class="bento-visual motion-lib-container" id={`motion-${service.id}`}>
                             <Visual />
                         </div>

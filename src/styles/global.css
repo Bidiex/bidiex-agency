@@ -1040,65 +1040,94 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
 }
 
 /* --- Projects: two card grids --------------------------------------------- */
-.pgroup__title {
+.pgrid + .pband { margin-top: clamp(56px, 7vw, 96px); }
+
+/* --- People band: each group opens on a photo of who it is for, as the
+   background of a rounded band. A blue shade from the left carries the
+   group's line in white and keeps the person in the clear on the right; the
+   cards then rise over the band's lower edge, so photo and products read as
+   one piece. A glass chip names something the product just did. */
+.pband {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 480px;
+  padding: clamp(36px, 5vw, 64px) clamp(28px, 5vw, 64px) 170px;
+  border-radius: 32px;
+  color: #fff;
+  background: linear-gradient(160deg, #04072E 0%, #0B1494 55%, #0F1CB8 100%);
+}
+.pband__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% 30%;
+  transform: scale(1.02);
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* A portrait photo: it takes the right of the band and melts into the blue,
+   instead of being blown up to the full width and cutting the face. */
+.pband--apps .pband__bg {
+  left: auto;
+  width: 62%;
+  object-position: 50% 38%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 38%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 38%);
+}
+.pband:hover .pband__bg { transform: scale(1.05); }
+.pband::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(4, 7, 46, 0.86) 0%, rgba(8, 16, 138, 0.62) 34%, rgba(15, 28, 184, 0.12) 62%, rgba(15, 28, 184, 0) 78%),
+    linear-gradient(0deg, rgba(4, 7, 46, 0.45) 0%, rgba(4, 7, 46, 0) 38%);
+}
+.pband__copy {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin: 0 0 18px;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 440px;
+}
+.pband__group {
+  margin: 0;
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: rgba(226, 232, 255, 0.8);
 }
-.pgroup__note {
+.pband__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #fff;
+  text-wrap: balance;
+}
+.pband__text {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: rgba(236, 240, 255, 0.86);
+}
+.pband__note {
+  margin: 4px 0 0;
   font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
+  color: rgba(226, 232, 255, 0.7);
 }
-.pgrid + .pstory { margin-top: clamp(48px, 6vw, 72px); }
-
-/* --- People: each group opens on a photo of who it is for -------------
-   A white card split in two: the line on the left, the photo on the right
-   (flipped for the apps). A small glass chip on the photo names something
-   the product just did, so the picture reads as the product in use. */
-.pstory {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
-  align-items: stretch;
-  margin: 0 0 28px;
-  overflow: hidden;
-  border-radius: 28px;
-  background: var(--bg-card);
-  box-shadow: var(--shadow-card);
-}
-.pstory__media { order: 2; }
-.pstory--flip { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); }
-.pstory--flip .pstory__media { order: 0; min-height: 440px; }
-.pstory__media {
-  position: relative;
-  min-height: 360px;
-  overflow: hidden;
-}
-.pstory__media > img {
+.pband__chip {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 72% 40%;
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.pstory--flip .pstory__media > img { object-position: 50% 62%; }
-.pstory:hover .pstory__media > img { transform: scale(1.03); }
-.pstory__chip {
-  position: absolute;
-  left: 22px;
-  bottom: 22px;
+  right: clamp(20px, 4vw, 48px);
+  bottom: 190px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1106,67 +1135,37 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   border-radius: 999px;
   font-size: 13px;
   color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.84);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  box-shadow: 0 12px 30px -12px rgba(11, 16, 51, 0.35);
+  box-shadow: 0 12px 30px -12px rgba(4, 7, 46, 0.5);
 }
-.pstory--flip .pstory__chip { left: auto; right: 22px; }
-.pstory__chip b { font-weight: 600; color: var(--text-primary); }
-.pstory__chip img { width: 22px; height: 22px; border-radius: 6px; }
-.pstory__dot {
+.pband--apps .pband__chip { right: auto; left: 56%; bottom: 200px; }
+.pband__chip b { font-weight: 600; color: var(--text-primary); }
+.pband__chip img { width: 22px; height: 22px; border-radius: 6px; }
+.pband__dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: #22C55E;
   box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
 }
-.pstory__copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-  padding: clamp(28px, 4vw, 56px);
-}
-.pstory__kicker {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-}
-.pstory__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(26px, 2.8vw, 38px);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  color: var(--text-primary);
-  text-wrap: balance;
-}
-.pstory__text {
-  margin: 0;
-  max-width: 38ch;
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--text-secondary);
-}
-@media (max-width: 860px) {
-  .pstory, .pstory--flip { grid-template-columns: 1fr; }
-  .pstory__media, .pstory--flip .pstory__media { order: 0; min-height: 0; aspect-ratio: 4 / 3; }
-  .pstory--flip .pstory__media { aspect-ratio: 1 / 1; }
-  .pstory__chip, .pstory--flip .pstory__chip { left: 14px; right: auto; bottom: 14px; font-size: 12px; }
-  .pstory__copy { padding: 24px 22px 28px; }
+/* The cards rise over the band's lower edge, inset from its sides. */
+.pgrid--over, .agrid--over {
+  position: relative;
+  z-index: 1;
+  margin-top: -130px;
+  padding: 0 clamp(16px, 2.4vw, 32px);
 }
 @media (prefers-reduced-motion: reduce) {
-  .pstory__media > img { transition: none; }
+  .pband__bg { transition: none; }
 }
 
 .pgrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
-.pcard-wrap--wide { grid-column: span 2; }
 
 .pcard {
   height: 100%;
@@ -1190,7 +1189,6 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   /* The card is the click target; nothing in the frame may swallow it. */
   pointer-events: none;
 }
-.pcard-wrap--wide .pcard__media { aspect-ratio: 16 / 8.2; }
 .pcard__shot {
   display: block;
   width: 100%;
@@ -1361,9 +1359,6 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
 @media (max-width: 1100px) {
   .agrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 900px) {
-  .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 /* Phones: each group is a swipeable row, like the services. The row bleeds
    past the container's 24px gutter so cards slide out to the screen edge,
    snaps card by card, and the next card peeks in to show there is more. */
@@ -1387,10 +1382,28 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   .pgrid::-webkit-scrollbar, .agrid::-webkit-scrollbar { display: none; }
   .pgrid > li { flex: 0 0 85%; scroll-snap-align: start; }
   .agrid > li { flex: 0 0 78%; scroll-snap-align: start; }
-  .pcard-wrap--wide .pcard__media { aspect-ratio: 16 / 10; }
   /* The lift on hover would be clipped by the scroller; touch has no hover anyway. */
   .pcard:hover, .acard:hover { transform: none; }
-  .pgrid + .pstory { margin-top: 40px; }
+  .pgrid + .pband { margin-top: 48px; }
+  /* Phones: the line sits on top over a shade from above, the person below. */
+  /* Phones: the line sits on the blue at the top and the photo fills the
+     lower part, fading in from above, so no face ends up under the text. */
+  .pband { min-height: 620px; padding: 28px 22px 130px; border-radius: 26px; }
+  .pband::before { background: linear-gradient(0deg, rgba(4, 7, 46, 0.4) 0%, rgba(4, 7, 46, 0) 30%); }
+  .pband__bg, .pband--apps .pband__bg {
+    top: auto;
+    left: 0;
+    width: 100%;
+    height: 62%;
+    object-position: 76% 30%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 28%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 28%);
+  }
+  .pband--apps .pband__bg { object-position: 50% 22%; }
+  .pband__title { font-size: 28px; }
+  .pband__text { font-size: 15px; }
+  .pband__chip, .pband--apps .pband__chip { left: auto; right: 18px; bottom: 140px; font-size: 12px; }
+  .pgrid--over, .agrid--over { margin-top: -100px; padding-left: 24px; padding-right: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pcard, .acard, .pcard__shot, .acard__icon, .pcard__arrow { transition: none; }
@@ -2276,72 +2289,6 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
     opacity: 1;
 }
 
-/* The whole card opens its capability page: the link's ::after is stretched
-   over the card, so the click target is the card while the link itself is a
-   small round arrow in the corner, clear of the illustration. */
-.bento-header {
-    padding-right: 48px;
-}
-
-.bento-link {
-    position: absolute;
-    top: 28px;
-    right: 28px;
-    z-index: 3;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--accent-soft);
-    color: var(--text-secondary);
-    transition: color var(--transition-normal),
-                border-color var(--transition-normal),
-                background var(--transition-normal);
-}
-
-.bento-link::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-}
-
-.bento-card {
-    /* Contains the stretched link's fixed ::after — a transformed ancestor
-       becomes the containing block for fixed descendants, and the card
-       already lifts with a transform on hover. */
-    transform: translateZ(0);
-}
-
-.bento-link .lucide {
-    width: 16px;
-    height: 16px;
-    transition: transform var(--transition-normal);
-}
-
-.bento-card:hover .bento-link,
-.bento-link:focus-visible {
-    color: var(--bg-base);
-    background: var(--text-primary);
-    border-color: var(--text-primary);
-}
-
-.bento-card:hover .bento-link .lucide,
-.bento-link:focus-visible .lucide {
-    transform: translate(1px, -1px);
-}
-
-.bento-link:focus-visible {
-    outline: none;
-}
-
-.bento-card:has(.bento-link:focus-visible) {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-}
-
 .bento-header {
     display: flex;
     align-items: center;
@@ -2453,11 +2400,7 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
         padding: 28px 24px;
     }
 
-    .bento-link {
-        top: 24px;
-        right: 20px;
     }
-}
 
 /* Responsive Grid Adjustments */
 @media (min-width: 768px) {
@@ -4174,706 +4117,4 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
         width: 100%;
     }
 
-}
-
-/* ==========================================================================
-   18. Capability pages (/servicios/<slug>/)
-   --------------------------------------------------------------------------
-   Built from the same pieces as the home page — the display face, the
-   gradient headings, the card illustration — so a visitor who clicks through
-   from a bento card lands somewhere that is visibly the same studio.
-   ========================================================================== */
-.srv-hero {
-    padding-top: calc(var(--nav-height) + clamp(40px, 6vw, 80px));
-}
-
-.srv-hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
-    align-items: center;
-}
-
-@media (min-width: 960px) {
-    .srv-hero__grid {
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-        gap: 64px;
-    }
-}
-
-.srv-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 36px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    transition: color var(--transition-normal);
-}
-
-.srv-back .lucide {
-    width: 16px;
-    height: 16px;
-    transition: transform var(--transition-normal);
-}
-
-.srv-back:hover {
-    color: var(--text-primary);
-}
-
-.srv-back:hover .lucide {
-    transform: translateX(-3px);
-}
-
-.srv-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 18px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-}
-
-.srv-eyebrow .lucide {
-    width: 18px;
-    height: 18px;
-    color: var(--title-grad-end);
-}
-
-.srv-hero h1 {
-    margin-bottom: 24px;
-    font-size: clamp(34px, 5vw, 60px);
-    text-wrap: balance;
-}
-
-.srv-hero__lead {
-    max-width: 560px;
-    font-size: clamp(17px, 1.6vw, 20px);
-    line-height: 1.65;
-    color: var(--text-secondary);
-}
-
-.srv-hero__actions {
-    justify-content: flex-start;
-    margin-top: 36px;
-}
-
-/* The card illustration, given a frame of its own. The motion layer is
-   absolutely positioned (it was built to sit at the foot of a card), so the
-   frame supplies the height through an aspect ratio. */
-.srv-hero__visual {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    background:
-        radial-gradient(120% 80% at 50% 100%, rgba(79, 107, 255, 0.10), transparent 70%),
-        rgba(255, 255, 255, 0.6);
-    overflow: hidden;
-}
-
-.srv-hero__visual .motion-lib-container {
-    height: 92%;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%);
-}
-
-.srv-section {
-    padding: clamp(56px, 7vw, 96px) 0;
-}
-
-/* Editorial split — the section title in a narrow left column, the content in
-   a wide right one, as in the projects showcase. Stacks below 960px. */
-.srv-split {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-}
-
-@media (min-width: 960px) {
-    .srv-split {
-        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-        gap: 48px;
-        align-items: start;
-    }
-
-    .srv-label {
-        position: sticky;
-        top: calc(var(--nav-height) + 32px);
-    }
-}
-
-.srv-label {
-    font-size: clamp(26px, 2.8vw, 36px);
-}
-
-.srv-heading {
-    margin-bottom: 40px;
-    font-size: clamp(28px, 3.4vw, 42px);
-}
-
-/* Shared row number, the small blue index of the ruled lists. */
-.srv-index {
-    font-size: 12px;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.08em;
-    color: var(--title-grad-end);
-}
-
-/* Pains — scenes from the reader's week, set large on a ruled list. */
-.srv-pains {
-    list-style: none;
-    border-top: 1px solid var(--border);
-}
-
-.srv-pains li {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    align-items: baseline;
-    padding: 26px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.srv-pains p {
-    font-family: var(--font-display);
-    font-size: clamp(19px, 2vw, 26px);
-    line-height: 1.35;
-    letter-spacing: -0.015em;
-    color: var(--text-primary);
-}
-
-/* Approach — two paragraphs set large, the scrubbed words carry the reading. */
-.srv-body {
-    display: grid;
-    gap: 28px;
-}
-
-.srv-body p {
-    font-family: var(--font-display);
-    font-size: clamp(21px, 2.3vw, 30px);
-    font-weight: 400;
-    line-height: 1.45;
-    letter-spacing: -0.015em;
-    color: var(--text-primary);
-}
-
-/* Legal pages — the structure of Invio's terms page: one narrow reading
-   column, title + update date + intro, an index card of anchors, then
-   numbered sections divided by rules. */
-.legal {
-    max-width: 760px;
-    padding-top: calc(var(--nav-height) + clamp(40px, 6vw, 72px));
-    padding-bottom: clamp(56px, 7vw, 96px);
-}
-
-.legal__hero {
-    margin-bottom: 48px;
-}
-
-.legal__title {
-    margin-bottom: 14px;
-    font-size: clamp(34px, 5vw, 56px);
-    line-height: 1.1;
-    text-wrap: balance;
-}
-
-.legal__meta {
-    font-size: 14px;
-    color: var(--text-muted);
-}
-
-.legal__note {
-    margin-top: 4px;
-}
-
-html[lang="es"] .legal__note {
-    display: none;
-}
-
-.legal__intro {
-    max-width: 600px;
-    margin-top: 20px;
-    font-size: clamp(17px, 1.6vw, 19px);
-    line-height: 1.7;
-    color: var(--text-secondary);
-}
-
-.legal__index {
-    margin-bottom: 48px;
-    padding: 24px 28px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--bg-card);
-}
-
-.legal__index-title {
-    margin-bottom: 16px;
-    font-size: 20px;
-}
-
-.legal__index ol {
-    display: grid;
-    gap: 10px;
-    padding-left: 22px;
-    font-size: 14px;
-    color: var(--text-muted);
-}
-
-.legal__index a {
-    color: var(--text-secondary);
-    transition: color var(--transition-normal);
-}
-
-.legal__index a:hover {
-    color: var(--title-grad-end);
-}
-
-.legal__section {
-    padding-bottom: 48px;
-    margin-bottom: 48px;
-    border-bottom: 1px solid var(--border);
-    scroll-margin-top: calc(var(--nav-height) + 24px);
-}
-
-.legal__section:last-child {
-    padding-bottom: 0;
-    margin-bottom: 0;
-    border-bottom: none;
-}
-
-.legal__section h2 {
-    margin-bottom: 20px;
-    font-size: clamp(24px, 2.8vw, 32px);
-    line-height: 1.15;
-}
-
-.legal__num {
-    margin-right: 0.3em;
-    color: var(--title-grad-end);
-}
-
-.legal__section p,
-.legal__section ul {
-    margin-bottom: 16px;
-    font-size: 16px;
-    line-height: 1.8;
-    color: var(--text-secondary);
-}
-
-.legal__section > :last-child {
-    margin-bottom: 0;
-}
-
-.legal__section ul {
-    display: grid;
-    gap: 8px;
-    padding-left: 22px;
-    list-style: disc;
-}
-
-.legal__section li::marker {
-    color: var(--title-grad-end);
-}
-
-/* Offer — a ruled index: number, deliverable, what it contains. */
-.srv-offer {
-    list-style: none;
-    border-top: 1px solid var(--border);
-}
-
-.srv-offer__row {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    row-gap: 6px;
-    padding: 26px 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.srv-offer__row .srv-index {
-    grid-row: span 2;
-    padding-top: 6px;
-}
-
-.srv-offer__row h3 {
-    font-size: clamp(19px, 1.9vw, 22px);
-}
-
-.srv-offer__row p {
-    font-size: 15px;
-    line-height: 1.65;
-    color: var(--text-secondary);
-}
-
-@media (min-width: 720px) {
-    .srv-offer__row {
-        grid-template-columns: 44px minmax(0, 5fr) minmax(0, 6fr);
-        column-gap: 24px;
-        align-items: baseline;
-    }
-
-    .srv-offer__row .srv-index {
-        grid-row: auto;
-        padding-top: 0;
-    }
-}
-
-/* Cases — the projects that used this capability; the button opens the same
-   dialog as the home page showcase. */
-.srv-cases {
-    display: grid;
-    gap: 20px;
-}
-
-.srv-case {
-    display: grid;
-    gap: 16px;
-    padding: 32px;
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    background:
-        radial-gradient(120% 90% at 100% 0%, rgba(79, 107, 255, 0.08), transparent 60%),
-        rgba(255, 255, 255, 0.6);
-    transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.srv-case:hover {
-    border-color: rgba(123, 164, 255, 0.22);
-}
-
-.srv-case__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.srv-case__name {
-    font-size: clamp(26px, 3vw, 36px);
-}
-
-.srv-case__tagline {
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--text-primary);
-}
-
-.srv-case__problem {
-    font-size: 15px;
-    line-height: 1.65;
-    color: var(--text-secondary);
-}
-
-.srv-case__outcome {
-    list-style: none;
-    display: grid;
-    gap: 10px;
-}
-
-.srv-case__outcome li {
-    position: relative;
-    padding-left: 28px;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--text-primary);
-}
-
-/* Same drawn tick as the project dialog's outcome list. */
-.srv-case__outcome li::before {
-    content: '';
-    position: absolute;
-    left: 3px;
-    top: 7px;
-    width: 11px;
-    height: 6px;
-    border-left: 2px solid var(--accent);
-    border-bottom: 2px solid var(--accent);
-    transform: rotate(-45deg);
-}
-
-.srv-case__foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-}
-
-.srv-case__tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.srv-case__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-primary);
-    cursor: pointer;
-}
-
-.srv-case__cta .lucide {
-    width: 16px;
-    height: 16px;
-    transition: transform var(--transition-normal);
-}
-
-.srv-case__cta:hover .lucide,
-.srv-case__cta:focus-visible .lucide {
-    transform: translate(2px, -2px);
-}
-
-/* Process — a numbered rail, horizontal once there is room for four columns. */
-.srv-steps {
-    list-style: none;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-}
-
-@media (min-width: 900px) {
-    .srv-steps {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 24px;
-    }
-}
-
-.srv-steps__item {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding-top: 28px;
-    border-top: 1px solid var(--border);
-}
-
-.srv-steps__marker {
-    position: absolute;
-    top: -15px;
-    left: 0;
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    border: 1px solid rgba(123, 164, 255, 0.4);
-    background: var(--bg-base);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--title-grad-end);
-}
-
-.srv-steps__item h3 {
-    margin: 8px 0 8px;
-    font-size: 18px;
-}
-
-.srv-steps__item p {
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--text-secondary);
-}
-
-/* What exists when the step ends, pinned to the foot so the four line up. */
-.srv-steps__output {
-    display: grid;
-    gap: 2px;
-    margin-top: auto;
-    padding-top: 18px;
-}
-
-.srv-steps__output span {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-}
-
-.srv-steps__item .srv-steps__output strong {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-/* Not a fit — the ruled list again, marked with a cross instead of a tick. */
-.srv-notfit {
-    list-style: none;
-    border-top: 1px solid var(--border);
-}
-
-.srv-notfit li {
-    position: relative;
-    padding: 22px 0 22px 40px;
-    border-bottom: 1px solid var(--border);
-    font-size: clamp(16px, 1.5vw, 18px);
-    line-height: 1.55;
-    color: var(--text-secondary);
-}
-
-.srv-notfit li::before,
-.srv-notfit li::after {
-    content: '';
-    position: absolute;
-    left: 6px;
-    top: 34px;
-    width: 14px;
-    height: 2px;
-    background: var(--text-muted);
-    transform: rotate(45deg);
-}
-
-.srv-notfit li::after {
-    transform: rotate(-45deg);
-}
-
-/* FAQ — native disclosure, so it works without JavaScript. */
-.srv-faq {
-    border-top: 1px solid var(--border);
-}
-
-.srv-faq__item {
-    border-bottom: 1px solid var(--border);
-}
-
-.srv-faq__item summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 24px 0;
-    list-style: none;
-    cursor: pointer;
-    font-size: clamp(17px, 1.6vw, 19px);
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.srv-faq__item summary::-webkit-details-marker {
-    display: none;
-}
-
-.srv-faq__item summary .lucide {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    color: var(--title-grad-end);
-    transition: transform var(--transition-normal);
-}
-
-.srv-faq__item[open] summary .lucide {
-    transform: rotate(45deg);
-}
-
-.srv-faq__item p {
-    max-width: 680px;
-    padding-bottom: 24px;
-    font-size: 16px;
-    line-height: 1.7;
-    color: var(--text-secondary);
-}
-
-/* Closing — one sentence and the button, right before the form. */
-.srv-closing .container {
-    display: grid;
-    justify-items: start;
-    gap: 32px;
-}
-
-.srv-closing__text {
-    max-width: 900px;
-    font-family: var(--font-display);
-    font-size: clamp(28px, 3.8vw, 48px);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-}
-
-/* Other capabilities */
-.srv-others__title {
-    margin-bottom: 20px;
-    font-family: var(--font-sans);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-}
-
-.srv-others {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    column-gap: 40px;
-    border-top: 1px solid var(--border);
-}
-
-@media (min-width: 720px) {
-    .srv-others {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (min-width: 1024px) {
-    .srv-others {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-.srv-others a {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 20px 4px;
-    border-bottom: 1px solid var(--border);
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    transition: color var(--transition-normal), padding var(--transition-normal);
-}
-
-.srv-others a .lucide {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-}
-
-.srv-others__arrow {
-    margin-left: auto;
-    opacity: 0;
-    transition: opacity var(--transition-normal), transform var(--transition-normal);
-}
-
-.srv-others a:hover,
-.srv-others a:focus-visible {
-    color: var(--text-primary);
-    padding-left: 10px;
-}
-
-.srv-others a:hover .srv-others__arrow,
-.srv-others a:focus-visible .srv-others__arrow {
-    opacity: 1;
-    transform: translate(2px, -2px);
-}
-
-@media (max-width: 480px) {
-    .srv-case {
-        padding: 24px;
-    }
-    .srv-hero__actions .btn {
-        width: 100%;
-    }
 }
