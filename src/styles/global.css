@@ -1058,8 +1058,8 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   background: #070D63;
 }
 /* The photo layer carries its own shade, starting at the band's exact blue,
-   so the picture melts into it with no seam, and a faint blue grade keeps a
-   white wall from glowing next to the brand colour. */
+   so the picture melts into it with no seam, and kept short so the photo
+   stays in full colour. */
 .pband__photo {
   position: absolute;
   inset: 0;
@@ -1071,9 +1071,8 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #070D63 0%, rgba(7, 13, 99, 0.86) 24%, rgba(7, 13, 99, 0.35) 48%, rgba(7, 13, 99, 0) 66%),
-    linear-gradient(0deg, rgba(4, 7, 46, 0.45) 0%, rgba(4, 7, 46, 0) 36%),
-    rgba(15, 28, 184, 0.12);
+    linear-gradient(90deg, #070D63 0%, rgba(7, 13, 99, 0.78) 20%, rgba(7, 13, 99, 0.2) 42%, rgba(7, 13, 99, 0) 54%),
+    linear-gradient(0deg, rgba(4, 7, 46, 0.3) 0%, rgba(4, 7, 46, 0) 28%);
 }
 .pband__photo img {
   width: 100%;
@@ -1089,9 +1088,8 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
 .pband--apps .pband__photo img { object-position: 50% 36%; }
 .pband--apps .pband__photo::after {
   background:
-    linear-gradient(90deg, #070D63 0%, rgba(7, 13, 99, 0.7) 18%, rgba(7, 13, 99, 0) 46%),
-    linear-gradient(0deg, rgba(4, 7, 46, 0.45) 0%, rgba(4, 7, 46, 0) 36%),
-    rgba(15, 28, 184, 0.12);
+    linear-gradient(90deg, #070D63 0%, rgba(7, 13, 99, 0.82) 7%, rgba(7, 13, 99, 0.4) 18%, rgba(7, 13, 99, 0.1) 28%, rgba(7, 13, 99, 0) 34%),
+    linear-gradient(0deg, rgba(4, 7, 46, 0.3) 0%, rgba(4, 7, 46, 0) 28%);
 }
 .pband:hover .pband__photo img { transform: scale(1.05); }
 .pband__copy {
@@ -1394,9 +1392,8 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   .pband__photo, .pband--apps .pband__photo { top: auto; left: 0; height: 64%; }
   .pband__photo::after, .pband--apps .pband__photo::after {
     background:
-      linear-gradient(180deg, #070D63 0%, rgba(7, 13, 99, 0.82) 14%, rgba(7, 13, 99, 0.3) 36%, rgba(7, 13, 99, 0) 56%),
-      linear-gradient(0deg, rgba(4, 7, 46, 0.4) 0%, rgba(4, 7, 46, 0) 30%),
-      rgba(15, 28, 184, 0.12);
+      linear-gradient(180deg, #070D63 0%, rgba(7, 13, 99, 0.45) 9%, rgba(7, 13, 99, 0) 24%),
+      linear-gradient(0deg, rgba(4, 7, 46, 0.25) 0%, rgba(4, 7, 46, 0) 24%);
   }
   .pband__photo img { object-position: 76% 30%; }
   .pband--apps .pband__photo img { object-position: 50% 24%; }
