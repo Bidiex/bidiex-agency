@@ -43,6 +43,7 @@ export const translations = {
         "hero.card.days": "en 12 días",
         "hero.card.notice": "Te avisamos a las 9:00 a. m.",
         "services.eyebrow": "Lo que hacemos",
+        "services.lead": "Del diseño al producto en producción: un solo equipo para la idea, la interfaz, el código y lo que viene después.",
         
         // Capabilities
         "cap.1": "Desarrollo de Software",
@@ -60,6 +61,12 @@ export const translations = {
         // Projects
         "projects.label": "[ Proyectos ]",
         "projects.title": "Nuestros Proyectos",
+        "projects.eyebrow": "Proyectos",
+        "projects.lead": "Productos que diseñamos, construimos y mantenemos: plataformas SaaS, webs y apps Android.",
+        "projects.web": "Web y SaaS",
+        "projects.apps": "Apps Android",
+        "projects.appsNote": "Descarga directa · sin cuentas ni nube",
+        "project.details": "Detalles",
         "status.active": "En producción",
         "status.dev": "En desarrollo",
         "status.apk": "APK disponible",
@@ -131,7 +138,12 @@ export const translations = {
         "why.c5.desc": "Hacemos ingeniería pensada para el futuro.",
         
         // Contact
-        "contact.label": "[ Consultas ]",
+        "contact.label": "Consultas",
+        "footer.kicker": "¿Tienes una idea?",
+        "footer.ctaTitle": "Hagámosla realidad.",
+        "footer.whatsapp": "Escríbenos por WhatsApp",
+        "footer.brief": "Enviar un brief",
+        "project.get": "Descargar",
         "contact.title": "Construyamos algo.",
         "contact.subtitle": "Cuéntanos tu proyecto y te respondemos por correo.",
         "contact.service": "¿Qué servicio te interesa?",
@@ -216,6 +228,7 @@ export const translations = {
         "hero.card.days": "in 12 days",
         "hero.card.notice": "We remind you at 9:00 a.m.",
         "services.eyebrow": "What we do",
+        "services.lead": "From design to a product in production: one team for the idea, the interface, the code and what comes after.",
         
         // Capabilities
         "cap.1": "Software Development",
@@ -233,6 +246,12 @@ export const translations = {
         // Projects
         "projects.label": "[ Projects ]",
         "projects.title": "Our projects",
+        "projects.eyebrow": "Projects",
+        "projects.lead": "Products we design, build and maintain: SaaS platforms, websites and Android apps.",
+        "projects.web": "Web and SaaS",
+        "projects.apps": "Android apps",
+        "projects.appsNote": "Direct download · no accounts, no cloud",
+        "project.details": "Details",
         "status.active": "Live",
         "status.dev": "In development",
         "status.apk": "APK available",
@@ -304,7 +323,12 @@ export const translations = {
         "why.c5.desc": "We engineer for the future.",
         
         // Contact
-        "contact.label": "[ Inquiries ]",
+        "contact.label": "Inquiries",
+        "footer.kicker": "Got an idea?",
+        "footer.ctaTitle": "Let’s make it real.",
+        "footer.whatsapp": "Message us on WhatsApp",
+        "footer.brief": "Send a brief",
+        "project.get": "Download",
         "contact.title": "Let's build something.",
         "contact.subtitle": "Tell us about your project and we'll reply by email.",
         "contact.service": "What service are you interested in?",

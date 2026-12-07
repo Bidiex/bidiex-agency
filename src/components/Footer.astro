@@ -1,21 +1,43 @@
 ---
+/**
+ * The page closes on the same blue stage it opens on: a last call to action
+ * over the flutes, then the studio's line, links and copyright.
+ */
 import { withBase } from '../utils/url.js';
+
+const whatsapp = `https://wa.me/573156290330?text=${encodeURIComponent('Hola, vengo de bidiex.agency 👋')}`;
 ---
 <footer class="footer">
-    <div class="container footer-content">
-        <div class="footer-brand">
-            <img class="footer-logo" src={withBase('bidiex-logo.webp')} alt="Bidiex" width="1485" height="420" loading="lazy">
-            <span class="footer-tag" data-i18n="footer.tag">Agencia Digital</span>
-        </div>
-        <div class="footer-links">
-            <a href="#contact" data-i18n="footer.contact">Contacto</a>
-            <span class="dot">·</span>
-            <a href="mailto:soportebidiex@gmail.com">soportebidiex@gmail.com</a>
-            <span class="dot">·</span>
-            <a href={withBase('/politica-de-datos/')} data-i18n="footer.privacy">Política de Privacidad</a>
-        </div>
-        <div class="footer-copyright">
-            <p>&copy; <span id="currentYear"></span> Bidiex. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+    <div class="footer-stage">
+        <div class="container">
+            <div class="footer-cta">
+                <div>
+                    <span class="footer-cta__kicker" data-i18n="footer.kicker">¿Tienes una idea?</span>
+                    <p class="footer-cta__title" data-i18n="footer.ctaTitle">Hagámosla realidad.</p>
+                </div>
+                <div class="footer-cta__actions">
+                    <a class="pill-btn pill-btn--light" href={whatsapp} target="_blank" rel="noopener">
+                        <span data-i18n="footer.whatsapp">Escríbenos por WhatsApp</span>
+                        <span class="pill-btn__arrow"><i data-lucide="arrow-up-right"></i></span>
+                    </a>
+                    <a class="pill-btn pill-btn--glass" href="#contact" data-i18n="footer.brief">Enviar un brief</a>
+                </div>
+            </div>
+
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="brand-logo__mark footer-logo" role="img" aria-label="Bidiex"></span>
+                    <span class="footer-tag" data-i18n="footer.tag">Agencia Digital</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#contact" data-i18n="footer.contact">Contacto</a>
+                    <a href="mailto:soportebidiex@gmail.com">soportebidiex@gmail.com</a>
+                    <a href={withBase('/politica-de-datos/')} data-i18n="footer.privacy">Política de Privacidad</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; <span id="currentYear"></span> Bidiex. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+                </div>
+            </div>
         </div>
     </div>
 </footer>

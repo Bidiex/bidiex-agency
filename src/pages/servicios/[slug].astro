@@ -125,7 +125,7 @@ const pad = (i) => String(i + 1).padStart(2, '0');
                         <article class="srv-case reveal">
                             <header class="srv-case__head">
                                 <h3 class="srv-case__name gradient-text">{project.name}</h3>
-                                <span class={`showcase__status status-${project.status}`}>
+                                <span class={`status-pill status-${project.status}`}>
                                     <span class="pulse-dot"></span>
                                     <span data-i18n={`status.${project.status}`}>{project.statusLabel}</span>
                                 </span>

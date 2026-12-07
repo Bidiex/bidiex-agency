@@ -5,8 +5,11 @@ import { visuals } from './motion/index.js';
 ---
 <section class="services" id="services">
     <div class="container">
-        <div class="section-eyebrow-wrap"><span class="section-eyebrow" data-i18n="services.eyebrow">Lo que hacemos</span></div>
-        <h2 class="section-title gradient-text" data-motion="heading" data-i18n="services.title">Nuestras Capacidades</h2>
+        <header class="section-head">
+            <span class="section-eyebrow" data-i18n="services.eyebrow">Lo que hacemos</span>
+            <h2 class="section-head__title" data-motion="heading" data-i18n="services.title">Nuestras Capacidades</h2>
+            <p class="section-head__lead" data-i18n="services.lead">Del diseño al producto en producción: un solo equipo para la idea, la interfaz, el código y lo que viene después.</p>
+        </header>
 
         <div class="bento-grid">
             {services.map((service) => {
