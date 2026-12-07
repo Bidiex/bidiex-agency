@@ -12,11 +12,16 @@
  * `preview` drives both the row and the modal visual:
  *   { type: 'embed', src }  — live iframe of the real product's hero.
  *   { type: 'image', src }  — static screenshot resolved against /public.
+ *   { type: 'app', icon }   — an Android app: its launcher icon on a plate.
  *   null                    — nothing to show yet: the row sets the project's
  *                             name in the frame instead of leaving a hole.
  * Use 'embed' only for sites that allow framing. A site that answers with
  * `X-Frame-Options` or a `frame-ancestors` CSP renders as a blank box, so it
  * has to fall back to an image — TraeGo currently sends SAMEORIGIN.
+ *
+ * `apk` marks an Android app published as a direct download: the file sits in
+ * public/apps/ (one per version; delete the old one when a new one lands)
+ * and both the modal and the link-in-bio page offer it.
  *
  * `en` carries the English copy of every prose field (see localizeProject);
  * the i18n dictionary derives the row keys from it, so there is no second copy.
@@ -282,48 +287,208 @@ export const projects = [
     {
         id: 'carcopilot',
         name: 'CarCopilot',
-        status: 'dev',
-        statusLabel: 'En desarrollo',
-        tagline: 'App B2C de gestión inteligente de gastos vehiculares potenciada con IA',
-        preview: null,
-        tech: ['Expo', 'Node.js', 'OpenAI'],
-        meta: ['2026', 'AI', 'App B2C'],
-        tags: ['App', 'Seguimiento de gastos'],
-        problem: 'El gasto real de un vehículo vive repartido entre fotos de recibos, memoria y grupos de WhatsApp: casi nadie sabe cuánto le cuesta de verdad su carro.',
-        solution: 'Una app con asistente de IA que registra los gastos, sigue el estado del vehículo y avisa antes de que venzan impuestos y mantenimientos.',
+        status: 'apk',
+        statusLabel: 'APK disponible',
+        tagline: 'App Android para llevar los gastos de tus vehículos, sin cuentas ni nube',
+        preview: { type: 'app', icon: '/apps/carcopilot.webp' },
+        tech: ['Kotlin', 'Jetpack Compose', 'Room'],
+        meta: ['2026', 'App', 'Android'],
+        tags: ['App Android', 'Gastos vehiculares'],
+        problem: 'El gasto real de un vehículo vive repartido entre recibos, memoria y grupos de WhatsApp: casi nadie sabe cuánto le cuesta de verdad su carro, y el SOAT o la tecnomecánica se acuerdan el día de la multa.',
+        solution: 'Una app que registra cada tanqueo, carga, mantenimiento y documento en segundos, calcula el consumo real y avisa antes de cada vencimiento. Todo vive en el teléfono: sin cuentas, sin nube y sin servidores.',
         outcome: [
-            'Costo real por kilómetro, medido y no estimado',
-            'Alertas antes del vencimiento, no después de la multa',
-            'Vehículos de combustión y eléctricos en el mismo seguimiento'
+            'Costo real por kilómetro y consumo de tanque lleno a tanque lleno',
+            'Avisos de SOAT, tecnomecánica, impuestos, mantenimiento y pico y placa',
+            'Varios vehículos, de combustión o eléctricos, en el mismo garaje',
+            'Tus datos no salen del teléfono: solo la copia que tú exportes'
         ],
         features: [
-            'Asistente activo de IA',
-            'Historial y seguimiento de gastos',
-            'Seguimiento del estado del vehículo',
-            'Alertas de vencimiento de impuestos',
-            'Indicadores de rendimiento',
-            'Soporte para vehículos de combustión y eléctricos'
+            'Tanqueos y cargas con consumo real',
+            'Mantenimientos con catálogo e historial',
+            'Documentos con semáforo de vencimiento',
+            'Reportes y gasto por mes',
+            'Consejos calculados en el teléfono',
+            'Widgets en la pantalla de inicio',
+            'Copia de seguridad y bloqueo con huella'
         ],
         en: {
-            statusLabel: 'In development',
-            tagline: 'AI-powered B2C app for intelligent vehicle expense tracking',
-            tags: ['App', 'Expense tracking'],
-            problem: 'The real cost of a vehicle is scattered across receipt photos, memory and WhatsApp groups: almost nobody knows what their car truly costs them.',
-            solution: 'An app with an AI assistant that logs expenses, tracks the vehicle’s condition and warns you before taxes and maintenance fall due.',
+            statusLabel: 'APK available',
+            tagline: 'Android app to track your vehicles’ expenses, with no accounts and no cloud',
+            tags: ['Android app', 'Vehicle expenses'],
+            problem: 'The real cost of a vehicle is scattered across receipts, memory and WhatsApp groups: almost nobody knows what their car truly costs them, and insurance or inspections get remembered on the day of the fine.',
+            solution: 'An app that logs every fill-up, charge, service and document in seconds, works out real consumption and warns you before every deadline. Everything lives on the phone: no accounts, no cloud, no servers.',
             outcome: [
-                'Real cost per kilometre, measured rather than estimated',
-                'Alerts before the deadline, not after the fine',
-                'Combustion and electric vehicles in the same tracker'
+                'Real cost per kilometre and full-tank to full-tank consumption',
+                'Reminders for insurance, inspection, taxes, maintenance and driving restrictions',
+                'Several vehicles, combustion or electric, in the same garage',
+                'Your data never leaves the phone, except the backup you export'
             ],
             features: [
-                'Proactive AI assistant',
-                'Expense history and tracking',
-                'Vehicle condition tracking',
-                'Tax due-date alerts',
-                'Performance indicators',
-                'Support for combustion and electric vehicles'
+                'Fill-ups and charges with real consumption',
+                'Maintenance with catalogue and history',
+                'Documents with due-date traffic light',
+                'Reports and monthly spend',
+                'On-device tips',
+                'Home-screen widgets',
+                'Backup and fingerprint lock'
             ]
         },
+        apk: { file: '/apps/carcopilot-0.19.5.apk', version: '0.19.5', size: '6,4 MB', android: '10' },
+        url: null,
+        hasUrl: false
+    },
+    {
+        id: 'moneycontrol',
+        name: 'MoneyControl',
+        status: 'apk',
+        statusLabel: 'APK disponible',
+        tagline: 'App Android de finanzas personales por quincena: ingresos, gastos, deudas y ahorros',
+        preview: { type: 'app', icon: '/apps/moneycontrol.webp' },
+        tech: ['Kotlin', 'Jetpack Compose', 'Room'],
+        meta: ['2026', 'App', 'Android'],
+        tags: ['App Android', 'Finanzas personales'],
+        problem: 'Llevar las cuentas en un Excel funciona hasta que hay que registrar un gasto en la calle: se anota después, se olvida, y el saldo de la quincena deja de cuadrar con la realidad.',
+        solution: 'La lógica de un Excel de finanzas usado por años, llevada al celular: cada quincena con sus fijos, cuotas de deudas y bolsillos de ahorro, lista para registrar en el momento. Sin internet y sin cuentas.',
+        outcome: [
+            'El saldo disponible y el proyectado, siempre a la vista',
+            'Fijos y cuotas de deudas que aparecen solos en cada quincena',
+            'Deudas con interés simple o compuesto calculado como en Excel',
+            'Tus datos no salen del teléfono: copia JSON y exportación a CSV'
+        ],
+        features: [
+            'Quincenas con cierre y arrastre de saldo',
+            'Ingresos y egresos fijos',
+            'Deudas y compras con tarjeta a cuotas',
+            'Bolsillos de ahorro',
+            'Gráfica quincenal o mensual',
+            'Categorías editables',
+            'Copia de seguridad y CSV para Excel'
+        ],
+        en: {
+            statusLabel: 'APK available',
+            tagline: 'Android personal finance app by pay period: income, expenses, debts and savings',
+            tags: ['Android app', 'Personal finance'],
+            problem: 'Keeping the books in a spreadsheet works until you need to log an expense on the street: it gets written down later, or forgotten, and the pay-period balance stops matching reality.',
+            solution: 'The logic of a finance spreadsheet used for years, brought to the phone: each pay period with its fixed items, debt instalments and savings pockets, ready to log on the spot. No internet, no accounts.',
+            outcome: [
+                'Available and projected balance always in sight',
+                'Fixed items and debt instalments that show up on their own',
+                'Simple or compound interest computed just like the spreadsheet',
+                'Your data never leaves the phone: JSON backup and CSV export'
+            ],
+            features: [
+                'Pay periods with closing and carry-over',
+                'Fixed income and expenses',
+                'Debts and card purchases in instalments',
+                'Savings pockets',
+                'Pay-period or monthly chart',
+                'Editable categories',
+                'Backup and CSV for Excel'
+            ]
+        },
+        apk: { file: '/apps/moneycontrol-4.29.apk', version: '4.29', size: '6 MB', android: '10' },
+        url: null,
+        hasUrl: false
+    },
+    {
+        id: 'block',
+        name: 'Block',
+        status: 'apk',
+        statusLabel: 'APK disponible',
+        tagline: 'App Android que bloquea las llamadas de números que no tienes en tus contactos',
+        preview: { type: 'app', icon: '/apps/block.webp' },
+        tech: ['Kotlin', 'Jetpack Compose', 'Room'],
+        meta: ['2026', 'App', 'Android'],
+        tags: ['App Android', 'Bloqueo de llamadas'],
+        problem: 'Cobranzas, ventas y estafas llaman a cualquier hora desde números que cambian cada día. Bloquearlos uno por uno no sirve: el siguiente ya viene de otro número.',
+        solution: 'Un filtro que Android consulta antes de que el teléfono suene: si el número no está en tus contactos ni en tu lista blanca, la llamada se rechaza en silencio. Sin internet y sin mandar tus contactos a ningún lado.',
+        outcome: [
+            'Solo suenan las llamadas de la gente que conoces',
+            'Si alguien insiste, su llamada entra: puede ser una urgencia',
+            'Modo noche, horarios y pausas de una hora',
+            'Nada sale del teléfono: ni contactos ni números'
+        ],
+        features: [
+            'Filtro automático de desconocidos',
+            'Lista blanca y lista de bloqueados',
+            'Permisos temporales por número',
+            'Historial con filtros por fecha',
+            'Análisis de quién y cuándo insiste',
+            'Widgets de estado y pausa'
+        ],
+        en: {
+            statusLabel: 'APK available',
+            tagline: 'Android app that blocks calls from numbers that are not in your contacts',
+            tags: ['Android app', 'Call blocking'],
+            problem: 'Debt collectors, sales and scams call at any hour from numbers that change every day. Blocking them one by one is useless: the next one already comes from another number.',
+            solution: 'A filter Android checks before the phone rings: if the number is not in your contacts or allow list, the call is silently rejected. No internet, and your contacts are never sent anywhere.',
+            outcome: [
+                'Only the people you know get to ring',
+                'If someone insists, their call gets through: it might be urgent',
+                'Night mode, schedules and one-hour pauses',
+                'Nothing leaves the phone: no contacts, no numbers'
+            ],
+            features: [
+                'Automatic unknown-caller filter',
+                'Allow list and block list',
+                'Temporary per-number permissions',
+                'History with date filters',
+                'Insights on who insists and when',
+                'Status and pause widgets'
+            ]
+        },
+        apk: { file: '/apps/block-5.3.apk', version: '5.3', size: '4,9 MB', android: '10' },
+        url: null,
+        hasUrl: false
+    },
+    {
+        id: 'nowaste',
+        name: 'NoWaste',
+        status: 'apk',
+        statusLabel: 'APK disponible',
+        tagline: 'App Android que encuentra fotos y videos basura y te ayuda a liberar espacio',
+        preview: { type: 'app', icon: '/apps/nowaste.webp' },
+        tech: ['Kotlin', 'Jetpack Compose', 'ML Kit'],
+        meta: ['2026', 'App', 'Android'],
+        tags: ['App Android', 'Limpieza de galería'],
+        problem: 'Memes, cadenas de WhatsApp, capturas viejas, fotos repetidas o borrosas: la galería se llena sola y limpiarla a mano es tan aburrido que nadie lo hace hasta que el teléfono se queda sin espacio.',
+        solution: 'Una revisión periódica que analiza en el propio teléfono lo nuevo de cada noche y propone qué borrar, carpeta por carpeta. Nada se borra sin dos confirmaciones y todo pasa primero por la papelera.',
+        outcome: [
+            'Espacio liberado sin revisar la galería foto por foto',
+            'Detecta repetidas, borrosas, oscuras, capturas de chats, recibos y QR',
+            'El análisis ocurre en el teléfono: sin internet',
+            'Nada se pierde por error: papelera de 30 días'
+        ],
+        features: [
+            'Escaneo nocturno mientras carga',
+            'Revisión por fuente: WhatsApp, Telegram, capturas, descargas',
+            'Detección de repetidas y ráfagas',
+            'Lectura de texto y QR con ML Kit',
+            'Vista previa deslizable',
+            'Papelera con restaurar y borrar para siempre'
+        ],
+        en: {
+            statusLabel: 'APK available',
+            tagline: 'Android app that finds junk photos and videos and helps you free up space',
+            tags: ['Android app', 'Gallery cleanup'],
+            problem: 'Memes, WhatsApp chains, old screenshots, duplicate or blurry photos: the gallery fills itself, and cleaning it by hand is so dull that nobody does it until the phone runs out of space.',
+            solution: 'A periodic review that analyses each night’s new files on the phone itself and suggests what to delete, folder by folder. Nothing is deleted without two confirmations, and everything goes to the bin first.',
+            outcome: [
+                'Space freed without going through the gallery photo by photo',
+                'Spots duplicates, blurry and dark shots, chat screenshots, receipts and QR codes',
+                'Analysis happens on the phone: no internet',
+                'Nothing is lost by mistake: 30-day bin'
+            ],
+            features: [
+                'Nightly scan while charging',
+                'Review by source: WhatsApp, Telegram, screenshots, downloads',
+                'Duplicate and burst detection',
+                'Text and QR reading with ML Kit',
+                'Swipeable preview',
+                'Bin with restore and delete forever'
+            ]
+        },
+        apk: { file: '/apps/nowaste-2.0.apk', version: '2.0', size: '23 MB', android: '11' },
         url: null,
         hasUrl: false
     }

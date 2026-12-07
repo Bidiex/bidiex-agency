@@ -116,7 +116,7 @@ export const services = [
         slug: 'desarrollo-de-software',
         span: 7,
         icon: 'code-xml',
-        projects: ['carcopilot', 'sellogo'],
+        projects: ['carcopilot', 'moneycontrol', 'block', 'nowaste', 'sellogo'],
         title: 'Desarrollo de Software',
         desc: 'Productos SaaS, apps para iOS y Android y sistemas internos, construidos en entregas semanales que puedes probar.',
         en: {

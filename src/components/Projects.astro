@@ -55,7 +55,13 @@ import ProjectModal from './ProjectModal.astro';
 
               <div class="showcase__media">
                 {project.preview ? (
-                  project.preview.type === 'embed' ? (
+                  project.preview.type === 'app' ? (
+                    <div class="app-plate">
+                      <img class="app-plate__icon" src={withBase(project.preview.icon)}
+                           alt="" width="128" height="128" loading="lazy" />
+                      <span class="app-plate__name">{project.name}</span>
+                    </div>
+                  ) : project.preview.type === 'embed' ? (
                     /* aria-hidden + tabindex -1: the embed is decoration, and
                        the row itself is the interactive element. */
                     <iframe
