@@ -4,11 +4,13 @@ import Icon from './Icon.astro';
  * Detail dialog for the project cards. Everything inside is populated at
  * runtime by the Projects module in src/scripts/main.js from src/data/projects.js.
  *
- * The order of the blocks is the sales argument, not a layout accident: the
- * preview proves the product exists, the challenge names the cost of the status
- * quo, the solution explains the approach, and only then does the feature list
- * appear as supporting evidence. The closing pair of actions lets a visitor
- * either inspect the product or ask for one like it.
+ * Two columns on desktop. The main one carries the argument, short and in
+ * order: who it is (status, name, line), the before and after as two labelled
+ * rows instead of two walls of text, then what changes as a grid of ticked
+ * cards — the part a buyer actually skims for. The side column holds the
+ * reference material (what it includes, what it is built with, where it
+ * applies) and the two actions, and stays in view while the main one scrolls.
+ * On phones the side column follows the main one.
  */
 ---
 <div class="project-modal" id="projectModal" role="dialog"
@@ -20,47 +22,50 @@ import Icon from './Icon.astro';
     <div class="project-modal__preview" id="modalPreview"></div>
 
     <div class="project-modal__content">
+      <div class="project-modal__main">
+        <header class="project-modal__head">
+          <span class="project-modal__status" id="modalStatus"></span>
+          <h2 class="project-modal__name" id="modalProjectName"></h2>
+          <p class="project-modal__tagline" id="modalTagline"></p>
+        </header>
 
-      <header class="project-modal__head">
-        <span class="project-modal__status" id="modalStatus"></span>
-        <h2 class="project-modal__name" id="modalProjectName"></h2>
-        <p class="project-modal__tagline" id="modalTagline"></p>
-        <div class="project-modal__tags" id="modalTags"></div>
-      </header>
+        <dl class="project-modal__story">
+          <div class="project-modal__step">
+            <dt><span class="project-modal__step-icon project-modal__step-icon--before"><Icon name="circle-alert" /></span><span data-i18n="modal.challenge">El reto</span></dt>
+            <dd id="modalProblem"></dd>
+          </div>
+          <div class="project-modal__step">
+            <dt><span class="project-modal__step-icon"><Icon name="lightbulb" /></span><span data-i18n="modal.solution">La solución</span></dt>
+            <dd id="modalSolution"></dd>
+          </div>
+        </dl>
 
-      <div class="project-modal__story">
-        <section class="project-modal__block">
-          <h3 class="project-modal__block-title" data-i18n="modal.challenge">El reto</h3>
-          <p class="project-modal__prose" id="modalProblem"></p>
-        </section>
-        <section class="project-modal__block">
-          <h3 class="project-modal__block-title" data-i18n="modal.solution">La solución</h3>
-          <p class="project-modal__prose" id="modalSolution"></p>
+        <section class="project-modal__impact">
+          <h3 class="project-modal__label" data-i18n="modal.impact">Lo que cambia</h3>
+          <ul class="project-modal__outcome" id="modalOutcome"></ul>
         </section>
       </div>
 
-      <section class="project-modal__block project-modal__block--impact">
-        <h3 class="project-modal__block-title" data-i18n="modal.impact">Lo que cambia</h3>
-        <ul class="project-modal__outcome" id="modalOutcome"></ul>
-      </section>
-
-      <section class="project-modal__block">
-        <h3 class="project-modal__block-title" data-i18n="modal.includes">Qué incluye</h3>
-        <ul class="project-modal__features" id="modalFeatures"></ul>
-      </section>
-
-      <section class="project-modal__block">
-        <h3 class="project-modal__block-title" data-i18n="modal.stack">Construido con</h3>
-        <div class="project-modal__tech" id="modalTech"></div>
-      </section>
-
-      <div class="project-modal__actions">
-        <a class="btn btn-primary project-modal__cta" id="modalCta"
-          target="_blank" rel="noopener"><span id="modalCtaText" data-i18n="project.visit">Visitar sitio</span> <Icon name="arrow-right" /></a>
-        <a class="btn btn-secondary project-modal__cta-alt" id="modalContactCta" href="#contact"
-          data-i18n="modal.similar">Quiero algo así</a>
-      </div>
-
+      <aside class="project-modal__side">
+        <section>
+          <h3 class="project-modal__label" data-i18n="modal.includes">Qué incluye</h3>
+          <ul class="project-modal__features" id="modalFeatures"></ul>
+        </section>
+        <section>
+          <h3 class="project-modal__label" data-i18n="modal.stack">Construido con</h3>
+          <div class="project-modal__tech" id="modalTech"></div>
+        </section>
+        <section>
+          <h3 class="project-modal__label" data-i18n="modal.area">Área</h3>
+          <div class="project-modal__tags" id="modalTags"></div>
+        </section>
+        <div class="project-modal__actions">
+          <a class="btn btn-primary project-modal__cta" id="modalCta"
+            target="_blank" rel="noopener"><span id="modalCtaText" data-i18n="project.visit">Visitar sitio</span> <Icon name="arrow-right" /></a>
+          <a class="btn btn-secondary project-modal__cta-alt" id="modalContactCta" href="#contact"
+            data-i18n="modal.similar">Quiero algo así</a>
+        </div>
+      </aside>
     </div>
   </div>
 </div>

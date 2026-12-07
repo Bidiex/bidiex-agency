@@ -87,6 +87,7 @@ export const translations = {
         "modal.impact": "Lo que cambia",
         "modal.includes": "Qué incluye",
         "modal.stack": "Construido con",
+        "modal.area": "Área",
         "modal.similar": "Quiero algo así",
         "modal.close": "Cerrar",
         
@@ -263,6 +264,7 @@ export const translations = {
         "modal.impact": "What changes",
         "modal.includes": "What's included",
         "modal.stack": "Built with",
+        "modal.area": "Field",
         "modal.similar": "I want something like this",
         "modal.close": "Close",
         

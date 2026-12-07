@@ -1601,7 +1601,8 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   box-shadow: 0 40px 100px -30px rgba(4, 7, 46, 0.6);
   border-radius: 32px;
   width: 100%;
-  max-width: 880px;
+  max-width: 980px;
+  overscroll-behavior: contain;
   max-height: 90vh;
   overflow-y: auto;
   animation: modalIn 0.3s ease;
@@ -1647,32 +1648,43 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   background: #dbe1ff;
 }
 
-/* Breathing room is the point here: the copy is a sales argument, and a
-   cramped column reads like a spec sheet. Sections are separated by space
-   rather than rules, with more of it around the blocks than inside them. */
+/* Two columns: the argument on the left, the reference material and the
+   actions on the right. Space separates the parts, not rules or boxes. */
 .project-modal__content {
-  padding: 32px 44px 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 40px;
+  padding: 32px 44px 40px;
+}
+.project-modal__main {
   display: flex;
   flex-direction: column;
   gap: 28px;
+  min-width: 0;
 }
 
+.project-modal__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .project-modal__name {
+  margin: 4px 0 0;
   font-size: 36px;
   font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
-  margin: 0;
 }
-
 .project-modal__tagline {
-  font-size: 16px;
-  color: var(--text-secondary);
-  line-height: 1.6;
   margin: 0;
+  max-width: 52ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-secondary);
 }
 
-/* Same mark as the showcase rows carry, so a project keeps its status when the
-   dialog opens over it. */
+/* Same mark as the cards, so a project keeps its status when it opens. */
 .project-modal__status {
   align-self: flex-start;
   display: inline-flex;
@@ -1681,192 +1693,197 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   font-size: 13px;
   font-weight: 500;
 }
-
 .project-modal__status::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: currentColor;
 }
 .project-modal__status.status-dev::before { background: transparent; border: 1.5px solid currentColor; }
 
-.project-modal__tags {
+/* Micro-labels stay in Inter — Ranade is the display face for real headings. */
+.project-modal__label {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+/* The page-level section rules (vertical padding, the seam underneath) are
+   for page sections, not for the blocks of a dialog. */
+:where(.project-modal) section { padding: 0; z-index: auto; }
+.project-modal section::after { content: none; }
+
+/* Before and after: two labelled rows joined by a thin line, read top to
+   bottom like a short story, instead of two boxes of prose side by side. */
+.project-modal__story {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: #F5F7FD;
+}
+.project-modal__step dt {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.project-modal__step dd {
+  margin: 0 0 0 38px;
+  max-width: 60ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.project-modal__step-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border-radius: 9px;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.project-modal__step-icon--before { color: #C2410C; background: #FFEDD5; }
+.project-modal__step-icon svg { width: 15px; height: 15px; }
+.project-modal__step + .project-modal__step { position: relative; }
+.project-modal__step + .project-modal__step::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: -18px;
+  height: 14px;
+  border-left: 2px dotted rgba(11, 16, 51, 0.18);
 }
 
+/* What changes: the part a buyer skims for, as a grid of short ticked cards. */
+.project-modal__outcome {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project-modal__outcome li {
+  position: relative;
+  padding: 14px 16px 14px 44px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  background: var(--accent-soft);
+}
+.project-modal__outcome li::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* Side column: reference material, quiet, and the actions at the end. It
+   stays in view while the argument scrolls past. */
+.project-modal__side {
+  align-self: start;
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-left: 32px;
+  border-left: 1px solid var(--border);
+}
+.project-modal__features {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project-modal__features li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+.project-modal__features li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+.project-modal__tech, .project-modal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 .project-modal__tag {
+  padding: 4px 10px;
+  border-radius: 999px;
   font-size: 12px;
   color: var(--text-muted);
   border: 1px solid var(--border);
-  padding: 4px 10px;
-  border-radius: 6px;
 }
-
-.project-modal__features {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.project-modal__actions {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
-
-.project-modal__features li {
-  font-size: 14px;
-  color: var(--text-secondary);
-  padding-left: 16px;
-  position: relative;
-  line-height: 1.5;
-}
-
-.project-modal__features li::before {
-  content: '–';
-  position: absolute;
-  left: 0;
-  color: var(--accent);
+.project-modal__actions .btn { width: 100%; justify-content: center; }
+.project-modal__cta.disabled {
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 /* Preview sits above the copy: proof that the product exists comes before the
-   argument for it. A wider frame needs less zoom to reach a desktop viewport. */
+   argument for it. */
 .project-modal__preview {
   padding: 64px 24px 0;
 }
-
 .project-modal__preview[hidden] {
   display: none;
 }
-
-/* A 16:9 window rather than a fixed short strip: a letterbox that tall only
-   ever showed the first slice of a hero. Explicit flex sizing because a
-   flex-grow item inside a content-height column can collapse to nothing. */
 .project-modal__preview .browser-frame__viewport {
   flex: 0 0 auto;
   width: 100%;
   aspect-ratio: 16 / 9;
 }
 
-.project-modal__head {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.project-modal__head .project-modal__tags {
-  margin-top: 4px;
-}
-
-/* Micro-labels stay in Inter — Ranade is the display face for real headings,
-   and at 11px uppercase it loses the qualities it was chosen for. */
-.project-modal__block-title {
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
-  margin: 0 0 12px;
-}
-
-/* The blocks are <section>s for their headings, but the page-level section
-   rules (vertical padding, the seam underneath) are for page sections — here
-   they doubled every gap and drew a stray rule between challenge and solution. */
-/* :where() keeps this at element specificity, so the impact block's own
-   padding still applies. */
-:where(.project-modal) section {
-  padding: 0;
-  z-index: auto;
-}
-
-.project-modal .project-modal__block::after {
-  content: none;
-}
-
-.project-modal__prose {
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-.project-modal__story {
-  display: grid;
-  gap: 16px;
-}
-
-.project-modal__block--impact {
-  background: rgba(79, 107, 255, 0.06);
-  border: 1px solid rgba(79, 107, 255, 0.18);
-  border-radius: 16px;
-  padding: 24px 28px;
-}
-
-.project-modal__outcome {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-}
-
-.project-modal__outcome li {
-  position: relative;
-  padding-left: 26px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--text-primary);
-}
-
-/* Drawn rather than typed so the tick inherits the accent and stays crisp. */
-.project-modal__outcome li::before {
-  content: '';
-  position: absolute;
-  left: 2px;
-  top: 5px;
-  width: 12px;
-  height: 7px;
-  border-left: 2px solid var(--accent);
-  border-bottom: 2px solid var(--accent);
-  transform: rotate(-45deg);
-}
-
-.project-modal__tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.project-modal__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding-top: 28px;
-  border-top: 1px solid var(--border);
-}
-
-.project-modal__cta.disabled {
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-@media (min-width: 720px) {
-  .project-modal__story {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-  }
-  .project-modal__outcome {
-    grid-template-columns: 1fr 1fr;
-    gap: 14px 32px;
+@media (max-width: 860px) {
+  .project-modal__content { grid-template-columns: 1fr; gap: 32px; }
+  .project-modal__side {
+    position: static;
+    padding: 28px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
   }
   .project-modal__features {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 20px;
   }
 }
-
 @media (max-width: 719px) {
   .project-modal {
     padding: 12px;
@@ -1883,68 +1900,15 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
     --embed-zoom: 2.6;
   }
   .project-modal__content {
-    padding: 24px 20px 28px;
-    gap: 24px;
+    padding: 22px 20px 26px;
+    gap: 28px;
   }
-  .project-modal__block--impact {
-    padding: 20px;
-  }
-  .project-modal__actions {
-    padding-top: 24px;
-  }
-  .project-modal__actions .btn {
-    flex: 1 1 100%;
-  }
-  .project-modal__name {
-    font-size: 28px;
-  }
-}
-
-/* --- Project dialog, second pass --------------------------------------------
-   The argument reads as cards: challenge and solution side by side on a soft
-   tint, the impact on the blue stage, the feature list as ticked chips. */
-.project-modal__story .project-modal__block {
-  padding: 22px 24px;
-  border-radius: 22px;
-  background: #F5F7FD;
-}
-.project-modal__block--impact {
-  position: relative;
-  overflow: hidden;
-  padding: 26px 28px;
-  border: 0;
-  border-radius: 24px;
-  background: var(--accent-soft);
-}
-.project-modal__block--impact .project-modal__block-title { color: var(--accent); }
-.project-modal__block--impact .project-modal__outcome { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
-.project-modal__block--impact .project-modal__outcome li { color: var(--text-primary); }
-.project-modal__features {
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.project-modal__features li {
-  padding: 8px 14px 8px 32px;
-  border-radius: 999px;
-  background: #F5F7FD;
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 500;
-}
-.project-modal__features li::before {
-  content: '';
-  left: 14px;
-  top: 50%;
-  width: 9px;
-  height: 5px;
-  margin-top: -4px;
-  border-left: 2px solid var(--accent);
-  border-bottom: 2px solid var(--accent);
-  transform: rotate(-45deg);
-}
-@media (max-width: 719px) {
-  .project-modal__block--impact .project-modal__outcome { grid-template-columns: 1fr; }
+  .project-modal__main { gap: 24px; }
+  .project-modal__name { font-size: 28px; }
+  .project-modal__story { padding: 18px; }
+  .project-modal__step dd { margin-left: 0; }
+  .project-modal__outcome { grid-template-columns: 1fr; }
+  .project-modal__features { grid-template-columns: 1fr; }
 }
 
 /* --- App showcase ------------------------------------------------------------

@@ -8,6 +8,40 @@ import { MotionLibrary } from './motion.js';
 import { projectsById, localizeProject } from '../data/projects.js';
 import { withBase } from '../utils/url.js';
 
+/**
+ * Freezes the page behind a dialog or the mobile menu. `overflow: hidden` on
+ * the body alone does not stop it: the root still scrolls on desktop, and
+ * mobile browsers scroll the page under a fixed layer anyway. So the body is
+ * pinned in place at its current offset (and the scrollbar's width kept, so
+ * nothing shifts sideways), then put back exactly where it was. Counted, so a
+ * menu and a dialog can overlap without one releasing the other's lock.
+ */
+const ScrollLock = (() => {
+    let count = 0;
+    let y = 0;
+    const root = document.documentElement;
+    const lock = () => {
+        if (count++ > 0) return;
+        y = window.scrollY;
+        const gap = window.innerWidth - root.clientWidth;
+        root.style.overflow = 'hidden';
+        Object.assign(document.body.style, {
+            position: 'fixed', top: `-${y}px`, left: '0', right: '0', width: '100%',
+            paddingRight: gap > 0 ? `${gap}px` : '',
+        });
+    };
+    const unlock = () => {
+        if (count === 0 || --count > 0) return;
+        root.style.overflow = '';
+        Object.assign(document.body.style, { position: '', top: '', left: '', right: '', width: '', paddingRight: '' });
+        // Back to the same spot at once, not with the page's smooth scrolling.
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, y);
+        root.style.scrollBehavior = '';
+    };
+    return { lock, unlock };
+})();
+
 // 2. Navbar — scroll behavior, active section, mobile menu
 const Navbar = (function() {
     const navbar = document.getElementById('navbar');
@@ -63,12 +97,12 @@ const Navbar = (function() {
                     spans[0].style.transform = 'translateY(7px) rotate(45deg)';
                     spans[1].style.opacity = '0';
                     spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
-                    document.body.style.overflow = 'hidden';
+                    ScrollLock.lock();
                 } else {
                     spans[0].style.transform = 'none';
                     spans[1].style.opacity = '1';
                     spans[2].style.transform = 'none';
-                    document.body.style.overflow = '';
+                    ScrollLock.unlock();
                 }
             });
         }
@@ -658,7 +692,7 @@ const Projects = (() => {
     modal.removeAttribute('hidden');
     // The panel scrolls, so a second project has to start from its own top.
     modal.querySelector('.project-modal__panel')?.scrollTo({ top: 0 });
-    document.body.style.overflow = 'hidden';
+    ScrollLock.lock();
     closeBtn?.focus();
   };
 
@@ -670,7 +704,7 @@ const Projects = (() => {
     const preview = document.getElementById('modalPreview');
     if (preview) preview.innerHTML = '';
     modal.querySelector(':scope > .app-zoom--web')?.remove();
-    document.body.style.overflow = '';
+    ScrollLock.unlock();
   };
 
   const initModal = () => {

@@ -170,7 +170,7 @@ export const projects = [
         tech: ['Vite', 'TypeScript', 'Supabase'],
         meta: ['2026', 'SaaS', 'B2B2C'],
         tags: ['Web App', 'Eventos y boletería'],
-        problem: 'Verbenas, conciertos y fiestas de hasta 5.000 personas venden la boleta por WhatsApp, cobran por transferencia, llevan la lista en Excel y controlan la puerta con una manilla que cualquiera puede duplicar. Las ticketeras grandes, mientras tanto, se quedan con el 10 % y pagan días después del evento.',
+        problem: 'Verbenas y conciertos de hasta 5.000 personas venden por WhatsApp, llevan la lista en Excel y controlan la puerta con manillas fáciles de copiar. Las ticketeras grandes cobran el 10 % y pagan días después.',
         solution: 'Una boletería propia para el organizador: vende desde su enlace, cobra directo por Nequi o Bre-B y cada asistente recibe una entrada con QR firmado que los porteros validan desde el celular, incluso sin señal.',
         outcome: [
             'El dinero llega al organizador al instante: Boleet no toca los pagos',
@@ -191,7 +191,7 @@ export const projects = [
             statusLabel: 'In development',
             tagline: 'B2B2C SaaS ticketing platform with QR codes for small and mid-sized events',
             tags: ['Web App', 'Events and ticketing'],
-            problem: 'Street parties, concerts and events of up to 5,000 people sell tickets over WhatsApp, take payment by transfer, keep the guest list in Excel and guard the door with a wristband anyone can copy. Big ticketing platforms, meanwhile, keep 10% and pay out days after the event.',
+            problem: 'Events of up to 5,000 people sell tickets over WhatsApp, keep the list in Excel and guard the door with wristbands anyone can copy. Big ticketing platforms keep 10% and pay out days later.',
             solution: 'The organiser’s own box office: sales from their own link, payment straight to them, and every guest gets a signed QR ticket that door staff validate from their phones, even with no signal.',
             outcome: [
                 'Money reaches the organiser instantly: Boleet never touches payments',
