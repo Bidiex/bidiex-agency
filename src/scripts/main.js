@@ -7,7 +7,7 @@ import { I18n, getLang, t } from './i18n.js';
 import { MotionLibrary } from './motion.js';
 import { projectsById, localizeProject } from '../data/projects.js';
 import { withBase } from '../utils/url.js';
-import { techLogos, techLogo } from '../data/tech.js';
+import { techLogos, techLogo, platformIcon } from '../data/tech.js';
 
 /**
  * Freezes the page behind a dialog or the mobile menu. `overflow: hidden` on
@@ -637,7 +637,7 @@ const Projects = (() => {
 
     const tagsEl = document.getElementById('modalTags');
     tagsEl.innerHTML = p.tags
-      .map(t => `<span class="project-modal__tag">${t}</span>`)
+      .map(t => `<span class="project-modal__tag">${platformIcon(t)}${t}</span>`)
       .join('');
 
     const outcomeEl = document.getElementById('modalOutcome');

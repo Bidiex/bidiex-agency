@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import { projects } from '../data/projects.js';
 import { withBase } from '../utils/url.js';
+import { platformIcons } from '../data/tech.js';
 import ProjectModal from './ProjectModal.astro';
 
 /**
@@ -27,7 +28,7 @@ const apps = projects.filter((p) => p.apk);
     <div class="pband reveal">
       <div class="pband__photo"><img src={withBase('/people/web-saas.webp')} alt="Dueña de un restaurante revisando su panel en el portátil" data-i18n-alt="projects.web.alt" width="1600" height="900" loading="lazy" decoding="async" /></div>
       <div class="pband__copy">
-        <h3 class="pband__group" data-i18n="projects.web">Web y SaaS</h3>
+        <h3 class="pband__group"><span class="pband__mark" set:html={platformIcons.web}></span><span data-i18n="projects.web">Web y SaaS</span></h3>
         <p class="pband__title" data-i18n="projects.web.title">Tu negocio, al día desde cualquier pantalla.</p>
         <p class="pband__text" data-i18n="projects.web.text">Pedidos, ventas y clientes en un panel que abres desde el navegador, sin instalar nada.</p>
       </div>
@@ -72,7 +73,7 @@ const apps = projects.filter((p) => p.apk);
     <div class="pband pband--apps reveal">
       <div class="pband__photo"><img src={withBase('/people/apps.webp')} alt="Joven sonriendo mientras usa una app en su celular" data-i18n-alt="projects.apps.alt" width="1600" height="900" loading="lazy" decoding="async" /></div>
       <div class="pband__copy">
-        <h3 class="pband__group" data-i18n="projects.apps">Apps Android</h3>
+        <h3 class="pband__group"><span class="pband__mark" set:html={platformIcons.android}></span><span data-i18n="projects.apps">Apps Android</span></h3>
         <p class="pband__title" data-i18n="projects.apps.title">Apps que ordenan lo cotidiano.</p>
         <p class="pband__text" data-i18n="projects.apps.text">Tus finanzas, tu carro y tu celular en orden, con apps que funcionan sin cuentas ni nube.</p>
         <p class="pband__note" data-i18n="projects.appsNote">Descarga directa · sin cuentas ni nube</p>
@@ -87,7 +88,7 @@ const apps = projects.filter((p) => p.apk);
             </div>
             <h4 class="acard__name">{project.name}</h4>
             <p class="acard__tagline" data-i18n={`project.${project.id}.tagline`}>{project.tagline}</p>
-            <p class="acard__meta">v{project.apk.version} · {project.apk.size} · Android {project.apk.android}+</p>
+            <p class="acard__meta"><span class="acard__android" set:html={platformIcons.android}></span>v{project.apk.version} · {project.apk.size} · Android {project.apk.android}+</p>
             <div class="acard__actions">
               <a class="acard__get" href={withBase(project.apk.file)} download>
                 <Icon name="download" />
