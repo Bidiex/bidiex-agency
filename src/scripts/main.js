@@ -427,6 +427,15 @@ const Projects = (() => {
     }
     el.hidden = false;
 
+    if (p.preview.type === 'app') {
+      el.innerHTML = `
+        <div class="app-plate">
+          <img class="app-plate__icon" src="${withBase(p.preview.icon)}" alt="" width="128" height="128">
+          ${p.apk ? `<span class="app-plate__meta">Android ${p.apk.android}+ · v${p.apk.version} · ${p.apk.size}</span>` : ''}
+        </div>`;
+      return;
+    }
+
     let host = '';
     try { host = p.url ? new URL(p.url).host : ''; } catch { host = ''; }
 
@@ -487,12 +496,21 @@ const Projects = (() => {
 
     const ctaEl = document.getElementById('modalCta');
     const ctaTextEl = document.getElementById('modalCtaText');
-    const ctaKey = p.hasUrl ? 'project.visit' : 'project.soon';
+    // An app ships as a direct APK download; a site is visited; anything
+    // else is still on its way.
+    const ctaKey = p.apk ? 'project.download' : p.hasUrl ? 'project.visit' : 'project.soon';
     if (ctaTextEl) {
       ctaTextEl.setAttribute('data-i18n', ctaKey);
       ctaTextEl.textContent = t(ctaKey);
     }
-    if (p.hasUrl) {
+    ctaEl.removeAttribute('download');
+    ctaEl.target = '_blank';
+    if (p.apk) {
+      ctaEl.href = withBase(p.apk.file);
+      ctaEl.setAttribute('download', '');
+      ctaEl.removeAttribute('target');
+      ctaEl.classList.remove('disabled');
+    } else if (p.hasUrl) {
       ctaEl.href = p.url;
       ctaEl.classList.remove('disabled');
     } else {
