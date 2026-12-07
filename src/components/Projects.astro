@@ -31,7 +31,6 @@ const apps = projects.filter((p) => p.apk);
         <p class="pband__title" data-i18n="projects.web.title">Tu negocio, al día desde cualquier pantalla.</p>
         <p class="pband__text" data-i18n="projects.web.text">Pedidos, ventas y clientes en un panel que abres desde el navegador, sin instalar nada.</p>
       </div>
-      <span class="pband__chip" aria-hidden="true"><span class="pband__dot"></span><b data-i18n="projects.web.chip">Pedido confirmado</b><span>$45.000</span></span>
     </div>
     <ul class="pgrid pgrid--over">
       {web.map((project, i) => (
@@ -78,7 +77,6 @@ const apps = projects.filter((p) => p.apk);
         <p class="pband__text" data-i18n="projects.apps.text">Tus finanzas, tu carro y tu celular en orden, con apps que funcionan sin cuentas ni nube.</p>
         <p class="pband__note" data-i18n="projects.appsNote">Descarga directa · sin cuentas ni nube</p>
       </div>
-      <span class="pband__chip" aria-hidden="true"><img src={withBase('/apps/carcopilot.webp')} alt="" width="22" height="22" /><b data-i18n="projects.apps.chip">SOAT en 12 días</b></span>
     </div>
     <ul class="agrid agrid--over">
       {apps.map((project) => (

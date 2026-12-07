@@ -8,8 +8,8 @@ import Icon from './Icon.astro';
  * order: who it is (status, name, line), the before and after as two labelled
  * rows instead of two walls of text, then what changes as a grid of ticked
  * cards — the part a buyer actually skims for. The side column holds the
- * reference material (what it includes, what it is built with, where it
- * applies) and the two actions, and stays in view while the main one scrolls.
+ * reference material (what it is built with, as brand marks, what it includes
+ * and where it applies) and the two actions, and stays in view while the main one scrolls.
  * On phones the side column follows the main one.
  */
 ---
@@ -48,12 +48,12 @@ import Icon from './Icon.astro';
 
       <aside class="project-modal__side">
         <section>
-          <h3 class="project-modal__label" data-i18n="modal.includes">Qué incluye</h3>
-          <ul class="project-modal__features" id="modalFeatures"></ul>
+          <h3 class="project-modal__label" data-i18n="modal.stack">Construido con</h3>
+          <ul class="project-modal__tech" id="modalTech"></ul>
         </section>
         <section>
-          <h3 class="project-modal__label" data-i18n="modal.stack">Construido con</h3>
-          <div class="project-modal__tech" id="modalTech"></div>
+          <h3 class="project-modal__label" data-i18n="modal.includes">Qué incluye</h3>
+          <ul class="project-modal__features" id="modalFeatures"></ul>
         </section>
         <section>
           <h3 class="project-modal__label" data-i18n="modal.area">Área</h3>
