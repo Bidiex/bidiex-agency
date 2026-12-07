@@ -2,9 +2,10 @@
  * Bidiex Studio — Motion Library
  *
  * Every capability card ships a self-contained SVG whose whole timeline lives
- * in CSS @keyframes (see "10.1 Motion Library" in global.css). This module only
- * decides *when* those timelines run: `.is-inview` flips them to `running`, and
- * leaving the viewport pauses them, so off-screen cards cost nothing.
+ * in CSS @keyframes (see "10.1 Motion Library" in global.css). With a pointer
+ * they run only while their card is hovered (pure CSS). This module marks the
+ * cards on screen with `.is-inview`, which is what runs them on touch screens,
+ * where there is no hover; leaving the viewport pauses them again.
  */
 export const MotionLibrary = (function() {
 

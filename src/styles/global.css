@@ -1082,15 +1082,7 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
   transform: scale(1.02);
   transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* A portrait photo: it takes the right of the band and melts into the blue,
-   instead of being blown up to the full width and cutting the face. */
-.pband--apps .pband__photo { left: 36%; }
-.pband--apps .pband__photo img { object-position: 50% 36%; }
-.pband--apps .pband__photo::after {
-  background:
-    linear-gradient(90deg, #070D63 0%, rgba(7, 13, 99, 0.82) 7%, rgba(7, 13, 99, 0.4) 18%, rgba(7, 13, 99, 0.1) 28%, rgba(7, 13, 99, 0) 34%),
-    linear-gradient(0deg, rgba(4, 7, 46, 0.3) 0%, rgba(4, 7, 46, 0) 28%);
-}
+.pband--apps .pband__photo img { object-position: 70% 30%; }
 .pband:hover .pband__photo img { transform: scale(1.05); }
 .pband__copy {
   display: flex;
@@ -1396,7 +1388,7 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
       linear-gradient(0deg, rgba(4, 7, 46, 0.25) 0%, rgba(4, 7, 46, 0) 24%);
   }
   .pband__photo img { object-position: 76% 30%; }
-  .pband--apps .pband__photo img { object-position: 50% 24%; }
+  .pband--apps .pband__photo img { object-position: 66% 30%; }
   .pband__title { font-size: 28px; }
   .pband__text { font-size: 15px; }
   .pgrid--over, .agrid--over { margin-top: -100px; padding-left: 24px; padding-right: 24px; }
@@ -2412,10 +2404,11 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
    as CSS keyframes over one shared duration (--mv-dur), so the elements of a
    card stay in step with each other while each card runs at its own tempo.
 
-   Elements are pinned to `paused`; src/scripts/motion.js adds .is-inview when
-   the card enters the viewport and removes it when it leaves, so off-screen
-   illustrations cost nothing. A paused animation renders its 0% frame, which
-   is also each illustration's resting state.
+   Elements are pinned to `paused`, and a paused animation renders its 0%
+   frame, which is also each illustration's resting state. With a pointer they
+   play only while their card is hovered or focused, so seven looping SVGs do
+   not keep the page busy. On touch screens, which have no hover, they play
+   while the card is on screen (src/scripts/motion.js adds .is-inview).
    ========================================================================== */
 
 .motion-lib-container {
@@ -2430,17 +2423,13 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
     justify-content: center;
     z-index: 1;
     overflow: hidden;
-    transition: filter 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     /* Dissolve only the glow above the panels; the white windows start at
        ~16% of the canvas and stay crisp under the description. */
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 14%);
 }
 
-.bento-card:hover .motion-lib-container {
-    filter: brightness(1.12);
-}
 
 .motion-svg {
     width: 100%;
@@ -2468,8 +2457,16 @@ body:has(.hero-stage) .navbar:not(.scrolled) .mobile-menu-toggle span { backgrou
     transform-origin: center;
 }
 
-.motion-lib-container.is-inview .mv-a {
-    animation-play-state: running;
+@media (hover: hover) {
+    .bento-card:hover .mv-a,
+    .bento-card:focus-within .mv-a {
+        animation-play-state: running;
+    }
+}
+@media (hover: none) {
+    .motion-lib-container.is-inview .mv-a {
+        animation-play-state: running;
+    }
 }
 
 /* --- Shared motifs -------------------------------------------------------- */
