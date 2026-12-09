@@ -12,7 +12,11 @@ import { support } from '../data/support.js';
 const nequi = (support.nequi || '').replace(/\D/g, '');
 const breb = (support.breb || '').trim();
 // 3001234567 → 300 123 4567
-const nequiShown = nequi.length === 10 ? `${nequi.slice(0, 3)} ${nequi.slice(3, 6)} ${nequi.slice(6)}` : nequi;
+const phone = (n) => (/^\d{10}$/.test(n) ? `${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}` : n);
+const nequiShown = phone(nequi);
+const brebShown = phone(breb);
+// The same number for both (a phone number works as a Bre-B key): one card, both ways to send.
+const same = nequi !== '' && /^[\d\s]+$/.test(breb) && breb.replace(/\D/g, '') === nequi;
 
 const utm = 'utm_source=apoyar&utm_medium=web&utm_campaign=apoyar';
 const home = `${withBase('/')}?${utm}`;
@@ -164,6 +168,12 @@ const description = 'Nuestras apps son gratis y sin anuncios. Si alguna te sirve
         .copy:active { transform: scale(0.96); }
         .copy.is-done { background: var(--ok); }
         .copy svg { width: 16px; height: 16px; }
+        .method__pair { display: flex; flex: none; }
+        .method__pair .method__icon { width: 34px; height: 34px; border-radius: 11px; font-size: 13px; box-shadow: 0 0 0 2px var(--card); }
+        .method__pair .method__icon + .method__icon { margin-left: -8px; }
+        .steps { margin: 12px 2px 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.45; color: var(--muted); }
+        .steps li + li { margin-top: 4px; }
+        .steps strong { color: var(--text); font-weight: 600; }
         .note { margin: 12px 6px 0; font-size: 14px; line-height: 1.45; color: var(--muted); text-align: center; }
 
         /* ---- Hire us ---- */
@@ -208,7 +218,32 @@ const description = 'Nuestras apps son gratis y sin anuncios. Si alguna te sirve
 
         <h2 class="title rise" style="--d: 1">Envía el valor que quieras</h2>
         <div class="card rise" style="--d: 1">
-            {nequi && (
+            {same && (
+                <div class="method">
+                    <div class="method__head">
+                        <span class="method__pair" aria-hidden="true">
+                            <span class="method__icon method__icon--nequi">N</span>
+                            <span class="method__icon method__icon--breb">B</span>
+                        </span>
+                        <div>
+                            <div class="method__name">Nequi o Bre-B</div>
+                            <div class="method__how">El mismo número para los dos</div>
+                        </div>
+                    </div>
+                    <div class="value">
+                        <span class="value__text">{nequiShown}</span>
+                        <button class="copy" type="button" data-copy={nequi} aria-label="Copiar el número">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v10H9zM5 15V5h10"/></svg>
+                            <span>Copiar</span>
+                        </button>
+                    </div>
+                    <ul class="steps">
+                        <li><strong>Nequi:</strong> Envía › a este número.</li>
+                        <li><strong>Bre-B:</strong> desde cualquier banco o billetera, Transferir › Bre-B › esta llave.</li>
+                    </ul>
+                </div>
+            )}
+            {!same && nequi && (
                 <div class="method">
                     <div class="method__head">
                         <span class="method__icon method__icon--nequi" aria-hidden="true">N</span>
@@ -226,7 +261,7 @@ const description = 'Nuestras apps son gratis y sin anuncios. Si alguna te sirve
                     </div>
                 </div>
             )}
-            {breb && (
+            {!same && breb && (
                 <div class="method">
                     <div class="method__head">
                         <span class="method__icon method__icon--breb" aria-hidden="true">B</span>
@@ -236,7 +271,7 @@ const description = 'Nuestras apps son gratis y sin anuncios. Si alguna te sirve
                         </div>
                     </div>
                     <div class="value">
-                        <span class="value__text">{breb}</span>
+                        <span class="value__text">{brebShown}</span>
                         <button class="copy" type="button" data-copy={breb} aria-label="Copiar la llave Bre-B">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v10H9zM5 15V5h10"/></svg>
                             <span>Copiar</span>

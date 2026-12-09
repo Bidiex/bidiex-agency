@@ -6,6 +6,6 @@
  * A method left empty is not shown.
  */
 export const support = {
-    nequi: '',
-    breb: '',
+    nequi: '3156290330',
+    breb: '3156290330',
 };
