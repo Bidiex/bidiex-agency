@@ -378,7 +378,7 @@ export const projects = [
                 'Backup and CSV for Excel'
             ]
         },
-        apk: { file: '/apps/moneycontrol-4.31.apk', version: '4.31', size: '6 MB', android: '10' },
+        apk: { file: '/apps/moneycontrol-4.32.apk', version: '4.32', size: '6 MB', android: '10' },
         url: null,
         hasUrl: false
     },
