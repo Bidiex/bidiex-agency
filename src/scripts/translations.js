@@ -139,6 +139,7 @@ export const translations = {
         "contact.service": "¿Qué servicio te interesa?",
         "contact.budget": "Presupuesto mensual",
         "contact.service.pick": "Elige un servicio",
+        "contact.budget.pick": "Elige un rango",
         "contact.budget.opt1": "200.000 COP - 400.000 COP",
         "contact.budget.opt2": "400.000 COP - 800.000 COP",
         "contact.budget.opt3": "800.000 COP - 1.000.000 COP",
@@ -181,10 +182,12 @@ export const translations = {
         "btn.totop": "Volver arriba",
         
         // 404
-        "404.doctitle": "404 — Página No Encontrada | Bidiex",
-        "404.title": "Página no encontrada",
-        "404.desc": "La página que estás buscando no existe o ha sido movida.",
-        "404.btn": "Volver al Inicio"
+        "404.doctitle": "404 — Página no encontrada | Bidiex",
+        "404.eyebrow": "Error 404",
+        "404.title": "Esta página se salió de órbita",
+        "404.desc": "El enlace está roto o la página cambió de lugar. Te llevamos de vuelta a terreno conocido.",
+        "404.btn": "Volver al inicio",
+        "404.btn2": "Ver servicios"
     },
     en: {
         // Navbar
@@ -314,6 +317,7 @@ export const translations = {
         "contact.service": "What service are you interested in?",
         "contact.budget": "Monthly budget",
         "contact.service.pick": "Choose a service",
+        "contact.budget.pick": "Choose a range",
         // The ES ranges in USD at the average official TRM from Oct 2025 to
         // Oct 2026 (3,576 COP per dollar, datos.gov.co), rounded to 5.
         "contact.budget.opt1": "55 USD - 110 USD",
@@ -358,10 +362,12 @@ export const translations = {
         "btn.totop": "Back to top",
         
         // 404
-        "404.doctitle": "404 — Page Not Found | Bidiex",
-        "404.title": "Page not found",
-        "404.desc": "The page you are looking for doesn't exist or has been moved.",
-        "404.btn": "Return Home"
+        "404.doctitle": "404 — Page not found | Bidiex",
+        "404.eyebrow": "Error 404",
+        "404.title": "This page drifted out of orbit",
+        "404.desc": "The link is broken or the page has moved. Let's get you back on solid ground.",
+        "404.btn": "Back to home",
+        "404.btn2": "See services"
     }
 };
 

@@ -101,14 +101,22 @@ const sources = [
                         <p class="brief-label" id="briefBudget">
                             <span data-i18n="contact.budget">Presupuesto mensual</span><span class="req" aria-hidden="true">*</span>
                         </p>
-                        <div class="choice-grid choice-grid--2" role="radiogroup" aria-labelledby="briefBudget">
-                            {budgets.map((b, i) => (
-                                <label class="radio-chip">
-                                    <input type="radio" name="budget" value={b.value} required={i === 0}>
-                                    <span data-i18n={b.key}>{b.label}</span>
-                                    <span class="radio-chip__dot" aria-hidden="true"></span>
-                                </label>
-                            ))}
+                        <!-- Same dropdown as the service on phones. -->
+                        <div class="choice-drop" data-choice-drop>
+                            <button type="button" class="choice-drop__trigger radio-chip" aria-expanded="false" aria-controls="briefBudgetGrid">
+                                <span class="radio-chip__icon" aria-hidden="true" data-choice-drop-icon><Icon name="wallet" /></span>
+                                <span class="choice-drop__value" data-choice-drop-value data-i18n="contact.budget.pick">Elige un rango</span>
+                                <span class="choice-drop__chev" aria-hidden="true"><Icon name="chevron-down" /></span>
+                            </button>
+                            <div class="choice-grid choice-grid--2 choice-drop__panel" id="briefBudgetGrid" role="radiogroup" aria-labelledby="briefBudget">
+                                {budgets.map((b, i) => (
+                                    <label class="radio-chip">
+                                        <input type="radio" name="budget" value={b.value} required={i === 0}>
+                                        <span data-i18n={b.key}>{b.label}</span>
+                                        <span class="radio-chip__dot" aria-hidden="true"></span>
+                                    </label>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>

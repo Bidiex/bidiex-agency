@@ -1,79 +1,326 @@
 ---
 /**
- * Standalone 404 — no navbar, footer or loader, matching the original page.
- * It still loads main.js so the i18n dictionary and the ripple effect apply.
+ * Standalone 404 — no navbar, footer or loader. It sits on the same fluted
+ * blue stage as the landing hero: the 0 of "404" is a planet with a tilted
+ * ring, the digits float, stars twinkle, a shooting star crosses now and then
+ * and the scene leans a little toward the pointer. All of it stops under
+ * prefers-reduced-motion. It still loads main.js for the i18n dictionary and
+ * the ripple effect.
  */
 import { withBase } from '../utils/url.js';
 import '../styles/global.css';
+
+// Stars are placed at build time from a fixed seed, so every visit (and every
+// build) draws the same sky and nothing shifts between renders.
+let seed = 404;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const stars = Array.from({ length: 46 }, () => ({
+    x: (rand() * 100).toFixed(2),
+    y: (rand() * 100).toFixed(2),
+    s: (1 + rand() * 2.2).toFixed(1),
+    d: (rand() * 6).toFixed(2),
+    t: (2.5 + rand() * 4).toFixed(2),
+}));
 ---
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="404.doctitle">404 — Página No Encontrada | Bidiex</title>
+    <title data-i18n="404.doctitle">404 — Página no encontrada | Bidiex</title>
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#050608">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#04072e">
+    <link rel="icon" type="image/webp" href={withBase('favicon.webp')}>
+    <link rel="preload" href={withBase('fonts/Ranade-Variable.woff2')} as="font" type="font/woff2" crossorigin>
 
     <style>
-        .error-page {
+        body { background: #04072e; }
+
+        .nf {
+            --px: 0;
+            --py: 0;
+            position: relative;
             min-height: 100vh;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            padding: 92px 24px 48px;
+            color: #fff;
+            text-align: center;
+            background: var(--stage-glow), var(--stage-flutes), var(--stage);
+        }
+
+        /* ---- Sky ---- */
+        .nf__sky, .nf__shoot { position: absolute; inset: 0; pointer-events: none; }
+        .nf__sky {
+            transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -10px), 0);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nf__star {
+            position: absolute;
+            border-radius: 50%;
+            background: #fff;
+            opacity: 0.25;
+            animation: twinkle var(--t) ease-in-out var(--d) infinite;
+        }
+        @keyframes twinkle {
+            50% { opacity: 0.95; transform: scale(1.35); }
+        }
+        .nf__shoot::before {
+            content: "";
+            position: absolute;
+            top: 14%;
+            left: -20%;
+            width: 140px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff);
+            transform: rotate(18deg);
+            opacity: 0;
+            animation: shoot 7s ease-in 2s infinite;
+        }
+        @keyframes shoot {
+            0%   { opacity: 0; translate: 0 0; }
+            4%   { opacity: 1; }
+            14%  { opacity: 0; translate: 130vw 42vw; }
+            100% { opacity: 0; translate: 130vw 42vw; }
+        }
+
+        /* ---- Logo ---- */
+        .nf__logo {
+            position: absolute;
+            top: 28px;
+            left: 50%;
+            translate: -50% 0;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+        }
+        .nf__logo:hover { opacity: 1; }
+        .nf__logo img { display: block; width: 104px; height: auto; }
+
+        /* ---- 404 ---- */
+        .nf__content { position: relative; max-width: 560px; }
+        .nf__code {
             display: flex;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            padding: 24px;
-        }
-
-        .error-content {
-            max-width: 500px;
-        }
-
-        .error-code {
-            font-size: clamp(80px, 15vw, 150px);
-            font-weight: 800;
+            gap: 0.04em;
+            font-family: var(--font-display);
+            font-size: clamp(104px, min(26vw, 28vh), 220px);
+            font-weight: 700;
             line-height: 1;
-            margin-bottom: 24px;
-            /* Same white-to-blue ramp as the display headings, so the
-               standalone page still reads as part of the same system. */
-            background-image: linear-gradient(180deg,
-                var(--title-grad-top) 0%,
-                var(--title-grad-mid) 48%,
-                var(--title-grad-end) 100%);
+            letter-spacing: -0.04em;
+            margin-bottom: 22px;
+            transform: translate3d(calc(var(--px) * 14px), calc(var(--py) * 14px), 0);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nf__digit {
+            display: inline-block;
+            background: linear-gradient(180deg, #fff 30%, #a9b8ff 100%);
             -webkit-background-clip: text;
             background-clip: text;
-            -webkit-text-fill-color: transparent;
             color: transparent;
-            letter-spacing: -0.04em;
+            animation: arrive 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, bob 5s ease-in-out 0.9s infinite;
+        }
+        .nf__digit--b { animation-delay: 0.16s, 1.5s; }
+
+        /* The 0: a planet with a tilted ring. The ring is drawn twice: whole
+           behind the planet, and only its front half in front of it, so the
+           planet sits inside the ring. */
+        .nf__planet {
+            position: relative;
+            width: 0.74em;
+            height: 0.74em;
+            margin: 0 0.06em;
+            animation: arrive 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both, bob 6s ease-in-out 1.2s infinite reverse;
+        }
+        .nf__ball {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 22%),
+                radial-gradient(circle at 35% 35%, #8fa2ff 0%, #4f6bff 38%, #2433e6 68%, #0a1394 100%);
+            box-shadow: 0 0 60px rgba(79, 107, 255, 0.55), inset -0.06em -0.08em 0.14em rgba(4, 7, 46, 0.55);
+        }
+        .nf__planet { isolation: isolate; }
+        .nf__ring {
+            position: absolute;
+            inset: 30% -36%;
+            border-radius: 50%;
+            border: 0.035em solid rgba(214, 223, 255, 0.85);
+            box-shadow: 0 0 18px rgba(143, 162, 255, 0.45);
+            transform: rotate(-16deg);
+        }
+        .nf__ring--back { z-index: 0; }
+        .nf__ball { z-index: 1; }
+        .nf__ring--front { z-index: 2; clip-path: inset(50% 0 0 0); }
+        /* A small moon riding the ring: two eased back-and-forth moves a
+           quarter turn apart draw the ellipse, and the layer flips in front
+           of the planet for the near half of the lap and behind it for the
+           far half. */
+        .nf__orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            transform: rotate(-16deg);
+            animation: depth 6s step-end infinite;
+        }
+        .nf__orbit-x { display: block; animation: orbit-x 3s ease-in-out infinite alternate; }
+        .nf__moon {
+            display: block;
+            width: 0.09em;
+            height: 0.09em;
+            margin: -0.045em;
+            border-radius: 50%;
+            background: #c8f169;
+            box-shadow: 0 0 14px rgba(200, 241, 105, 0.8);
+            animation: orbit-y 3s ease-in-out -1.5s infinite alternate;
+        }
+        @keyframes depth { 0% { z-index: 3; } 50% { z-index: 0; } }
+        @keyframes orbit-x { from { transform: translateX(-0.62em); } to { transform: translateX(0.62em); } }
+        @keyframes orbit-y {
+            from { transform: translateY(-0.14em) scale(0.7); }
+            to   { transform: translateY(0.14em) scale(1.15); }
         }
 
-        .error-content h1 {
-            font-size: 24px;
-            margin-bottom: 16px;
+        @keyframes arrive {
+            from { opacity: 0; transform: translateY(40px) scale(0.9); filter: blur(8px); }
+        }
+        @keyframes bob {
+            50% { transform: translateY(-10px); }
         }
 
-        .error-content p {
-            margin-bottom: 40px;
+        /* ---- Copy and actions ---- */
+        .nf__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            margin-bottom: 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.08);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .nf__eyebrow::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #c8f169;
+            box-shadow: 0 0 0 0 rgba(200, 241, 105, 0.6);
+            animation: ping 2s ease-out infinite;
+        }
+        @keyframes ping {
+            70%, 100% { box-shadow: 0 0 0 8px rgba(200, 241, 105, 0); }
+        }
+        .nf h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            margin-bottom: 14px;
+            color: #fff;
+        }
+        .nf__desc {
+            margin: 0 auto 34px;
+            max-width: 420px;
+            font-size: 16px;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.78);
+        }
+        .nf__actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .nf__ghost {
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .nf__ghost:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+        .nf .btn svg { width: 18px; height: 18px; }
+        .nf .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        .rise { animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d); }
+        @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nf *, .nf *::before, .nf *::after { animation: none !important; transition: none !important; }
+            .nf__sky, .nf__code { transform: none !important; }
         }
     </style>
 </head>
 <body>
-
-
-    <div class="error-page">
-        <div class="error-content">
-            <div class="error-code">404</div>
-            <h1 data-i18n="404.title">Página no encontrada</h1>
-            <p data-i18n="404.desc">La página que estás buscando no existe o ha sido movida.</p>
-            <a href={withBase('/')} class="btn btn-primary ripple" data-i18n="404.btn">Volver al Inicio</a>
+    <main class="nf" data-nf>
+        <div class="nf__sky" aria-hidden="true">
+            {stars.map((s) => (
+                <i class="nf__star" style={`left:${s.x}%;top:${s.y}%;width:${s.s}px;height:${s.s}px;--d:${s.d}s;--t:${s.t}s`}></i>
+            ))}
         </div>
-    </div>
+        <div class="nf__shoot" aria-hidden="true"></div>
+
+        <a class="nf__logo" href={withBase('/')} aria-label="Bidiex — inicio">
+            <img src={withBase('email/bidiex-logo-white.png')} alt="Bidiex" width="360" height="102">
+        </a>
+
+        <div class="nf__content">
+            <div class="nf__code" aria-hidden="true">
+                <span class="nf__digit">4</span>
+                <span class="nf__planet">
+                    <span class="nf__ring nf__ring--back"></span>
+                    <span class="nf__ball"></span>
+                    <span class="nf__ring nf__ring--front"></span>
+                    <span class="nf__orbit"><span class="nf__orbit-x"><span class="nf__moon"></span></span></span>
+                </span>
+                <span class="nf__digit nf__digit--b">4</span>
+            </div>
+
+            <span class="nf__eyebrow rise" style="--d: 0.35s" data-i18n="404.eyebrow">Error 404</span>
+            <h1 class="rise" style="--d: 0.45s" data-i18n="404.title">Esta página se salió de órbita</h1>
+            <p class="nf__desc rise" style="--d: 0.55s" data-i18n="404.desc">El enlace está roto o la página cambió de lugar. Te llevamos de vuelta a terreno conocido.</p>
+            <div class="nf__actions rise" style="--d: 0.65s">
+                <a href={withBase('/')} class="btn btn-primary ripple">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+                    <span data-i18n="404.btn">Volver al inicio</span>
+                </a>
+                <a href={`${withBase('/')}#services`} class="btn nf__ghost ripple">
+                    <span data-i18n="404.btn2">Ver servicios</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
+                </a>
+            </div>
+        </div>
+    </main>
 
     <script>
       import '../scripts/main.js';
+
+      // The scene leans a little toward the pointer (or the tilt of a phone is
+      // left alone: no motion permission is asked for). Skipped when the
+      // visitor prefers less motion.
+      const scene = document.querySelector<HTMLElement>('[data-nf]');
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (scene && !still && window.matchMedia('(pointer: fine)').matches) {
+          let frame = 0;
+          window.addEventListener('pointermove', (e) => {
+              cancelAnimationFrame(frame);
+              frame = requestAnimationFrame(() => {
+                  scene.style.setProperty('--px', ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+                  scene.style.setProperty('--py', ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+              });
+          }, { passive: true });
+      }
     </script>
 </body>
 </html>

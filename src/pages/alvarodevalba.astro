@@ -153,15 +153,26 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
 
             <details class="help">
                 <summary>
-                    <span>¿Cómo se instala una APK?</span>
+                    <span class="help__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+                    </span>
+                    <span class="help__head">
+                        <span class="help__title">¿Cómo se instala una APK?</span>
+                        <span class="help__sub">3 pasos, menos de un minuto</span>
+                    </span>
                     <span class="help__chev" aria-hidden="true"></span>
                 </summary>
-                <ol>
-                    <li><strong>Pide el enlace</strong> con «Descargar»: te llega al correo. Ábrelo en el teléfono y, si Chrome pregunta, toca «Descargar de todos modos».</li>
-                    <li><strong>Ábrelo</strong> desde la notificación o desde Archivos › Descargas.</li>
-                    <li>Si Android lo pide, <strong>permite instalar apps de esta fuente</strong> y toca «Instalar».</li>
-                </ol>
-                <p>Para actualizar, descarga la versión nueva e instálala encima: no pierdes tus datos.</p>
+                <div class="help__body">
+                    <ol class="help__steps">
+                        <li><span><strong>Pide el enlace</strong> con «Descargar»: te llega al correo. Ábrelo en el teléfono y, si Chrome pregunta, toca «Descargar de todos modos».</span></li>
+                        <li><span><strong>Ábrelo</strong> desde la notificación o desde Archivos › Descargas.</span></li>
+                        <li><span>Si Android lo pide, <strong>permite instalar apps de esta fuente</strong> y toca «Instalar».</span></li>
+                    </ol>
+                    <p class="help__tip">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 0 0-14.9-4M4 5v4h4m-4 4a8 8 0 0 0 14.9 4M20 19v-4h-4"/></svg>
+                        <span>Para actualizar, descarga la versión nueva e instálala encima: no pierdes tus datos.</span>
+                    </p>
+                </div>
             </details>
         </section>
 
@@ -327,8 +338,11 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
             position: absolute;
             inset: -5px;
             border-radius: 50%;
-            background: conic-gradient(from 210deg, #0a84ff, #5e5ce6, #ff375f, #ff9f0a, #30d158, #0a84ff);
-            animation: spin 14s linear infinite;
+            /* One colour: the brand's light blue, which reads on the dark
+               stage, with a soft glow that breathes instead of spinning. */
+            background: #4f6bff;
+            box-shadow: 0 0 22px rgba(79, 107, 255, 0.55);
+            animation: ring-glow 4s ease-in-out infinite;
         }
         .hero__avatar img {
             position: relative;
@@ -346,7 +360,7 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
             background: #30d158;
             border: 3.5px solid #0a1394;
         }
-        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes ring-glow { 50% { box-shadow: 0 0 34px 2px rgba(79, 107, 255, 0.8); } }
         .hero__name {
             display: inline-flex;
             align-items: center;
@@ -550,28 +564,45 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
         .ios-note[hidden] { display: none; }
 
         .help {
-            margin-top: 12px;
+            margin-top: 14px;
             background: var(--card);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
             backdrop-filter: saturate(180%) blur(20px);
-            border-radius: 16px;
+            border-radius: 18px;
             box-shadow: var(--shadow);
             font-size: 14px;
             color: var(--muted);
+            overflow: hidden;
         }
         .help summary {
             list-style: none;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding: 13px 16px;
+            gap: 12px;
+            padding: 14px 18px 14px 14px;
             cursor: pointer;
             color: var(--text);
-            font-size: 15px;
-            font-weight: 500;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.2s var(--ease);
         }
+        .help summary:active { background: rgba(60, 60, 67, 0.05); }
         .help summary::-webkit-details-marker { display: none; }
+        .help__icon {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 34px; height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #4f6bff, #2433e6);
+            color: #fff;
+            box-shadow: 0 6px 14px -6px rgba(36, 51, 230, 0.6);
+        }
+        .help__icon svg { width: 18px; height: 18px; }
+        .help__head { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .help__title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+        .help__sub { font-size: 12.5px; color: var(--muted); line-height: 1.3; }
         .help__chev {
+            flex: none;
             width: 8px; height: 8px;
             border-right: 2px solid var(--faint);
             border-bottom: 2px solid var(--faint);
@@ -579,10 +610,61 @@ const description = 'Fundador de Bidiex. Software, automatizaciones y productos 
             transition: transform 0.3s var(--ease);
         }
         .help[open] .help__chev { transform: rotate(225deg); }
-        .help ol { margin: 0; padding: 0 16px 0 36px; line-height: 1.45; }
-        .help li + li { margin-top: 6px; }
+        .help__body {
+            margin: 0 18px;
+            padding: 18px 0 18px;
+            border-top: 0.5px solid var(--sep);
+        }
+        .help[open] .help__body { animation: help-in 0.35s var(--ease); }
+        @keyframes help-in { from { opacity: 0; transform: translateY(-6px); } }
+        /* Numbered steps joined by a thin line, like a timeline. */
+        .help__steps {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            counter-reset: step;
+            display: grid;
+            gap: 16px;
+        }
+        .help__steps li {
+            position: relative;
+            counter-increment: step;
+            display: grid;
+            grid-template-columns: 26px 1fr;
+            gap: 12px;
+            line-height: 1.5;
+        }
+        .help__steps li::before {
+            content: counter(step);
+            display: grid;
+            place-items: center;
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            background: var(--fill);
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .help__steps li:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            left: 12.5px; top: 30px; bottom: -14px;
+            width: 1px;
+            background: var(--sep);
+        }
         .help strong { color: var(--text); font-weight: 600; }
-        .help p { margin: 10px 16px 14px; }
+        .help__tip {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 18px 0 0;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--fill);
+            color: #2a3470;
+            line-height: 1.45;
+        }
+        .help__tip svg { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--accent); }
 
         /* ---- Web product cards ---- */
         .cards { display: grid; gap: 14px; margin-top: 12px; }

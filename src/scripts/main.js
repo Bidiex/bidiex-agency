@@ -249,26 +249,25 @@ const Contact = (function() {
     // Web3Forms access keys are public by design: they only let someone send
     // to the inbox they were created for. Create one at https://web3forms.com.
     const WEB3FORMS_ACCESS_KEY = 'bfff818e-90dd-416b-b407-bb3deaff3aab';
-    let resetServiceDrop = () => {};
+    let resetDrops = () => {};
 
-    // The service dropdown on phones: the trigger mirrors the picked tile
-    // (icon and i18n key, so a language change relabels it) and toggles the
-    // panel. On desktop the trigger is hidden and none of this shows.
-    const initServiceDrop = () => {
-        const drop = form.querySelector('[data-choice-drop]');
-        if (!drop) return;
+    // The service and budget dropdowns on phones: the trigger mirrors the
+    // picked tile (its i18n key, so a language change relabels it, and its
+    // icon when it has one) and toggles the panel. On desktop the trigger is
+    // hidden and none of this shows.
+    const initDrop = (drop) => {
         const trigger = drop.querySelector('.choice-drop__trigger');
         const value = drop.querySelector('[data-choice-drop-value]');
         const icon = drop.querySelector('[data-choice-drop-icon]');
 
         // form.reset() clears the radios but not this mirror, so a sent brief
         // puts the trigger back to its placeholder by hand.
-        const blank = { key: value.getAttribute('data-i18n'), icon: icon.innerHTML };
-        resetServiceDrop = () => {
+        const blank = { key: value.getAttribute('data-i18n'), icon: icon?.innerHTML };
+        const reset = () => {
             drop.classList.remove('has-value');
             value.setAttribute('data-i18n', blank.key);
             value.textContent = t(blank.key, value.textContent);
-            icon.innerHTML = blank.icon;
+            if (icon) icon.innerHTML = blank.icon;
         };
 
         const setOpen = (open) => {
@@ -278,13 +277,14 @@ const Contact = (function() {
 
         trigger.addEventListener('click', () => setOpen(!drop.classList.contains('is-open')));
 
-        drop.querySelectorAll('input[name="service"]').forEach((input) => {
+        drop.querySelectorAll('input[type="radio"]').forEach((input) => {
             input.addEventListener('change', () => {
                 const chip = input.closest('.radio-chip');
                 const label = chip.querySelector('[data-i18n]');
                 value.setAttribute('data-i18n', label.getAttribute('data-i18n'));
                 value.textContent = label.textContent;
-                icon.innerHTML = chip.querySelector('.radio-chip__icon').innerHTML;
+                const chipIcon = chip.querySelector('.radio-chip__icon');
+                if (icon && chipIcon) icon.innerHTML = chipIcon.innerHTML;
                 drop.classList.add('has-value');
                 // Close only when the panel was opened as a dropdown, so a
                 // desktop pick does not leave the class behind for later.
@@ -297,11 +297,17 @@ const Contact = (function() {
             // browser hint: open the panel so the hint has somewhere to point.
             input.addEventListener('invalid', () => setOpen(true));
         });
+        return reset;
+    };
+
+    const initDrops = () => {
+        const resets = [...form.querySelectorAll('[data-choice-drop]')].map(initDrop);
+        resetDrops = () => resets.forEach((r) => r());
     };
 
     const init = () => {
         if (!form) return;
-        initServiceDrop();
+        initDrops();
 
         const submitBtn = form.querySelector('.form-submit');
         const submitLabel = submitBtn.querySelector('[data-i18n]');
@@ -377,7 +383,7 @@ const Contact = (function() {
                 const json = await res.json();
                 if (!json.success) throw new Error(json.message);
                 form.reset();
-                resetServiceDrop();
+                resetDrops();
                 showStatus('contact.success', '¡Gracias! Recibimos tu mensaje.', 'success');
             } catch (err) {
                 console.error('[Contact] Web3Forms:', err);
@@ -791,6 +797,26 @@ const FooterYear = (function() {
     return { init };
 })();
 
+// 10b. Deep links — a link from another page (the bio page's "Cuéntame tu
+// proyecto" goes to /#contact) has to land on its section. The browser's own
+// jump on load gets lost here: the root scrolls smoothly and the page is still
+// settling, so it ended at the hero. It is repeated once the page has loaded
+// and once the scroll effects are in, unless the visitor has scrolled already.
+// The #descargar-<app> links have no element of that id and are left to the
+// download dialog.
+const jumpToHash = () => {
+    if (window.scrollY > 40 || location.hash.length < 2) return;
+    let target = null;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+    if (!target) return;
+    const root = document.documentElement;
+    root.style.scrollBehavior = 'auto';
+    target.scrollIntoView();
+    root.style.scrollBehavior = '';
+};
+if (document.readyState === 'complete') jumpToHash();
+else window.addEventListener('load', jumpToHash, { once: true });
+
 // 11. Init — what the first screen needs runs at once; the scroll effects wait
 // until the page has painted. GSAP (only text-motion uses it) is its own chunk,
 // fetched then: on a mid-range phone it used to delay the first paint by ~1 s.
@@ -808,7 +834,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ScrollReveal.init();
         MotionLibrary.init();
         CardGlow.init();
-        import('./text-motion.js').then(({ TextMotion }) => TextMotion.init());
+        import('./text-motion.js').then(({ TextMotion }) => TextMotion.init()).finally(jumpToHash);
     };
     if ('requestIdleCallback' in window) requestIdleCallback(later, { timeout: 1200 });
     else setTimeout(later, 300);
