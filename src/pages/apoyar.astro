@@ -1,0 +1,297 @@
+---
+/**
+ * Contributions to the studio, opened from the Bidiex banner inside the apps
+ * (utm_campaign=banner). Same Apple-like look and blue stage as the bio page.
+ * The Nequi number and the Bre-B key live in src/data/support.js; a method
+ * left empty is not shown. Each value has a copy button, since neither Nequi
+ * nor Bre-B can be opened with the amount and recipient already filled in.
+ */
+import { withBase } from '../utils/url.js';
+import { support } from '../data/support.js';
+
+const nequi = (support.nequi || '').replace(/\D/g, '');
+const breb = (support.breb || '').trim();
+// 3001234567 → 300 123 4567
+const nequiShown = nequi.length === 10 ? `${nequi.slice(0, 3)} ${nequi.slice(3, 6)} ${nequi.slice(6)}` : nequi;
+
+const utm = 'utm_source=apoyar&utm_medium=web&utm_campaign=apoyar';
+const home = `${withBase('/')}?${utm}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const title = 'Apoya a Bidiex';
+const description = 'Nuestras apps son gratis y sin anuncios. Si alguna te sirve, puedes apoyarnos con un aporte por Nequi o Bre-B.';
+---
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <link rel="canonical" href={canonical}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={canonical}>
+    <meta name="theme-color" content="#04072e">
+    <meta name="color-scheme" content="light only">
+    <link rel="icon" type="image/webp" href={withBase('favicon.webp')}>
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')}>
+
+    <style is:global>
+        :root {
+            --bg: #eef1f8;
+            --card: #ffffff;
+            --text: #1d1d1f;
+            --muted: #6e6e73;
+            --sep: rgba(60, 60, 67, 0.13);
+            --accent: #2f44f0;
+            --fill: #e6eaff;
+            --ok: #1f9d55;
+            --stage: linear-gradient(180deg, #04072e 0%, #08108a 45%, #0f1cb8 75%, #3653ff 100%);
+            --flutes: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0.10) 18px, rgba(255,255,255,0.02) 32px, rgba(0,0,20,0.18) 37px, rgba(255,255,255,0) 44px);
+            --shadow: 0 1px 1px rgba(0, 0, 0, 0.03), 0 10px 30px -8px rgba(15, 23, 42, 0.12);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            color-scheme: light;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+            font-size: 17px;
+            line-height: 1.47;
+            letter-spacing: -0.022em;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        a { color: inherit; text-decoration: none; }
+        .page {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: max(40px, calc(env(safe-area-inset-top) + 22px)) 16px max(32px, env(safe-area-inset-bottom));
+        }
+        .rise { animation: rise 0.8s var(--ease) both; animation-delay: calc(var(--d) * 90ms + 60ms); }
+        @keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(4px); } }
+
+        /* ---- Header on the blue stage ---- */
+        .hero { position: relative; text-align: center; color: #fff; padding-bottom: 40px; margin-bottom: 64px; }
+        .hero + .title { margin-top: 0; }
+        .hero::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: calc(-1 * max(40px, calc(env(safe-area-inset-top) + 22px)));
+            bottom: -40px;
+            left: 50%;
+            width: min(100vw, 760px);
+            translate: -50% 0;
+            border-radius: 0 0 32px 32px;
+            background: radial-gradient(70% 45% at 50% 105%, rgba(140, 165, 255, 0.8), transparent 70%), var(--flutes), var(--stage);
+        }
+        .hero__logo { display: inline-block; opacity: 0.92; }
+        .hero__logo img { display: block; width: 96px; height: auto; }
+        .hero__cup {
+            display: grid;
+            place-items: center;
+            width: 72px; height: 72px;
+            margin: 26px auto 16px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 36px;
+            animation: steam 3.2s ease-in-out infinite;
+        }
+        @keyframes steam { 50% { transform: translateY(-4px) rotate(-3deg); } }
+        .hero h1 { margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; }
+        .hero p { margin: 10px auto 0; max-width: 360px; font-size: 16px; line-height: 1.5; color: rgba(255, 255, 255, 0.82); }
+
+        /* ---- Methods ---- */
+        .title { margin: 30px 4px 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--muted); }
+        .card { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
+        .method { padding: 16px 16px 16px; }
+        .method + .method { border-top: 0.5px solid var(--sep); }
+        .method__head { display: flex; align-items: center; gap: 12px; }
+        .method__icon {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 40px; height: 40px;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: -0.02em;
+        }
+        .method__icon--nequi { background: linear-gradient(180deg, #e0157f, #9b1d8e); }
+        .method__icon--breb { background: linear-gradient(180deg, #4f6bff, #2433e6); }
+        .method__name { font-size: 17px; font-weight: 600; }
+        .method__how { font-size: 13px; color: var(--muted); line-height: 1.35; }
+        .value {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 6px 6px 6px 16px;
+            border-radius: 16px;
+            background: var(--bg);
+        }
+        .value__text {
+            flex: 1;
+            min-width: 0;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            font-variant-numeric: tabular-nums;
+            overflow-wrap: anywhere;
+        }
+        .copy {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            background: var(--accent);
+            color: #fff;
+            font: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s var(--ease), background-color 0.2s;
+        }
+        .copy:active { transform: scale(0.96); }
+        .copy.is-done { background: var(--ok); }
+        .copy svg { width: 16px; height: 16px; }
+        .note { margin: 12px 6px 0; font-size: 14px; line-height: 1.45; color: var(--muted); text-align: center; }
+
+        /* ---- Hire us ---- */
+        .hire {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            transition: background-color 0.2s;
+        }
+        .hire:active { background: rgba(0, 0, 0, 0.04); }
+        .hire__icon {
+            flex: none;
+            display: grid;
+            place-items: center;
+            width: 40px; height: 40px;
+            border-radius: 12px;
+            background: var(--fill);
+            color: var(--accent);
+        }
+        .hire__icon svg { width: 20px; height: 20px; }
+        .hire__text { flex: 1; min-width: 0; }
+        .hire__title { font-size: 17px; font-weight: 600; }
+        .hire__sub { font-size: 14px; color: var(--muted); line-height: 1.35; }
+        .hire__chev { width: 8px; height: 8px; border-top: 2px solid #c7c7cc; border-right: 2px solid #c7c7cc; transform: rotate(45deg); }
+        .thanks { margin: 30px 0 6px; text-align: center; font-size: 14px; color: var(--muted); }
+        .thanks a { color: var(--accent); font-weight: 600; }
+        button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <header class="hero rise" style="--d: 0">
+            <a class="hero__logo" href={home} aria-label="Bidiex">
+                <img src={withBase('email/bidiex-logo-white.png')} alt="Bidiex" width="360" height="102">
+            </a>
+            <div class="hero__cup" aria-hidden="true">☕</div>
+            <h1>Invítanos un café</h1>
+            <p>Nuestras apps son gratis, sin anuncios y tus datos se quedan en tu teléfono. Si alguna te sirve, un aporte nos ayuda a seguir haciéndolas.</p>
+        </header>
+
+        <h2 class="title rise" style="--d: 1">Envía el valor que quieras</h2>
+        <div class="card rise" style="--d: 1">
+            {nequi && (
+                <div class="method">
+                    <div class="method__head">
+                        <span class="method__icon method__icon--nequi" aria-hidden="true">N</span>
+                        <div>
+                            <div class="method__name">Nequi</div>
+                            <div class="method__how">En Nequi: Envía › a este número</div>
+                        </div>
+                    </div>
+                    <div class="value">
+                        <span class="value__text">{nequiShown}</span>
+                        <button class="copy" type="button" data-copy={nequi} aria-label="Copiar el número de Nequi">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v10H9zM5 15V5h10"/></svg>
+                            <span>Copiar</span>
+                        </button>
+                    </div>
+                </div>
+            )}
+            {breb && (
+                <div class="method">
+                    <div class="method__head">
+                        <span class="method__icon method__icon--breb" aria-hidden="true">B</span>
+                        <div>
+                            <div class="method__name">Bre-B</div>
+                            <div class="method__how">Desde cualquier banco o billetera: Transferir › Bre-B › pega la llave</div>
+                        </div>
+                    </div>
+                    <div class="value">
+                        <span class="value__text">{breb}</span>
+                        <button class="copy" type="button" data-copy={breb} aria-label="Copiar la llave Bre-B">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 9h10v10H9zM5 15V5h10"/></svg>
+                            <span>Copiar</span>
+                        </button>
+                    </div>
+                </div>
+            )}
+        </div>
+        <p class="note rise" style="--d: 2">Cualquier valor ayuda, y no hace falta que nos escribas. Gracias por apoyar software hecho en Colombia.</p>
+
+        <h2 class="title rise" style="--d: 3">¿Prefieres contratarnos?</h2>
+        <div class="card rise" style="--d: 3">
+            <a class="hire" href={`${home}#contact`}>
+                <span class="hire__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 0v9m8-4.5L12 12 4 7.5"/></svg>
+                </span>
+                <span class="hire__text">
+                    <span class="hire__title" style="display:block">Hacemos tu app</span>
+                    <span class="hire__sub" style="display:block">Apps, webs y automatizaciones a la medida de tu negocio.</span>
+                </span>
+                <span class="hire__chev" aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <p class="thanks rise" style="--d: 4"><a href={home}>bidiex.agency</a></p>
+    </main>
+
+    <script>
+        // Copy the number or the key; the button confirms for a moment.
+        document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+            const label = btn.querySelector('span');
+            btn.addEventListener('click', async () => {
+                const value = btn.dataset.copy || '';
+                try {
+                    await navigator.clipboard.writeText(value);
+                } catch {
+                    // Older browsers: a hidden field and execCommand
+                    const field = document.createElement('textarea');
+                    field.value = value;
+                    field.setAttribute('readonly', '');
+                    field.style.position = 'fixed';
+                    field.style.opacity = '0';
+                    document.body.appendChild(field);
+                    field.select();
+                    document.execCommand('copy');
+                    field.remove();
+                }
+                btn.classList.add('is-done');
+                if (label) label.textContent = 'Copiado';
+                setTimeout(() => {
+                    btn.classList.remove('is-done');
+                    if (label) label.textContent = 'Copiar';
+                }, 1800);
+            });
+        });
+    </script>
+</body>
+</html>
