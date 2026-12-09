@@ -17,10 +17,10 @@ import { createClient } from 'npm:@supabase/supabase-js@2.47.10';
 
 const SITE = 'https://www.bidiex.agency';
 const APPS: Record<string, { name: string; file: string; version: string; size: string; android: string }> = {
-  carcopilot: { name: 'CarCopilot', file: 'carcopilot-0.20.apk', version: '0.20', size: '6,4 MB', android: '10' },
-  moneycontrol: { name: 'MoneyControl', file: 'moneycontrol-4.30.apk', version: '4.30', size: '6 MB', android: '10' },
-  block: { name: 'Block', file: 'block-5.4.apk', version: '5.4', size: '4,9 MB', android: '10' },
-  nowaste: { name: 'NoWaste', file: 'nowaste-2.3.apk', version: '2.3', size: '2 MB', android: '11' },
+  carcopilot: { name: 'CarCopilot', file: 'carcopilot-0.21.apk', version: '0.21', size: '6,4 MB', android: '10' },
+  moneycontrol: { name: 'MoneyControl', file: 'moneycontrol-4.31.apk', version: '4.31', size: '6 MB', android: '10' },
+  block: { name: 'Block', file: 'block-5.5.apk', version: '5.5', size: '4,9 MB', android: '10' },
+  nowaste: { name: 'NoWaste', file: 'nowaste-2.4.apk', version: '2.4', size: '2,1 MB', android: '11' },
 };
 // The choices the form offers; 'otro' requires a short description.
 const OCCUPATIONS = ['negocio', 'empleado', 'independiente', 'estudiante', 'tecnologia', 'otro'];

@@ -319,7 +319,7 @@ export const projects = [
                 'Backup and fingerprint lock'
             ]
         },
-        apk: { file: '/apps/carcopilot-0.20.apk', version: '0.20', size: '6,4 MB', android: '10' },
+        apk: { file: '/apps/carcopilot-0.21.apk', version: '0.21', size: '6,4 MB', android: '10' },
         url: null,
         hasUrl: false
     },
@@ -378,7 +378,7 @@ export const projects = [
                 'Backup and CSV for Excel'
             ]
         },
-        apk: { file: '/apps/moneycontrol-4.30.apk', version: '4.30', size: '6 MB', android: '10' },
+        apk: { file: '/apps/moneycontrol-4.31.apk', version: '4.31', size: '6 MB', android: '10' },
         url: null,
         hasUrl: false
     },
@@ -436,7 +436,7 @@ export const projects = [
                 'Status and pause widgets'
             ]
         },
-        apk: { file: '/apps/block-5.4.apk', version: '5.4', size: '4,9 MB', android: '10' },
+        apk: { file: '/apps/block-5.5.apk', version: '5.5', size: '4,9 MB', android: '10' },
         url: null,
         hasUrl: false
     },
@@ -493,7 +493,7 @@ export const projects = [
                 'Bin with restore and delete forever'
             ]
         },
-        apk: { file: '/apps/nowaste-2.3.apk', version: '2.3', size: '2 MB', android: '11' },
+        apk: { file: '/apps/nowaste-2.4.apk', version: '2.4', size: '2,1 MB', android: '11' },
         url: null,
         hasUrl: false
     }
