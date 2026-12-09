@@ -319,7 +319,7 @@ export const projects = [
                 'Backup and fingerprint lock'
             ]
         },
-        apk: { file: '/apps/carcopilot-0.19.6.apk', version: '0.19.6', size: '6,4 MB', android: '10' },
+        apk: { file: '/apps/carcopilot-0.20.apk', version: '0.20', size: '6,4 MB', android: '10' },
         url: null,
         hasUrl: false
     },
