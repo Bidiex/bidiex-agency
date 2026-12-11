@@ -1,0 +1,51 @@
+---
+import Icon from '../../components/Icon.astro';
+/**
+ * Privacy policy of the Bidiex apps: the URL each Google Play listing points
+ * to (bidiex.agency/apps/privacidad/, one anchor per app). Same layout as
+ * /politica-de-datos; the copy lives in src/data/appsPrivacy.js, in Spanish
+ * only, so it carries no data-i18n keys.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Contact from '../../components/Contact.astro';
+import { appsPolicy as doc } from '../../data/appsPrivacy.js';
+import { withBase } from '../../utils/url.js';
+---
+<BaseLayout title={doc.doctitle} description={doc.lead}>
+    <div class="container legal">
+        <header class="legal__hero">
+            <a class="srv-back" href={withBase('/')}>
+                <Icon name="arrow-left" />
+                <span>Volver al inicio</span>
+            </a>
+            <h1 class="legal__title gradient-text">{doc.title}</h1>
+            <p class="legal__meta">
+                <time datetime={doc.updated}>{doc.updatedText}</time>
+            </p>
+            <p class="legal__intro">{doc.lead}</p>
+            <p class="legal__intro">
+                {doc.intro.split('Política de Tratamiento de Datos Personales')[0]}<a href={withBase('/politica-de-datos/')}>Política de Tratamiento de Datos Personales</a>.
+            </p>
+        </header>
+
+        <nav class="legal__index" aria-labelledby="legal-index-title">
+            <h2 class="legal__index-title" id="legal-index-title">Contenido:</h2>
+            <ol>
+                {doc.sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+            </ol>
+        </nav>
+
+        {doc.sections.map((s, i) => (
+            <article class="legal__section" id={s.id}>
+                <h2>
+                    <span class="legal__num">{i + 1}.</span>
+                    <span>{s.title}</span>
+                </h2>
+                {(s.body ?? []).map((p) => <p>{p}</p>)}
+                {s.list && <ul>{s.list.map((l) => <li>{l}</li>)}</ul>}
+            </article>
+        ))}
+    </div>
+
+    <Contact />
+</BaseLayout>

@@ -176,6 +176,7 @@ export const translations = {
         // Footer & Utils
         "footer.tag": "Agencia Digital",
         "footer.privacy": "Política de Privacidad",
+        "footer.appsPrivacy": "Privacidad de las apps",
         "footer.terms": "Términos",
         "footer.contact": "Contacto",
         "footer.rights": "Todos los derechos reservados.",
@@ -356,6 +357,7 @@ export const translations = {
         // Footer & Utils
         "footer.tag": "Digital Agency",
         "footer.privacy": "Privacy Policy",
+        "footer.appsPrivacy": "App privacy",
         "footer.terms": "Terms",
         "footer.contact": "Contact",
         "footer.rights": "All rights reserved.",
